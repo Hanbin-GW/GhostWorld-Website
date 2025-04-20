@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load socialaccount %}
+
+{% block head_title %}Login{% endblock %}
+
+{% block body %}
+  <div style="text-align: center; margin-top: 50px;">
+      <h2>Login with Discord</h2>
+      <a href="{% provider_login_url 'discord' %}" 
+         style="display: inline-block;
+                background-color: #5865F2;
+                color: white;
+                padding: 12px 24px;
+                border-radius: 8px;
+                text-decoration: none;
+                font-weight: bold;
+                font-size: 18px;
+                margin-top: 20px;">
+          Discord로 로그인
+      </a>
+  </div>
+{% endblock %}

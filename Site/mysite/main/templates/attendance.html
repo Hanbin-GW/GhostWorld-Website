@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>출퇴근 관리</title>
+</head>
+{% block content %}
+    <!-- <h1>출퇴근 관리</h1>
+    
+    <form method="post">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">출근/퇴근 기록</button>
+    </form> -->
+
+    <h2 style="text-align: center;">출퇴근 상태</h2>
+    <ul>
+        {% for attendance in attendance_records %}
+            <li>{{ attendance.user.username }}: {{ attendance.status }}</li>
+        {% endfor %}
+    </ul>
+
+{% endblock %}

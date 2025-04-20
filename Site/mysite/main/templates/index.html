@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+
+{% block content %}
+
+<head>
+    {% load static %}
+
+    <link rel="stylesheet" href="{% static 'css/indexstyle.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Nav.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.js"></script>
+</head>
+
+<div class="hero-section">
+  <div class="overlay">
+    <h1>Ghost World</h1>
+    <h3>New Style</h3>
+
+    <div class="button-group">
+      <a href="https://discord.gg/QThzG5bKE3" target="_blank" class="hero-button">
+        <span class="icon">📡</span> Join in Discord
+      </a><br>
+      <a href="" target="_blank" class="hero-button">
+        <span class="icon">📡 Intro</span> 
+      </a><br>
+      <a href="" target="_blank" class="hero-button">
+        <span class="icon">📡 Hanbin Kim</span> 
+      </a><br>
+      <a href="http://www.findthedog.org/" target="_blank" class="hero-button">
+        <span class="icon">🐶</span> Find The Dog
+      </a>
+    </div>
+  </div>
+</div>
+<!-- 
+<section class="nav-section">
+  <h2 class="nav-title" style="color: limegreen;">Important Features</h2>
+
+  <div class="nav-menu">
+      <div class="nav-card">
+          <a href="https://www.sjajeju.kr/">
+              <img src="{% static 'images/icon.jpg' %}" alt="SJA Logo" class="nav-img">
+              <h3 class="nav-title-text">WIP</h3>
+          </a>
+      </div>
+
+      <div class="nav-card">
+          <a href="#">
+              <img src="{% static 'images/Ghosts_insignia_CoDG.ico' %}" alt="..." class="nav-img">
+              <h3 class="nav-title-text">Ghost Server's<br> Plugin List</h3>
+          </a>
+      </div>
+
+      <div class="nav-card">
+          <a href="#">
+              <img src="{% static 'images/icon.jpg' %}" alt="..." class="nav-img">
+              <h3 class="nav-title-text">...</h3>
+          </a>
+      </div>
+
+  </div>
+</section> -->
+
+{% endblock %}

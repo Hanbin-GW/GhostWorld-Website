@@ -1,0 +1,50 @@
+.hero-section {
+    background: url('/static/images/1600px-Xmascellsfront.png') no-repeat center center/cover;
+    height: 90vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    position: relative;
+    color: #fff;
+}
+  
+.overlay {
+    background-color: rgba(0, 0, 0, 0.5);
+    padding: 2rem;
+    border-radius: 12px;
+}
+  
+.hero-section h1 {
+    font-size: 4rem;
+    margin-bottom: 0.5rem;
+}  
+.hero-section h3 {
+    font-weight: bold;
+    margin-bottom: 2rem;
+}
+  
+.button-group {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: center;
+}
+  
+.hero-button {
+    background: white;
+    color: #111;
+    font-weight: 600;
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+  
+.hero-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+}  

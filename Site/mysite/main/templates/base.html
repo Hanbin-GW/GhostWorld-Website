@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% load static %} 
+    {% load socialaccount %}
+    <meta charset="UTF-8">
+    <link rel="icon" href="{% static 'images/Ghosts_insignia_CoDG.ico' %}" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Ghost World{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/component.css' %}">
+
+</head>
+
+<body>
+    
+    <div class="navbar">
+        <img src="{% static 'images/Ghosts_insignia_CoDG.ico' %}" class="navbar-logo" alt="Logo">
+        <div class="navbar-menu">
+            <a href="/">Home</a>
+            <a href="{% url 'about' %}">About Us</a>
+            <a href="#">Contact</a>
+            <a href="{% url 'plugin' %}">Plugins</a>
+            <a href="{% url 'rule' %}">Rules</a>
+        </div>
+        <!-- <a href="{% provider_login_url 'discord' %}">Login with Discord</a> -->
+        {% if user.is_authenticated %}
+            <div class="navbar-user">
+                <span>환영합니다, {{ user.get_full_name|default:user.username }}!</span>
+                <a href="{% url 'account_logout' %}">로그아웃</a>
+            </div>
+        {% else %}
+        <!-- <a href="{% provider_login_url 'discord' %}" class="Login">Login with Discord</a> -->
+        <a href="https://discord.com/oauth2/authorize?client_id=1363433042806444123&redirect_uri=http%3A%2F%2F127.0.0.1%3A8000%2Faccounts%2Fdiscord%2Flogin%2Fcallback%2F&scope=identify+email&response_type=code&state=eFmEIbR1eaTugoxq" class="Login">Login with Discord</a>
+        {% endif %}
+        <a href="/admin/login/" class="admin-btn">Admin Login</a>
+
+    </div>
+    {% block content %}
+    {% endblock %}
+    <footer class="footer">
+        <div class="footer-top">
+            <div class="footer-logo">
+                <img src="{% static 'images/Ghosts_insignia_CoDG.ico' %}" alt="logo">
+            </div>
+            <div class="footer-middle">
+                <p>
+                    Produced by: Ghost World<br>
+                    Lead Developer: Hanbin Kim<br>
+                    <!--고객센터: Rejected | <a href="mailto:s23261033@sjajeju.kr">s23261033@sjajeju.kr</a><br>-->
+                    COPYRIGHT ⓒ 2025 by Ghost-world ALL RIGHT RESERVED                
+                </p>
+            </div>
+        </div>
+    </footer>
+</body>
+

@@ -1,0 +1,25 @@
+
+.alert {
+    margin: 0;
+    padding: 15px 20px;
+    background-color: #ff5353;
+    color: whitesmoke;
+    text-align: center;
+    font-size: 25px;
+}
+
+
+.alert-title {
+    font-weight: bold;
+    display: block;
+    align-items: center;
+    gap: 8px;
+}
+.alert-message {
+    font-size: 18px;
+    margin-top: 5px;
+}
+
+.alert-icon {
+    font-size: 28px; 
+} 
