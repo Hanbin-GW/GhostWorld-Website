@@ -31,7 +31,8 @@
             </div>
         {% else %}
         <!-- <a href="{% provider_login_url 'discord' %}" class="Login">Login with Discord</a> -->
-        <a href="https://discord.com/oauth2/authorize?client_id=1363433042806444123&response_type=code&redirect_uri=http%3A%2F%2Fghostworld-website.onrender.com%2Faccounts%2Fdiscord%2Flogin%2Fcallback%2F&scope=identify+email" class="Login">Login with Discord</a>
+        <!-- <a href="https://discord.com/oauth2/authorize?client_id=1363433042806444123&redirect_uri=http%3A%2F%2F127.0.0.1%3A8000%2Faccounts%2Fdiscord%2Flogin%2Fcallback%2F&scope=identify+email&response_type=code&state=eFmEIbR1eaTugoxq" class="Login">Login with Discord</a> -->
+        <a href="https://discord.com/oauth2/authorize?client_id=1363433042806444123&response_type=code&redirect_uri=https%3A%2F%2Fghostworld-website.onrender.com%2Faccounts%2Fdiscord%2Flogin%2Fcallback%2F&scope=identify+email" class="Login">Login with Discord</a>
         {% endif %}
         <a href="/admin/login/" class="admin-btn">Admin Login</a>
 
