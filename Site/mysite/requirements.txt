@@ -3,3 +3,4 @@ django-allauth
 Pillow==10.3.0
 gunicorn
 whitenoise
+requests
