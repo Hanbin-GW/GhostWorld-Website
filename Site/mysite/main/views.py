@@ -4,7 +4,13 @@ from .forms import *
 from allauth.socialaccount.models import SocialAccount
 from django.http import HttpResponseForbidden
 from django.contrib.auth.decorators import login_required
+import requests
 
+from allauth.socialaccount.providers.oauth2.views import (
+    OAuth2Adapter,
+    OAuth2CallbackView,
+    OAuth2LoginView,
+)
 # Create your views here.
 
 def index(request):
