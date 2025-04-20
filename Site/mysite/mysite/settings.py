@@ -27,9 +27,7 @@ DEBUG = True
 
 ALLOWED_HOSTS = ['ghostworld-website.onrender.com','0.0.0.0','127.0.0.1','localhost']
 
-CSRF_TRUSTED_ORIGINS = [
-    "https://sja-drama-department.onrender.com"
-]
+CSRF_TRUSTED_ORIGINS = ['https://ghostworld-website.onrender.com']
 
 # Application definition
 
