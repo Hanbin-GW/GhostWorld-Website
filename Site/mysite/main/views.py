@@ -19,6 +19,9 @@ def plugin(request):
 def rule(request):
     return render(request, 'Rule.html')
 
+def custom_item(request):
+    return render(request, 'CustomItem.html')
+
 def employee_attendance(request):
     form = AttendanceForm(request.POST or None)
     attendance_records = Attendance.objects.all()  # Fetch all attendance records

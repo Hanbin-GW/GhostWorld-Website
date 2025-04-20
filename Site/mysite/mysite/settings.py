@@ -25,8 +25,11 @@ SECRET_KEY = 'django-insecure-3)7tx7x5ubk6m%774za(s!1kr3qar!*sw0&ls56u0@whxi+*vb
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['https://ghostworld-website.onrender.com','0.0.0.0','127.0.0.1','localhost']
 
+CSRF_TRUSTED_ORIGINS = [
+    "https://sja-drama-department.onrender.com"
+]
 
 # Application definition
 
