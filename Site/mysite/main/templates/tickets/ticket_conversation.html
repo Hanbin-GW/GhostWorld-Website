@@ -1,0 +1,28 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>티켓 대화</title>
+    <script src="{% static 'js/chat.js' %}"></script>
+    {{ ticket.id|json_script:"ticket-id" }}
+</head>
+<body>
+    <h1>{{ ticket.subject }}</h1>
+
+    <div id="chat-box" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc;">
+        {% for msg in messages %}
+            <div><strong>{{ msg.sender.username }}</strong>: {{ msg.text }}</div>
+        {% endfor %}
+    </div>
+
+    <form id="chat-form">
+        {% csrf_token %}
+        <input id="message-input" type="text" required placeholder="메시지를 입력하세요">
+        <button type="submit">전송</button>
+    </form>
+
+    <!-- ticket id context -->
+    <script id="ticket-id" type="application/json">{{ ticket.id }}</script>
+</body>
+</html>

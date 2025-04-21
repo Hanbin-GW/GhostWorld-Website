@@ -22,5 +22,5 @@ class MessageForm(forms.ModelForm):
         model = Message
         fields = ['text']
         widgets = {
-            'text': forms.Textarea(attrs={'rows': 3}),
+            'text': forms.Textarea(attrs={'rows': 3, 'placeholder': '메시지를 입력하세요...'}),
         }

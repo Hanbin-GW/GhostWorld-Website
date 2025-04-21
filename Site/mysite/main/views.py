@@ -3,8 +3,9 @@ from .models import *
 from .forms import *
 from allauth.socialaccount.models import SocialAccount
 from django.http import HttpResponseForbidden
+from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
-import requests
+from django.http import HttpResponse
 
 from allauth.socialaccount.providers.oauth2.views import (
     OAuth2Adapter,
@@ -41,48 +42,62 @@ def employee_attendance(request):
         'attendance_records': attendance_records  # Pass the records to the template
     })
 
-
-def open_ticket(request):
-    if not request.user.is_authenticated:
-        return redirect('account_login')
-
-    # 디스코드 연동 여부 확인
-    if not SocialAccount.objects.filter(user=request.user, provider='discord').exists():
-        return HttpResponseForbidden("디스코드 유저만 티켓을 열 수 있어요.")
-
+@login_required
+def create_ticket(request):
     if request.method == 'POST':
-        form = TicketForm(request.POST)
-        if form.is_valid():
-            ticket = form.save(commit=False)
-            ticket.user = request.user
-            ticket.save()
-            return redirect('ticket_success')  # 티켓 제출 후 이동할 페이지
-    else:
-        form = TicketForm()
-
-    return render(request, 'ticket_form.html', {'form': form})
+        subject = request.POST.get('subject')  # 티켓 제목
+        message = request.POST.get('message')  # 티켓 내용
+        ticket = Ticket.objects.create(user=request.user, subject=subject, message=message)
+        return redirect('ticket_conversation', ticket_id=ticket.id)
+    return render(request, 'tickets/create_ticket.html')
+from .forms import MessageForm
 
 @login_required
-def ticket_detail(request, ticket_id):
+def ticket_conversation(request, ticket_id):
     ticket = get_object_or_404(Ticket, id=ticket_id)
-
-    # 권한 체크: 본인이거나 staff(admin)만 접근 가능
-    if request.user != ticket.user and not request.user.is_staff:
-        return HttpResponseForbidden("권한이 없습니다.")
+    messages = ticket.messages.all()
 
     if request.method == 'POST':
         form = MessageForm(request.POST)
         if form.is_valid():
-            msg = form.save(commit=False)
-            msg.sender = request.user
-            msg.ticket = ticket
-            msg.save()
-            return redirect('ticket_detail', ticket_id=ticket.id)
+            message = form.save(commit=False)
+            message.ticket = ticket
+            message.sender = request.user  # 관리자든 일반 유저든!
+            message.save()
+            return redirect('ticket_conversation', ticket_id=ticket_id)
     else:
         form = MessageForm()
 
-    return render(request, 'ticket_detail.html', {
+    return render(request, 'tickets/ticket_conversation.html', {
         'ticket': ticket,
+        'messages': messages,
         'form': form,
-        'messages': ticket.messages.all().order_by('created_at')
+    })
+
+
+@staff_member_required
+def admin_ticket_list(request):
+    tickets = Ticket.objects.all().order_by('-created_at')
+    return render(request, 'tickets/admin_ticket_list.html', {'tickets': tickets})
+
+@staff_member_required
+def admin_ticket_conversation(request, ticket_id):
+    ticket = get_object_or_404(Ticket, id=ticket_id)
+    messages = ticket.messages.all()
+
+    if request.method == 'POST':
+        form = MessageForm(request.POST)
+        if form.is_valid():
+            message = form.save(commit=False)
+            message.ticket = ticket
+            message.sender = request.user
+            message.save()
+            return redirect('admin_ticket_conversation', ticket_id=ticket_id)
+    else:
+        form = MessageForm()
+
+    return render(request, 'tickets/admin_ticket_conversation.html', {
+        'ticket': ticket,
+        'messages': messages,
+        'form': form
     })

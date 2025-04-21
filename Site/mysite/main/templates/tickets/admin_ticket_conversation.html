@@ -1,0 +1,20 @@
+<h2>관리자 티켓 응답: {{ ticket.subject }}</h2>
+{% load static %}
+
+<head>
+  <meta charset="UTF-8">
+  <title>관리자 티켓 대화</title>
+  <script src="{% static 'js/chat.js' %}"></script>
+  {{ ticket.id|json_script:"ticket-id" }}
+</head>
+<div>
+  {% for msg in messages %}
+    <p><strong>{{ msg.sender.username }}</strong>: {{ msg.text }} <em>{{ msg.created_at }}</em></p>
+  {% endfor %}
+</div>
+
+<form method="post">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button type="submit">답변 전송</button>
+</form>

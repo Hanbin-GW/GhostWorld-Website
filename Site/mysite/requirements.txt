@@ -1,6 +1,8 @@
 Django==5.1.6
 django-allauth
 Pillow==10.3.0
+channels
+channels_redis
 gunicorn
 whitenoise
 requests

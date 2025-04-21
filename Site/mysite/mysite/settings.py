@@ -46,6 +46,7 @@ INSTALLED_APPS = [
     'allauth.socialaccount.providers.discord',
     'allauth.socialaccount.providers.github',
     "main",
+    'channels',
 ]
 SOCIALACCOUNT_ONLY = True
 
@@ -107,6 +108,15 @@ TEMPLATES = [
 ]
 
 WSGI_APPLICATION = 'mysite.wsgi.application'
+
+# settings.py
+ASGI_APPLICATION = "mysite.asgi.application"  # 꼭 있어야 함!
+
+CHANNEL_LAYERS = {
+    "default": {
+        "BACKEND": "channels.layers.InMemoryChannelLayer",  # 개발용
+    },
+}
 
 
 # Database
