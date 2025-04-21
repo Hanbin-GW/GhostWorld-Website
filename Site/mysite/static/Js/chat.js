@@ -1,6 +1,5 @@
 document.addEventListener('DOMContentLoaded', () => {
     const ticketIdElement = document.getElementById('ticket-id');
-
     if (!ticketIdElement) {
         console.error('ticket-id script element not found.');
         return;
@@ -16,15 +15,17 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const protocol = window.location.protocol === 'https:' ? 'wss' : 'ws';
-    const chatSocket = new WebSocket(`${protocol}://${window.location.host}/ws/ticket/${ticketId}/`);
+    const chatSocket = new WebSocket(
+        `${protocol}://${window.location.host}/ws/ticket/${ticketId}/`
+    );
 
     chatSocket.onmessage = function (e) {
         const data = JSON.parse(e.data);
         const messageElement = document.createElement('div');
         messageElement.innerHTML = `<strong>${data.sender}</strong>: ${data.message}`;
-        document.getElementById('chat-box').appendChild(messageElement);
-        // 스크롤 항상 아래로
-        document.getElementById('chat-box').scrollTop = document.getElementById('chat-box').scrollHeight;
+        const chatBox = document.getElementById('chat-box');
+        chatBox.appendChild(messageElement);
+        chatBox.scrollTop = chatBox.scrollHeight;
     };
 
     chatSocket.onclose = function () {
