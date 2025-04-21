@@ -26,8 +26,14 @@ def plugin(request):
 def rule(request):
     return render(request, 'Rule.html')
 
+def ruleEn(request):
+    return render(request, 'ghost_world_rules_en.html')
+
 def custom_item(request):
     return render(request, 'CustomItem.html')
+
+def classic(request):
+    return render(request, 'Plugins/Classic.html')
 
 def employee_attendance(request):
     form = AttendanceForm(request.POST or None)

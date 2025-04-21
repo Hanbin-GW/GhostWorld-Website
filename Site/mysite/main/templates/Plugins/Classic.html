@@ -1,6 +1,34 @@
 {% extends 'base.html' %}
+{% load static %}
+{% block title %}Ghost World - Plugins{% endblock %}
 
 
 {% block content %}
 
+<head>
+    <link rel="stylesheet" href="{% static 'css/indexstyle.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Nav.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.js"></script>
+</head>
+
+<h1 style="text-align: center;">Classic Plugins</h1>
+
+<script type="text/javascript">
+    window.onload = function() {
+        Swal.fire({
+            title: 'Working In Progress',
+            text: 'This page is still under construction.',
+            icon: 'warning',
+            showCloseButton: true,
+            showCancelButton: true,
+            confirmButtonText: 'Understood',
+            cancelButtonText: 'Close', 
+        }).then((result) => {
+            if (result.isDismissed) {
+                //console.log('Popup was closed');
+            }
+        });
+    };
+</script>
 {% endblock %}
