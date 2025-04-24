@@ -35,6 +35,9 @@ def custom_item(request):
 def classic(request):
     return render(request, 'Plugins/Classic.html')
 
+def intro(request):
+    return render(request, 'intro.html')
+
 def employee_attendance(request):
     form = AttendanceForm(request.POST or None)
     attendance_records = Attendance.objects.all()  # Fetch all attendance records

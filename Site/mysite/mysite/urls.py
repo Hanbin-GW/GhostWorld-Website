@@ -27,6 +27,7 @@ urlpatterns = [
     path('rule/', views.rule, name='rule'),
     path('ruleEn/', views.ruleEn, name='ruleEn'),
     path('attendance/', views.employee_attendance, name='attendance'),
+    path('intro/', views.intro, name='intro'),
     path('create_ticket/', views.create_ticket, name='create_ticket'),
     path('ticket/<int:ticket_id>/', views.ticket_conversation, name='ticket_conversation'),
     path('support/ticket/<int:ticket_id>/', views.admin_ticket_conversation, name='admin_ticket_conversation'),
