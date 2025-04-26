@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/component.css' %}">
+    <link rel="stylesheet" href="{% static 'css/card.css' %}">
+</head>
+
+<div class="alert">
+    <div class="alert-title">
+        <span class="alert-icon">⚠️</span>
+        <span>Working In Progress</span>
+    </div>
+    <div class="alert-message">
+        This page is still Testing in process...<br>
+    </div>
+</div>
+
+<h1 style="text-align: center;">Custom Items</h1>
+
+<div class="card-container">
+    <ul class="card-list">
+        {% for item in items %}
+        <li class="card-item">
+            {% if item.image %}
+                <img src="{{ item.image.url }}" alt="{{ item.title }}">
+            {% endif %}
+            <h3>{{ item.title }}</h3>
+            <p>{{ item.description|truncatewords:15 }}</p>
+        </li>
+        {% empty %}
+        <li>No items available.</li>
+        {% endfor %}
+    </ul>
+</div>
+{% endblock %}

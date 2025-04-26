@@ -5,7 +5,7 @@ from django.contrib.auth.models import User
 # Create your models here.
 class CustomItem(models.Model):
     title = models.CharField(max_length=100)
-    image = models.ImageField(upload_to="media/CI")
+    image = models.ImageField(upload_to="CI/")
     description = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 
@@ -20,7 +20,7 @@ class CustomItem(models.Model):
 
 class CustomRole(models.Model):
     title = models.CharField(max_length=100)
-    image = models.ImageField(upload_to="media/CR")
+    image = models.ImageField(upload_to="CR/")
     description = models.TextField()
     created_at = models.DateTimeField(auto_now_add=True)
 

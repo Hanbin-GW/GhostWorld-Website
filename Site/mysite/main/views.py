@@ -30,7 +30,8 @@ def ruleEn(request):
     return render(request, 'ghost_world_rules_en.html')
 
 def custom_item(request):
-    return render(request, 'CustomItem.html')
+    items = CustomItem.objects.all()
+    return render(request, 'Plugins/CustomItem.html', {'items': items})
 
 def classic(request):
     return render(request, 'Plugins/Classic.html')

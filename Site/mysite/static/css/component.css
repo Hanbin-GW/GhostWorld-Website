@@ -23,3 +23,20 @@
 .alert-icon {
     font-size: 28px; 
 } 
+
+.card {
+    width: 100%; 
+    max-width: 250px; 
+    background: white;
+    border: solid 2px silver;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.card img {
+    width: 100%;
+    height: auto;
+    border-radius: 5px;
+}

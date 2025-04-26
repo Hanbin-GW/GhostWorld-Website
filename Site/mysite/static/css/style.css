@@ -1,4 +1,19 @@
-/* static/css/style.css */
+.about-container {
+  max-width: 900px;
+  margin: 0 auto; /* 가운데 정렬 */
+  padding: 0 20px; /* 좌우 여백 */
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+}
+
+.no-bullets {
+  list-style-type: none;
+  padding: 0;
+  margin: 0;
+}
 
 .navbar {
   background-color: #111;  /* 어두운 배경 */
