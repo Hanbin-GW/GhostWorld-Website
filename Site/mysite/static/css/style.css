@@ -4,6 +4,32 @@
   padding: 0 20px; /* 좌우 여백 */
 }
 
+.plugin-image-container {
+  margin-top: 30px;
+  text-align: left;
+  padding: 20px;
+}
+
+.plugin-image-container img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.plugin-textarea {
+  width: 400px;     /* 가로 길이 고정 */
+  height: 150px;    /* 세로 높이 */
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  resize: vertical; /* 사용자가 세로 크기 조절만 가능 */
+  font-size: 14px;
+}
+.plugin-text-container {
+  margin-top: 20px;
+  display: flex;
+  justify-content: center; /* 가로 가운데 정렬 */
+}
 html, body {
   margin: 0;
   padding: 0;
