@@ -38,7 +38,7 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    # 추가
+    'markdownify',
     'django.contrib.sites',
     'allauth',
     'allauth.account',

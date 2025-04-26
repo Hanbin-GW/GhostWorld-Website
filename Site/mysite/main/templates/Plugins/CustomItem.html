@@ -1,6 +1,6 @@
 {% extends 'base.html' %}
 {% load static %}
-
+{% load markdownify %}
 {% block content %}
 <head>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
@@ -27,7 +27,10 @@
             <img src="{{ item.image.url }}" alt="{{ item.title }}">
         {% endif %}
         <h3>{{ item.title }}</h3>
-        <p>{{ item.description|truncatewords:15 }}</p>
+        <div class="card-description">
+            {{ item.description|markdownify }}
+        </div>
+        <!-- <p>{{ item.description|linebreaksbr|truncatewords:15 }}</p> -->
     </div>
     {% empty %}
         <p>No items available.</p>

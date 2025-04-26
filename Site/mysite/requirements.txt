@@ -7,3 +7,4 @@ channels_redis
 gunicorn
 whitenoise
 requests
+django-markdownify
