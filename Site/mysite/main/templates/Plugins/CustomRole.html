@@ -3,5 +3,39 @@
 {% load markdownify %}
 
 {% block content %}
+<head>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/component.css' %}">
+    <link rel="stylesheet" href="{% static 'css/card.css' %}">
+</head>
+
+<div class="alert">
+    <div class="alert-title">
+        <span class="alert-icon">⚠️</span>
+        <span>Working In Progress</span>
+    </div>
+    <div class="alert-message">
+        This page is still Testing in process...<br>
+    </div>
+</div> 
+
+<h1 style="text-align: center;">Custom Roles</h1>
+
+<div class="card-container">
+    {% for item in items %}
+    <div class="card-item">
+        {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.title }}">
+        {% endif %}
+        <h3>{{ item.title }}</h3>
+        <div class="card-description">
+            {{ item.description|markdownify }}
+        </div>
+        <!-- <p>{{ item.description|linebreaksbr|truncatewords:15 }}</p> -->
+    </div>
+    {% empty %}
+        <p>No items available.</p>
+    {% endfor %}
+</div>
 
 {% endblock %}

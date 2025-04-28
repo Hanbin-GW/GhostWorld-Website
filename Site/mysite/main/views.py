@@ -33,6 +33,10 @@ def custom_item(request):
     items = CustomItem.objects.all()
     return render(request, 'Plugins/CustomItem.html', {'items': items})
 
+def custom_role(request):
+    roles = CustomRole.objects.all()
+    return render(request, 'Plugins/CustomRole.html', {'roles': roles})
+
 def classic(request):
     return render(request, 'Plugins/Classic.html')
 

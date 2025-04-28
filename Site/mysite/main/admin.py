@@ -10,6 +10,8 @@ admin.site.index_title = "Welcome to Ghost World Admin"
 
 admin.site.register(CustomItem)
 
+admin.site.register(CustomRole)
+
 admin.site.register(Attendance)
 
 admin.site.register(Ticket)
