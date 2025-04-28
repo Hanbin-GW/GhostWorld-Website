@@ -7,11 +7,11 @@ from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
 
-from allauth.socialaccount.providers.oauth2.views import (
-    OAuth2Adapter,
-    OAuth2CallbackView,
-    OAuth2LoginView,
-)
+# from allauth.socialaccount.providers.oauth2.views import (
+#     OAuth2Adapter,
+#     OAuth2CallbackView,
+#     OAuth2LoginView,
+# )
 # Create your views here.
 
 def index(request):
