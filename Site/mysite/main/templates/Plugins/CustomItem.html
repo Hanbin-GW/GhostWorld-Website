@@ -1,6 +1,7 @@
 {% extends 'base.html' %}
 {% load static %}
 {% load markdownify %}
+
 {% block content %}
 <head>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
@@ -18,22 +19,23 @@
     </div>
 </div> 
 
-<h1 style="text-align: center;">Custom Items</h1>
+<h1 style="text-align: center;">Custom Roles</h1>
 
 <div class="card-container">
-    {% for role in roles %}
+    {% for item in items %}
     <div class="card-item">
-        {% if role.image %}
-            <img src="{{ role.image.url }}" alt="{{ role.title }}">
+        {% if item.image %}
+            <img src="{{ item.image.url }}" alt="{{ item.title }}">
         {% endif %}
-        <h3>{{ role.title }}</h3>
+        <h3>{{ item.title }}</h3>
         <div class="card-description">
-            {{ role.description|markdownify }}
+            {{ item.description|markdownify }}
         </div>
         <!-- <p>{{ item.description|linebreaksbr|truncatewords:15 }}</p> -->
     </div>
     {% empty %}
-        <p>No Custom Roles available.</p>
+        <p>No items available.</p>
     {% endfor %}
 </div>
+
 {% endblock %}
