@@ -1,0 +1,103 @@
+{% extends 'base.html' %}
+{% block title %}Ghost World - Rules{% endblock %}
+{% load static %}
+
+{% block content %}
+  <div class="rules-container">
+    <table class="rule-table">
+      <thead>
+        <tr>
+          <th class="rule-type">Category</th>
+          <th class="rule-code">Code</th>
+          <th class="rule-description">Description</th>
+          <th class="rule-penalty">Penalty</th>
+        </tr>
+      </thead>
+      <tbody>
+        <!-- 모든 카테고리 완성된 규칙 포함 -->
+        <tr>
+          <td class="section">직무유기</td>
+          <td>[1-1]</td>
+          <td class="rule-text">게임 불참</td>
+          <td>7d</td>
+        </tr>
+        <tr><td></td><td>[1-2]</td><td class="rule-text">벽에 낙서(정치적, 성적 등)</td><td>14d~영구 정지</td></tr>
+        <tr><td></td><td>[1-3]</td><td class="rule-text">지상 존버 (경비, 기동특무부대, 혼반)</td><td>7d</td></tr>
+        <tr class="exception-row"><td></td><td class="rule-code">예외</td><td class="exception-text">• 길 안내용 화살표<br>• 대치 상황</td><td>해당 없음</td></tr>
+
+        <tr><td class="section">학살</td><td>[1-1]</td><td class="rule-text">D계급 2명 이상 학살</td><td>20d~30d</td></tr>
+        <tr><td></td><td>[1-2]</td><td class="rule-text">과학자 학살 (혼반)</td><td>20d~30d</td></tr>
+        <tr class="exception-row"><td></td><td class="rule-code">예외</td><td class="exception-text">• 반란인 경우<br>• 수류탄 등 위협<br>• 죄수 vs 과학자<br>• 체포 도중 도주</td><td>해당 없음</td></tr>
+
+        <tr><td class="section">체포</td><td>[1-1]</td><td class="rule-text">체포 후 살해</td><td>7d~14d</td></tr>
+        <tr><td></td><td>[1-2]</td><td class="rule-text">중립 체포 후 살해</td><td>7d</td></tr>
+        <tr class="exception-row"><td></td><td class="rule-code">예외</td><td class="exception-text">• 같은 진영 간<br>• 도발 시 ("나 죽여봐라")</td><td>해당 없음</td></tr>
+
+        <tr><td class="section">기타</td><td>[1-1]</td><td class="rule-text">친목 (반말, 친플 등)</td><td>1y~영구정지</td></tr>
+        <tr><td></td><td>[1-2]</td><td class="rule-text">비인가 프로그램</td><td>영구정지</td></tr>
+        <tr><td></td><td>[1-3]</td><td class="rule-text">플러그인 악용</td><td>영구정지</td></tr>
+        <tr><td></td><td>[1-4]</td><td class="rule-text">제재 회피 (부계정/VPN)</td><td>본계정+부계정 영구정지</td></tr>
+        <tr><td></td><td>[1-5]</td><td class="rule-text">버그 악용</td><td>영구 정지</td></tr>
+        <tr><td></td><td>[1-6]</td><td class="rule-text">유명인 저격</td><td>30d</td></tr>
+        <tr><td></td><td>[1-7]</td><td class="rule-text">무능발언</td><td>30d~1y</td></tr>
+        <tr><td></td><td>[1-8]</td><td class="rule-text">유저비하/조리돌림</td><td>30d</td></tr>
+        <tr><td></td><td>[1-9]</td><td class="rule-text">부적절한 닉네임</td><td>제재소명 or 영구정지</td></tr>
+        <tr><td></td><td>[1-10]</td><td class="rule-text">규칙 허위 유포</td><td>영구정지</td></tr>
+        <tr><td></td><td>[1-11]</td><td class="rule-text">관리자 사칭</td><td>영구정지</td></tr>
+        <tr class="exception-row"><td></td><td class="rule-code">예외</td><td class="exception-text">• 없음</td><td>해당 없음</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+
+  <style>
+    .rules-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+    .rule-table {
+      width: 100%;
+      border-collapse: separate;
+      border-spacing: 0;
+      margin: 20px 0;
+      font-size: 16px;
+      background-color: #111;
+      color: white;
+    }
+    .rule-table th,
+    .rule-table td {
+      border: 1px solid #666;
+      padding: 10px;
+      text-align: left;
+    }
+    .rule-table td.section {
+      border-left: none;
+      border-right: none;
+      background-color: #111;
+    }
+    .rule-table thead {
+      background-color: #222;
+      text-shadow: 2px 2px 4px goldenrod;
+    }
+    .rule-type {
+      color: silver;
+      font-size: 20px;
+    }
+    .rule-text {
+      color: red;
+      font-size: 16px;
+    }
+    .exception-text {
+      color: greenyellow;
+      font-size: 15px;
+      text-shadow: 1px 1px 2px lime;
+    }
+    .exception-row td {
+      background-color: #222;
+    }
+    .rule-table td[colspan="2"] {
+      text-align: left;
+    }
+  </style>
+{% endblock %}

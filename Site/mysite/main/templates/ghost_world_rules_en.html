@@ -1,130 +1,155 @@
-
 {% extends 'base.html' %}
-
-{% load static %} 
-<head>
-      {% block title %}Ghost World - Rules{% endblock %}
-</head>
-<style>
-      body{
-          background-image: url("https://cdn.discordapp.com/attachments/1052780891300184096/1150986586466488320/ghostworld.png");
-          background-size: cover;
-          background-attachment: fixed;
-          background-position: center;
-          color: white;
-      }
-    .RuleType{
-          color: silver;
-          font-size: 200%;
-          text-shadow: 2px 2px 6px goldenrod;
-    }
-    .RuleText{
-          color: red;
-          font-size: 130%;
-    }
-    .Exception{
-          color:yellow;
-          font-size: 160%;
-          text-shadow: 2px 2px 2px greenyellow;
-    }.ExceptionText{
-          color:greenyellow;
-          font-size: 120%;
-    }
-</style>
+{% block title %}Ghost World - Rules{% endblock %}
+{% load static %}
 
 {% block content %}
-<br/>
-<h1 style="color: #4400ff; text-shadow: 2px 2px 4px whitesmoke; font-size: 300%;">Ghost Server Rules</h1>
-<h2 class="RuleType">Rules Regarding Allies / Neutrals</h2>
-<h2 style="color: black;"> <span style="color:orange">D-Class</span> <span style="color:goldenrod">Scientists</span> are also included.</h2>
-<h3 style="color: orangered; font-size: 170%; text-shadow: 2px 2px 4px red;">-Penalties</h3>
-<p class="RuleText">[1-1] Trolling teammates with doors or elevators / 3d~7d</p>
-<p class="RuleText">[1-2] Trolling with SCP-914 among allies or neutrals / 3d~14d</p>
-<p class="RuleText">[1-3] Stealing items during SCP-914 upgrades among allies or neutrals / 3d~14d</p>
-<p class="RuleText">[1-4] Team-killing with SCP-018 or SCP-244 among allies / 7d~14d</p>
-<p class="RuleText">[1-5] D-Class or Scientists lingering on the surface when they can escape / 5d~7d</p>
-<h3 class="Exception">-Exceptions</h3>
-<p class="ExceptionText">• Trolling or stealing using SCP-914 among enemies</p>
-<p class="ExceptionText">• Trolling with doors or elevators among neutrals</p><br/>
-<hr>
-<h2 class="RuleType">Rules for SCP Faction</h2>
-<h3 style="color: orangered; font-size: 170%; text-shadow: 2px 2px 4px red;">-Penalties</h3>
-<p class="RuleText">[1-1] Escaping or committing suicide as an SCP, or intentionally rushing into death / 7d</p>
-<p class="RuleText">[1-2] SCP-079 intentionally takes damage or dies from Tesla gates / 5d (7d~14d if death occurs)</p>
-<p class="RuleText">[1-3] SCP-079 trolls with doors or traps allies intentionally / 5d~14d</p>
-<p class="RuleText">[1-4] SCP-096 intentionally breaks railgun or key doors / 5d</p>
-<p class="RuleText">[1-5] D-Class or Scientists lingering on surface when escape is possible / 5d~7d</p>
-<p class="RuleText">[1-6] SCP-049-2 commits suicide, escapes, or trolls intentionally / 7d~14d</p>
-<p class="RuleText">[1-7] SCP-3114 uses SCP-018 to intentionally harm or kill another SCP / 14d</p>
-<p class="RuleText">[1-8] Not turning off generators despite SCP-079 requesting it / 7d</p>
-<p class="RuleText">[1-9] SCP-939 causes harm via voice chat with profanity, politics, slurs, or sexual content / 14d~Permanent Ban</p>
-<p class="RuleText">→ Both the SCP-939 and the person who gave the voice will be penalized.</p>
-<h3 class="Exception">• Exceptions</h3>
-<p class="ExceptionText">• If the SCP is trapped</p>
-<p class="ExceptionText">• If suicide or escape was caused by a game bug</p>
-<p class="ExceptionText">• If SCP-049-2 refuses to revive after death</p><br/>
-<hr/>
-<h2 class="RuleType">Voice Chat Rules</h2>
-<h3 style="color: orangered; font-size: 170%; text-shadow: 2px 2px 4px red;">• Penalties</h3>
-<p class="RuleText">[1-1] Playing soundpads, soundboards, music, etc. / 7d~14d</p>
-<p class="RuleText">[1-2] Continuously voice trolling after being told to stop / 7d</p>
-<p class="RuleText">[1-3] Burping, loud noises, wind, voice modification / 7d~Permanent Ban</p>
-<p class="RuleText">[1-4] Inciting disputes or witch hunting / 30d~1y</p>
-<p class="RuleText">[1-5] Using profanity or vulgar language / 7d~14d</p>
-<p class="RuleText">[1-6] Sexual, political, or extremist remarks / Permanent Ban</p>
-<p class="RuleText">[1-7] Mentioning other servers / 5d</p>
-<p class="RuleText">[1-8] Insulting other or Ghost server / 14d~30d</p>
-<p class="RuleText">[1-9] Insulting or criticizing staff or server owner / 30d~100d</p>
-<p class="RuleText">[1-10] Mentioning specific incidents, people, groups, or terrorism / 30d~Permanent Ban</p>
-<p class="RuleText">[1-11] Making parental insults / Permanent Ban</p>
-<h3 class="Exception">• Exceptions</h3>
-<p class="ExceptionText">• Swearing out of surprise upon encountering an enemy</p>
-<hr>
-<h2 class="RuleType">Neglect of Duty Rules</h2>
-<h3 style="color: orangered; font-size: 170%; text-shadow: 2px 2px 4px red;">-Penalties</h3>
-<p class="RuleText">[1-1] Not participating in the game / 7d</p>
-<p class="RuleText">[1-2] Graffiti on walls (profanity, sexual, political, extremist, etc.) / 14d~Permanent Ban</p>
-<p class="RuleText">[1-3] MTF, Guards, or Chaos hiding on the surface / 7d</p>
-<h3 class="Exception">• Exceptions</h3>
-<p class="ExceptionText">• Drawing arrows to guide direction</p>
-<p class="ExceptionText">• Facing off against another faction</p>
-<hr>
-<h2 class="RuleType">Massacre Rules <span style="color: red;">(To Be Updated)</span></h2>
-<h3 style="color: blue;">-Applies to Facility Guards, MTF, and Chaos Insurgency-</h3>
-<h3 style="color: orangered; font-size: 170%; text-shadow: 2px 2px 4px red;">-Penalties</h3>
-<p class="RuleText">Killing more than 2 D-Class regardless of zone / 20d~30d</p> 
-<p class="RuleText">[1-2] Killing more than 2 Scientists as Chaos / 20d~30d</p>
-<h3 class="Exception">• Exceptions</h3>
-<p class="ExceptionText">• If the D-Class or Scientist is with Chaos</p>
-<p class="ExceptionText">• If threatened with a grenade or SCP-018</p>
-<p class="ExceptionText">• If it’s between D-Class and Scientists</p>
-<p class="ExceptionText">• If a captured D-Class escapes during escort</p>
-<hr>
-<h2 class="RuleType">Arrest Rules</h2>
-<h3 style="color: orangered; font-size: 170%; text-shadow: 2px 2px 4px red;">-Penalties</h3>
-<p class="RuleText">[1-1] Killing a captured individual / 7d ~ 14d</p>
-<p class="RuleText">→ (Killing captured neutrals like D-Class or Scientists with weapons or SCPs)</p>
-<p class="RuleText">[1-2] Killing neutrals after arrest / 7d</p>
-<p class="RuleText">→ (Example: A D-Class arrests a Scientist, but another D-Class intentionally kills them)</p>
-<h3 class="Exception">• Exceptions</h3>
-<p class="ExceptionText">• Chaos vs Guards/MTF can kill each other post-arrest</p>
-<p class="ExceptionText">• If the arrested person refuses to comply or mocks arrest ("Just kill me lol")</p>
-<hr>
-<h2 class="RuleType">Other Rules</h2>
-<h3 style="color: orangered; font-size: 170%; text-shadow: 2px 2px 4px red;">-Penalties</h3>
-<p class="RuleText">[1-1] Forming cliques (casual speech, personal stories, titles, excluding users, favoritism, screen sharing in-game) / 1y~Permanent Ban</p>
-<p class="RuleText">[1-2] Using unauthorized software / Permanent Ban</p>
-<p class="RuleText">[1-3] Exploiting plugins / Permanent Ban</p>
-<p class="RuleText">[1-4] Logging in with an alt or using VPN during ban period / Main + Alt account Permanent Ban</p>
-<p class="RuleText">[1-5] Exploiting bugs / Permanent Ban<br>→ (e.g., staying in unreachable spots for over 2 minutes, using Alt+Tab bug)</p>
-<p class="RuleText">[1-6] Targeting specific users (streamers, YouTubers, etc.) / 30d</p>
-<p class="RuleText">[1-7] Making "useless" remarks / 30d~1y</p>
-<p class="RuleText">[1-8] Insulting or mocking other users / 30d</p>
-<p class="RuleText">[1-9] Inappropriate usernames (sexual, vulgar, political) / Must rename or Permanent Ban</p>
-<p class="RuleText">[1-10] Spreading false rules / Permanent Ban</p>
-<p class="RuleText">[1-11] Impersonating staff / Permanent Ban</p>
-<p class="RuleText">( Rule [1-1] is absolutely not tolerated and may result in strong penalties. Please separate private and public matters. )</p>
-<h3 class="Exception">• Exceptions</h3>
-<p class="ExceptionText">• None</p>
-<hr>
+  <table class="rule-table">
+    <thead>
+      <tr>
+        <th class="rule-type">Category</th>
+        <th class="rule-code">Code</th>
+        <th class="rule-description">Description</th>
+        <th class="rule-penalty">Penalty</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Allied / Neutral Rules -->
+      <tr class="section">
+        <td rowspan="6">Allied / Neutral</td>
+        <td>[1-1]</td>
+        <td class="rule-text">Trolling with doors or elevators among allies</td>
+        <td>3d~7d</td>
+      </tr>
+      <tr><td>[1-2]</td><td class="rule-text">Trolling with SCP-914 upgrades among allies/neutrals</td><td>3d~14d</td></tr>
+      <tr><td>[1-3]</td><td class="rule-text">Stealing items during SCP-914 upgrades</td><td>3d~14d</td></tr>
+      <tr><td>[1-4]</td><td class="rule-text">Teamkilling with SCP-018 or SCP-244</td><td>7d~14d</td></tr>
+      <tr><td>[1-5]</td><td class="rule-text">Staying on surface as Class-D or Scientist when able to escape</td><td>5d~7d</td></tr>
+      <tr class="exception-row"><td>Exception</td><td colspan="2" class="exception-text">• Trolling or stealing using SCP-914 between enemies<br>• Trolling with doors or elevators among neutrals</td><td>Not applicable</td></tr>
+
+      <!-- SCP Rules -->
+      <tr class="section">
+        <td rowspan="10">SCP</td>
+        <td>[1-1]</td>
+        <td class="rule-text">SCP suicide, escaping, or intentional death</td>
+        <td>7d</td>
+      </tr>
+      <tr><td>[1-2]</td><td class="rule-text">SCP-079 taking Tesla damage or dying intentionally</td><td>5d / 7~14d if death</td></tr>
+      <tr><td>[1-3]</td><td class="rule-text">SCP-079 trolling with doors or trapping intentionally</td><td>5d~14d</td></tr>
+      <tr><td>[1-4]</td><td class="rule-text">SCP-096 destroying railgun or main doors intentionally</td><td>5d</td></tr>
+      <tr><td>[1-5]</td><td class="rule-text">Staying on surface as Class-D or Scientist</td><td>5d~7d</td></tr>
+      <tr><td>[1-6]</td><td class="rule-text">SCP-049-2 suiciding, escaping, or trolling intentionally</td><td>7d~14d</td></tr>
+      <tr><td>[1-7]</td><td class="rule-text">SCP-3114 harming or killing SCPs with SCP-018</td><td>14d</td></tr>
+      <tr><td>[1-8]</td><td class="rule-text">Not turning off generators when requested by SCP-079</td><td>7d</td></tr>
+      <tr><td>[1-9]</td><td class="rule-text">SCP-939 using offensive, political, or sexual voice lines</td><td>14d~Permanent Ban</td></tr>
+      <tr class="exception-row"><td>Exception</td><td colspan="2" class="exception-text">• SCP is trapped<br>• Suicide/escape due to bug<br>• SCP-049-2 refusing revival after death</td><td>Not applicable</td></tr>
+
+      <!-- Voice Rules -->
+      <tr class="section">
+        <td rowspan="12">Voice</td>
+        <td>[1-1]</td>
+        <td class="rule-text">Using soundboards, music, etc.</td>
+        <td>7d~14d</td>
+      </tr>
+      <tr><td>[1-2]</td><td class="rule-text">Continuous voice trolling despite warnings</td><td>7d</td></tr>
+      <tr><td>[1-3]</td><td class="rule-text">Disruptive sounds (burps, wind, voice changers)</td><td>7d~Permanent Ban</td></tr>
+      <tr><td>[1-4]</td><td class="rule-text">Instigating disputes or witch-hunting</td><td>30d~1y</td></tr>
+      <tr><td>[1-5]</td><td class="rule-text">Using profanity or slurs</td><td>7d~14d</td></tr>
+      <tr><td>[1-6]</td><td class="rule-text">Sexual, political, or extreme-right speech</td><td>Permanent Ban</td></tr>
+      <tr><td>[1-7]</td><td class="rule-text">Mentioning other servers</td><td>5d</td></tr>
+      <tr><td>[1-8]</td><td class="rule-text">Insulting other or this server</td><td>14d~30d</td></tr>
+      <tr><td>[1-9]</td><td class="rule-text">Insulting admin or server owner</td><td>30d~100d</td></tr>
+      <tr><td>[1-10]</td><td class="rule-text">Mentioning specific incidents or terrorism</td><td>30d~Permanent Ban</td></tr>
+      <tr><td>[1-11]</td><td class="rule-text">Family insults ("pad-rip")</td><td>Permanent Ban</td></tr>
+      <tr class="exception-row"><td>Exception</td><td colspan="2" class="exception-text">• Swearing out of surprise when meeting enemies</td><td>Not applicable</td></tr>
+
+      <!-- Negligence -->
+      <tr class="section">
+        <td rowspan="4">Negligence</td>
+        <td>[1-1]</td>
+        <td class="rule-text">Not participating in the game</td>
+        <td>7d</td>
+      </tr>
+      <tr><td>[1-2]</td><td class="rule-text">Graffiti with profanity, sexual or political content</td><td>14d~Permanent Ban</td></tr>
+      <tr><td>[1-3]</td><td class="rule-text">Camping on surface as guard, MTF, or Chaos</td><td>7d</td></tr>
+      <tr class="exception-row"><td>Exception</td><td colspan="2" class="exception-text">• Using arrows for navigation<br>• In confrontation with enemies</td><td>Not applicable</td></tr>
+
+      <!-- Massacre -->
+      <tr class="section">
+        <td rowspan="4">Massacre</td>
+        <td>[1-1]</td>
+        <td class="rule-text">Killing 2+ Class-Ds (all zones)</td>
+        <td>20d~30d</td>
+      </tr>
+      <tr><td>[1-2]</td><td class="rule-text">Killing 2+ Scientists (by Chaos)</td><td>20d~30d</td></tr>
+      <tr class="exception-row"><td>Exception</td><td colspan="2" class="exception-text">• If they are rebels<br>• If threatening with grenades/SCP-018<br>• Conflict between Class-D and Scientists<br>• Escaping during arrest</td><td>Not applicable</td></tr>
+
+      <!-- Arrest -->
+      <tr class="section">
+        <td rowspan="4">Arrest</td>
+        <td>[1-1]</td>
+        <td class="rule-text">Killing after arrest</td>
+        <td>7d~14d</td>
+      </tr>
+      <tr><td>[1-2]</td><td class="rule-text">Neutral factions killing arrested</td><td>7d</td></tr>
+      <tr class="exception-row"><td>Exception</td><td colspan="2" class="exception-text">• Chaos vs Guards/MTF mutual arrests<br>• When provoked ("Kill me lol")</td><td>Not applicable</td></tr>
+
+      <!-- Miscellaneous -->
+      <tr class="section">
+        <td rowspan="12">Miscellaneous</td>
+        <td>[1-1]</td>
+        <td class="rule-text">Forming cliques (personal talk, favoritism, etc.)</td>
+        <td>1y~Permanent Ban</td>
+      </tr>
+      <tr><td>[1-2]</td><td class="rule-text">Using unauthorized programs</td><td>Permanent Ban</td></tr>
+      <tr><td>[1-3]</td><td class="rule-text">Exploiting plugins</td><td>Permanent Ban</td></tr>
+      <tr><td>[1-4]</td><td class="rule-text">Evading bans (alts/VPN)</td><td>Main+Alt: Permanent Ban</td></tr>
+      <tr><td>[1-5]</td><td class="rule-text">Bug abuse (e.g. unreachable spots, alt+tab exploits)</td><td>Permanent Ban</td></tr>
+      <tr><td>[1-6]</td><td class="rule-text">Targeting specific users (streamers, etc.)</td><td>30d</td></tr>
+      <tr><td>[1-7]</td><td class="rule-text">Calling others useless</td><td>30d~1y</td></tr>
+      <tr><td>[1-8]</td><td class="rule-text">Belittling or mocking others</td><td>30d</td></tr>
+      <tr><td>[1-9]</td><td class="rule-text">Inappropriate nickname (sexual, political, etc.)</td><td>Explanation or Permanent Ban</td></tr>
+      <tr><td>[1-10]</td><td class="rule-text">Spreading false rules</td><td>Permanent Ban</td></tr>
+      <tr><td>[1-11]</td><td class="rule-text">Impersonating admin</td><td>Permanent Ban</td></tr>
+      <tr class="exception-row"><td>Exception</td><td colspan="2" class="exception-text">• None</td><td>Not applicable</td></tr>
+    </tbody>
+  </table>
+
+  <style>
+    .rule-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 16px;
+      background-color: #111;
+      color: white;
+    }
+    .rule-table th, .rule-table td {
+      border: 1px solid #666;
+      padding: 10px;
+      text-align: left;
+    }
+    .rule-table thead {
+      background-color: #222;
+      text-shadow: 2px 2px 4px goldenrod;
+    }
+    .rule-type {
+      color: silver;
+      font-size: 20px;
+    }
+    .rule-text {
+      color: red;
+      font-size: 16px;
+    }
+    .exception-text {
+      color: greenyellow;
+      font-size: 15px;
+      text-shadow: 1px 1px 2px lime;
+    }
+    .exception-row td {
+      background-color: #222;
+    }
+    .section td:first-child {
+      font-weight: bold;
+    }
+  </style>
 {% endblock %}

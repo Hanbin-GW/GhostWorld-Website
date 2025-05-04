@@ -83,10 +83,20 @@
     transition: all 0.3s ease;
     padding: 5px;
 }
-.card-item:hover .card-description {
-    overflow-y: auto; /* hover 시 스크롤 가능 */
-    max-height: 200px; /* 높이 늘려서 다 볼 수 있게 */
+
+.card-description p,
+.card-description ul,
+.card-description h3 {
+    margin: 0 0 10px 0;
+    line-height: 1.4;
 }
+.card-description ul {
+    padding-left: 20px;
+}
+.card-description li {
+    margin-bottom: 4px;
+}
+
 .card-description::-webkit-scrollbar {
     width: 6px;
 }
@@ -102,6 +112,7 @@
 
 
 .card-item:hover .card-description {
-    max-height: 500px; /* Hover 시 설명이 길어져서 다 보이게 */
-    white-space: normal; /* hover 하면 줄바꿈 자연스럽게 */
+    overflow-y: auto;
+    max-height: 500px;
+    white-space: normal; /* ✅ 이 줄이 핵심 */
 }

@@ -4,6 +4,12 @@
 
 {% block content %}
 
+<style>
+    body{
+        background-color: aliceblue;
+    }
+</style>
+
 <head>
     <link rel="stylesheet" href="{% static 'css/indexstyle.css' %}">
     <link rel="stylesheet" href="{% static 'css/Nav.css' %}">
@@ -26,7 +32,7 @@
     </div>
 
     <div class="nav-card">
-        <a href="#">
+        <a href="{% url 'custom_role' %}">
             <img src="{% static 'images/management.png' %}" alt="..." class="nav-img">
             <h3 class="nav-title-text">CustomRole<br> Plugin</h3>
         </a>

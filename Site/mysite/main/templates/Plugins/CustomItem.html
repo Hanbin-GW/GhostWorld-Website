@@ -19,7 +19,7 @@
     </div>
 </div> 
 
-<h1 style="text-align: center;">Custom Items</h1>
+<h1 style="text-align: center;color: aliceblue;">Custom Items</h1>
 
 <div class="card-container">
     {% for item in items %}
@@ -29,7 +29,7 @@
         {% endif %}
         <h3>{{ item.title }}</h3>
         <div class="card-description">
-            {{ item.description|markdownify }}
+            {{ item.description|markdownify|safe }}
         </div>
         <!-- <p>{{ item.description|linebreaksbr|truncatewords:15 }}</p> -->
     </div>

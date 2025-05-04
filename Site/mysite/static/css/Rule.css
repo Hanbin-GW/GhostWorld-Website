@@ -1,0 +1,31 @@
+.RuleType{
+    color: silver;
+    font-size: 200%;
+    text-shadow: 2px 2px 6px goldenrod;
+}
+.RuleText{
+    color: red;
+    font-size: 130%;
+}
+.Exception{
+    color:yellow;
+    font-size: 160%;
+    text-shadow: 2px 2px 2px greenyellow;
+}.ExceptionText{
+    color:greenyellow;
+    font-size: 120%;
+}
+
+.rulescontainer {
+    max-width: 900px;
+    margin-left: 40px;  /* ← 여기 여백 설정 */
+    padding: 0 20px;
+}
+
+body{
+    background-image: url('../images/140somewhere.jpg'); /* 이미지 경로 */
+    background-size: cover;
+    background-repeat: no-repeat;
+    background-attachment: fixed; /* 스크롤해도 고정 */
+    background-position: center;
+}
