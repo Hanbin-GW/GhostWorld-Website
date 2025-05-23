@@ -13,6 +13,7 @@ urlpatterns = [
     path('plugin/', views.plugin, name='plugin'),
     path('rule/', views.rule, name='rule'),
     path('ruleEn/', views.ruleEn, name='ruleEn'),
+    path('dev', views.devp, name='dev'),
     path('attendance/', views.employee_attendance, name='attendance'),
     path('intro/', views.intro, name='intro'),
     path('create_ticket/', views.create_ticket, name='create_ticket'),
@@ -21,6 +22,7 @@ urlpatterns = [
     path('custom_item/', views.custom_item, name='custom_item'),
     path('custom_role/', views.custom_role, name='custom_role'),
     path('plugin/classic/', views.classic, name='classic'),
+    path('cdc',views.cdc, name='cdc'),
 ]
 
 # 👉 이걸 맨 마지막에 추가해줘야 해!!

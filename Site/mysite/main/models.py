@@ -1,6 +1,8 @@
 from django.db import models
 import os
 from django.contrib.auth.models import User
+from django.dispatch import receiver
+from django.db.models.signals import post_delete
 
 # Create your models here.
 class CustomItem(models.Model):
@@ -17,6 +19,11 @@ class CustomItem(models.Model):
             if os.path.isfile(self.image.path):
                 os.remove(self.image.path) 
         super().delete(*args, **kwargs)
+    
+@receiver(post_delete, sender=CustomItem)
+def delete_customitem_image(sender, instance, **kwargs):
+    if instance.image and os.path.isfile(instance.image.path):
+        os.remove(instance.image.path)
 
 class CustomRole(models.Model):
     title = models.CharField(max_length=100)

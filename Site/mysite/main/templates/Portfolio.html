@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    body{
+        background-color: aliceblue;
+    }
+</style>
+<head>
+    <link rel="stylesheet" href="{% static 'css/indexstyle.css' %}">
+    <link rel="stylesheet" href="{% static 'css/Nav.css' %}">
+    <link rel="stylesheet" href="{% static 'css/component.css' %}">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.js"></script>
+</head>
+<div class="nav-menu">
+    <div class="nav-card">
+        <a href="">
+            <img src="{% static 'images/plug-in.png' %}" alt="Plugin" class="nav-img">
+            <h3 class="nav-title-text">1. Introduction<br>2. Teacher Observations & Endorsements<br>3. Early Passion and Personal Journey<br>4. Family Inspiration: The Root of Empathy<br>5. Awards, Clubs, Social Contributions, and Volunteer <br></h3>
+        </a>
+    </div>
+    <div class="nav-card">
+         <a href="">
+            <img src="{% static 'images/plug-in.png' %}" alt="Plugin" class="nav-img">
+            <h3 class="nav-title-text">6. Academic Projects and Classroom Applications<br>7.  Independent Projects: Self-Led Innovation
+o   Ghost World
+
+o   MAMBAB
+<br></h3>
+        </a>
+    </div>
+    <div class="nav-card">
+        <a href="">
+            <img src="{% static 'images/plug-in.png' %}" alt="Plugin" class="nav-img">
+            <h3 class="nav-title-text">8. Conclusion: Why I Am a Major Fit<br>9. Appendix<br></h3>
+        </a>
+    </div>
+</div>
+{% endblock %}

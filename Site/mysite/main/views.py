@@ -43,6 +43,10 @@ def classic(request):
 def intro(request):
     return render(request, 'intro.html')
 
+def devp(request):
+    return render(request, 'Rule_dev.html')
+def cdc(request):
+    return render(request, 'Portfolio.html')
 def employee_attendance(request):
     form = AttendanceForm(request.POST or None)
     attendance_records = Attendance.objects.all()  # Fetch all attendance records

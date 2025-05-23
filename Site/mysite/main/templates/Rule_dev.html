@@ -1,103 +1,214 @@
 {% extends 'base.html' %}
 {% block title %}Ghost World - Rules{% endblock %}
 {% load static %}
-
 {% block content %}
-  <div class="rules-container">
-    <table class="rule-table">
-      <thead>
-        <tr>
-          <th class="rule-type">Category</th>
-          <th class="rule-code">Code</th>
-          <th class="rule-description">Description</th>
-          <th class="rule-penalty">Penalty</th>
-        </tr>
-      </thead>
-      <tbody>
-        <!-- 모든 카테고리 완성된 규칙 포함 -->
-        <tr>
-          <td class="section">직무유기</td>
-          <td>[1-1]</td>
-          <td class="rule-text">게임 불참</td>
-          <td>7d</td>
-        </tr>
-        <tr><td></td><td>[1-2]</td><td class="rule-text">벽에 낙서(정치적, 성적 등)</td><td>14d~영구 정지</td></tr>
-        <tr><td></td><td>[1-3]</td><td class="rule-text">지상 존버 (경비, 기동특무부대, 혼반)</td><td>7d</td></tr>
-        <tr class="exception-row"><td></td><td class="rule-code">예외</td><td class="exception-text">• 길 안내용 화살표<br>• 대치 상황</td><td>해당 없음</td></tr>
-
-        <tr><td class="section">학살</td><td>[1-1]</td><td class="rule-text">D계급 2명 이상 학살</td><td>20d~30d</td></tr>
-        <tr><td></td><td>[1-2]</td><td class="rule-text">과학자 학살 (혼반)</td><td>20d~30d</td></tr>
-        <tr class="exception-row"><td></td><td class="rule-code">예외</td><td class="exception-text">• 반란인 경우<br>• 수류탄 등 위협<br>• 죄수 vs 과학자<br>• 체포 도중 도주</td><td>해당 없음</td></tr>
-
-        <tr><td class="section">체포</td><td>[1-1]</td><td class="rule-text">체포 후 살해</td><td>7d~14d</td></tr>
-        <tr><td></td><td>[1-2]</td><td class="rule-text">중립 체포 후 살해</td><td>7d</td></tr>
-        <tr class="exception-row"><td></td><td class="rule-code">예외</td><td class="exception-text">• 같은 진영 간<br>• 도발 시 ("나 죽여봐라")</td><td>해당 없음</td></tr>
-
-        <tr><td class="section">기타</td><td>[1-1]</td><td class="rule-text">친목 (반말, 친플 등)</td><td>1y~영구정지</td></tr>
-        <tr><td></td><td>[1-2]</td><td class="rule-text">비인가 프로그램</td><td>영구정지</td></tr>
-        <tr><td></td><td>[1-3]</td><td class="rule-text">플러그인 악용</td><td>영구정지</td></tr>
-        <tr><td></td><td>[1-4]</td><td class="rule-text">제재 회피 (부계정/VPN)</td><td>본계정+부계정 영구정지</td></tr>
-        <tr><td></td><td>[1-5]</td><td class="rule-text">버그 악용</td><td>영구 정지</td></tr>
-        <tr><td></td><td>[1-6]</td><td class="rule-text">유명인 저격</td><td>30d</td></tr>
-        <tr><td></td><td>[1-7]</td><td class="rule-text">무능발언</td><td>30d~1y</td></tr>
-        <tr><td></td><td>[1-8]</td><td class="rule-text">유저비하/조리돌림</td><td>30d</td></tr>
-        <tr><td></td><td>[1-9]</td><td class="rule-text">부적절한 닉네임</td><td>제재소명 or 영구정지</td></tr>
-        <tr><td></td><td>[1-10]</td><td class="rule-text">규칙 허위 유포</td><td>영구정지</td></tr>
-        <tr><td></td><td>[1-11]</td><td class="rule-text">관리자 사칭</td><td>영구정지</td></tr>
-        <tr class="exception-row"><td></td><td class="rule-code">예외</td><td class="exception-text">• 없음</td><td>해당 없음</td></tr>
-      </tbody>
-    </table>
-  </div>
-
-
+<head>
+  <link rel="stylesheet" href="{% static 'css/Rule.css' %}">
   <style>
-    .rules-container {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding: 0 20px;
+    body {
+      background-image: url('/static/images/140somewhere.jpg');
+      background-size: cover;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      background-position: center;
+      background-color: black;
     }
-    .rule-table {
+    .rulescontainer {
+      /* background: rgba(255, 255, 255, 0.95); */
+      background: whitesmoke;
+      padding: 20px;
+      border-radius: 10px;
+      margin: 40px;
+    }
+    h1, h2 {
+      text-align: center;
+    }
+    table {
       width: 100%;
-      border-collapse: separate;
-      border-spacing: 0;
+      border-collapse: collapse;
       margin: 20px 0;
-      font-size: 16px;
-      background-color: #111;
-      color: white;
+      font-size: 1rem;
     }
-    .rule-table th,
-    .rule-table td {
-      border: 1px solid #666;
-      padding: 10px;
+    th, td {
+      border: 1px solid #888;
+      padding: 12px;
       text-align: left;
     }
-    .rule-table td.section {
-      border-left: none;
-      border-right: none;
-      background-color: #111;
+    th {
+      background-color: #f2f2f2;
     }
-    .rule-table thead {
-      background-color: #222;
-      text-shadow: 2px 2px 4px goldenrod;
-    }
-    .rule-type {
-      color: silver;
-      font-size: 20px;
-    }
-    .rule-text {
-      color: red;
-      font-size: 16px;
-    }
-    .exception-text {
-      color: greenyellow;
-      font-size: 15px;
-      text-shadow: 1px 1px 2px lime;
-    }
-    .exception-row td {
-      background-color: #222;
-    }
-    .rule-table td[colspan="2"] {
-      text-align: left;
+    .exception {
+      background-color: #ffe6e6;
     }
   </style>
+</head>
+
+<div class="rulescontainer">
+  <h1 style="color: #4400ff; text-shadow: 2px 2px 4px whitesmoke;">고스트 서버 규칙</h1>
+
+  {% comment %} 카테고리 반복 구조 시작 {% endcomment %}
+
+  <!-- 아군 / 중립 관련 규칙 -->
+  <section>
+    <h2>아군 / 중립 관련 규칙</h2>
+    <p><strong><span style="color:orange">죄수</span> <span style="color:goldenrod">과학자</span>도 포함됩니다.</strong></p>
+    <table>
+      <thead><tr><th>제재 사항</th><th>처벌</th></tr></thead>
+      <tbody>
+        <tr><td>[1-1] 아군끼리 문트롤 또는 앨베트롤</td><td>3d~7d</td></tr>
+        <tr><td>[1-2] SCP-914로 강화 트롤</td><td>3d~14d</td></tr>
+        <tr><td>[1-3] SCP-914 안에서 강화 중 아이템 스틸</td><td>3d~14d</td></tr>
+        <tr><td>[1-4] SCP-018, SCP-244로 팀킬</td><td>7d~14d</td></tr>
+        <tr><td>[1-5] 나갈 수 있는 상황에서 지상 존버</td><td>5d~7d</td></tr>
+      </tbody>
+    </table>
+    <table class="exception">
+      <thead><tr><th>예외 사항</th></tr></thead>
+      <tbody>
+        <tr><td>적대끼리 SCP-914로 강화 트롤/스틸</td></tr>
+        <tr><td>중립끼리 문트롤 또는 앨베트롤</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- SCP 진영 관련 규칙 -->
+  <section>
+    <h2>SCP 진영 관련 규칙</h2>
+    <table>
+      <thead><tr><th>제재 사항</th><th>처벌</th></tr></thead>
+      <tbody>
+        <tr><td>[1-1] SCP 탈주/자살/고의 죽음</td><td>7d</td></tr>
+        <tr><td>[1-2] SCP-079 테슬라 피해</td><td>5d (죽으면 7d~14d)</td></tr>
+        <tr><td>[1-3] SCP-079 문트롤/갇힘 유도</td><td>5d~14d</td></tr>
+        <tr><td>[1-4] SCP-096이 주요 문 파괴</td><td>5d</td></tr>
+        <tr><td>[1-5] 나갈 수 있음에도 존버</td><td>5d~7d</td></tr>
+        <tr><td>[1-6] SCP-049-2 자살/탈주/트롤</td><td>7d~14d</td></tr>
+        <tr><td>[1-7] SCP-3114가 SCP-018로 팀킬</td><td>14d</td></tr>
+        <tr><td>[1-8] SCP-079 발전기 미끄는 경우</td><td>7d</td></tr>
+        <tr><td>[1-9] SCP-939 보이스로 욕설/정치/성적 발언</td><td>14d~영구정지</td></tr>
+      </tbody>
+    </table>
+    <table class="exception">
+      <thead><tr><th>예외 사항</th></tr></thead>
+      <tbody>
+        <tr><td>SCP가 갇혀있는 상태</td></tr>
+        <tr><td>게임 내 버그로 자살 또는 탈주</td></tr>
+        <tr><td>SCP-049-2가 죽은 경우 소생 거부</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 보이스 관련 규칙 -->
+  <section>
+    <h2>보이스 관련 규칙</h2>
+    <table>
+      <thead><tr><th>제재 사항</th><th>처벌</th></tr></thead>
+      <tbody>
+        <tr><td>[1-1] 사운드 패드/보드, 노래 등</td><td>7d~14d</td></tr>
+        <tr><td>[1-2] 지속적인 보이스 테러</td><td>7d</td></tr>
+        <tr><td>[1-3] 트름/소리/변조 등</td><td>7d~영구정지</td></tr>
+        <tr><td>[1-4] 분쟁 유도/마녀 사냥</td><td>30d~1y</td></tr>
+        <tr><td>[1-5] 욕설/비속어</td><td>7d~14d</td></tr>
+        <tr><td>[1-6] 성적/정치/일베 발언</td><td>영구정지</td></tr>
+        <tr><td>[1-7] 타 서버 언급</td><td>5d</td></tr>
+        <tr><td>[1-8] 서버 비난</td><td>14d~30d</td></tr>
+        <tr><td>[1-9] 관리자/서버장 욕설</td><td>30d~100d</td></tr>
+        <tr><td>[1-10] 특정 사건/테러 언급</td><td>30d~영구정지</td></tr>
+        <tr><td>[1-11] 패드립</td><td>영구정지</td></tr>
+      </tbody>
+    </table>
+    <table class="exception">
+      <thead><tr><th>예외 사항</th></tr></thead>
+      <tbody><tr><td>적대 진영 만나 놀라서 욕한 경우</td></tr></tbody>
+    </table>
+  </section>
+
+  <!-- 직무유기 규칙 -->
+  <section>
+    <h2>직무유기 관련 규칙</h2>
+    <table>
+      <thead><tr><th>제재 사항</th><th>처벌</th></tr></thead>
+      <tbody>
+        <tr><td>[1-1] 게임 불참</td><td>7d</td></tr>
+        <tr><td>[1-2] 벽 낙서(욕설/정치 등)</td><td>14d~영구정지</td></tr>
+        <tr><td>[1-3] 특무/가드/반란 지상 존버</td><td>7d</td></tr>
+      </tbody>
+    </table>
+    <table class="exception">
+      <thead><tr><th>예외 사항</th></tr></thead>
+      <tbody>
+        <tr><td>낙서로 길 안내</td></tr>
+        <tr><td>다른 진영과 대치 중</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 학살 규칙 -->
+  <section>
+    <h2>학살 관련 규칙</h2>
+    <p style="color: blue;">시설 경비, 기동특무부대, 혼돈의 반란에 해당됩니다.</p>
+    <table>
+      <thead><tr><th>제재 사항</th><th>처벌</th></tr></thead>
+      <tbody>
+        <tr><td>D계급을 학살 (2명 이상)</td><td>20d~30d</td></tr>
+        <tr><td>과학자 학살 (혼돈의 반란에 해당)</td><td>20d~30d</td></tr>
+      </tbody>
+    </table>
+    <table class="exception">
+      <thead><tr><th>예외 사항</th></tr></thead>
+      <tbody>
+        <tr><td>D계급/과학자가 반란일 경우</td></tr>
+        <tr><td>무기 위협/통제 불가</td></tr>
+        <tr><td>SCP-018로 위협</td></tr>
+        <tr><td>죄수와 과학자 간 학살</td></tr>
+        <tr><td>체포 중 도주한 경우</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 체포 규칙 -->
+  <section>
+    <h2>체포 관련 규칙</h2>
+    <table>
+      <thead><tr><th>제재 사항</th><th>처벌</th></tr></thead>
+      <tbody>
+        <tr><td>[1-1] 체포된 인원을 죽임 (SCP-018 등 포함)</td><td>7d~14d</td></tr>
+        <tr><td>[1-2] 중립 세력 체포킬</td><td>7d</td></tr>
+      </tbody>
+    </table>
+    <table class="exception">
+      <thead><tr><th>예외 사항</th></tr></thead>
+      <tbody>
+        <tr><td>혼돈/가드/특무부대 간 체포킬</td></tr>
+        <tr><td>"나 죽여봐라ㅋ" 처럼 말을 안 듣는 경우</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 그 외 기타 규칙 -->
+  <section>
+    <h2>기타 규칙</h2>
+    <table>
+      <thead><tr><th>제재 사항</th><th>처벌</th></tr></thead>
+      <tbody>
+        <tr><td>[1-1] 친목 (반말, 화면 공유 등)</td><td>1y~영구정지</td></tr>
+        <tr><td>[1-2] 비인가 프로그램</td><td>영구정지</td></tr>
+        <tr><td>[1-3] 플러그인 악용</td><td>영구정지</td></tr>
+        <tr><td>[1-4] 부계정/VPN으로 접속</td><td>본계+부계 영구정지</td></tr>
+        <tr><td>[1-5] 버그 악용 (자리/alt+tab 등)</td><td>영구정지</td></tr>
+        <tr><td>[1-6] 특정 유저 저격</td><td>30d</td></tr>
+        <tr><td>[1-7] 무능발언</td><td>30d~1y</td></tr>
+        <tr><td>[1-8] 유저비하/조리 돌림</td><td>30d</td></tr>
+        <tr><td>[1-9] 부적절한 닉네임</td><td>제재 소명 or 영구정지</td></tr>
+        <tr><td>[1-10] 규칙 허위 유포</td><td>영구정지</td></tr>
+        <tr><td>[1-11] 관리자 사칭</td><td>영구정지</td></tr>
+      </tbody>
+    </table>
+    <table class="exception">
+      <thead><tr><th>예외 사항</th></tr></thead>
+      <tbody><tr><td>없음</td></tr></tbody>
+    </table>
+  </section>
+
+</div>
 {% endblock %}
