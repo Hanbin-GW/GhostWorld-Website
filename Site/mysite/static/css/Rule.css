@@ -23,9 +23,9 @@
 }
 
 body{
-    background-image: url('../images/140somewhere.jpg'); /* 이미지 경로 */
+    /*background-image: url('../images/140somewhere.jpg');*/
     background-size: cover;
     background-repeat: no-repeat;
-    background-attachment: fixed; /* 스크롤해도 고정 */
+    background-attachment: fixed;
     background-position: center;
 }
