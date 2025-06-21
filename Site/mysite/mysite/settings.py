@@ -71,7 +71,6 @@ SOCIALACCOUNT_PROVIDERS = {
         'SCOPE': ['identify', 'email'],
     }
 }
-
 AUTHENTICATION_BACKENDS = (
     'django.contrib.auth.backends.ModelBackend',
     'allauth.account.auth_backends.AuthenticationBackend',
