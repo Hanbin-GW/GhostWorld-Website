@@ -1,14 +1,23 @@
 <!DOCTYPE html>
 <html lang="ko">
 {% load static %}
-<head>
+<head
     <meta charset="UTF-8">
     <title>티켓 대화</title>
-    <script src="{% static 'js/chat.js' %}"></script>
     {{ ticket.id|json_script:"ticket-id" }}
+    <script>
+        
+    </script>
 </head>
 <body>
     <h1>{{ ticket.subject }}</h1>
+
+    {% if user.is_staff %}
+        <form method="post" action="/close_ticket/{{ ticket.id }}/">
+            {% csrf_token %}
+            <button type="submit">티켓 닫기</button>
+        </form>
+    {% endif %}
 
     <div id="chat-box" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc;">
         {% for msg in messages %}
@@ -16,9 +25,9 @@
         {% endfor %}
     </div>
 
-    <form id="chat-form">
+    <form id="chat-form" method="post" enctype="multipart/form-data">
         {% csrf_token %}
-        <input id="message-input" type="text" required placeholder="메시지를 입력하세요">
+        {{ form.as_p }}
         <button type="submit">전송</button>
     </form>
 

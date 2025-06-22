@@ -66,8 +66,11 @@ def create_ticket(request):
         subject = request.POST.get('subject')  # 티켓 제목
         message = request.POST.get('message')  # 티켓 내용
         ticket = Ticket.objects.create(user=request.user, subject=subject, message=message)
+        Message.objects.create(ticket=ticket, sender=request.user, text=message)
         return redirect('ticket_conversation', ticket_id=ticket.id)
-    return render(request, 'tickets/create_ticket.html')
+    return render(request, 'tickets/create_ticket.html', {
+        'form': TicketForm(),
+    })
 from .forms import MessageForm
 
 @login_required
@@ -77,45 +80,23 @@ def ticket_conversation(request, ticket_id):
 
     if request.method == 'POST':
         form = MessageForm(request.POST)
-        if form.is_valid():
-            message = form.save(commit=False)
-            message.ticket = ticket
-            message.sender = request.user  # 관리자든 일반 유저든!
-            message.save()
-            return redirect('ticket_conversation', ticket_id=ticket_id)
-    else:
-        form = MessageForm()
-
-    return render(request, 'tickets/ticket_conversation.html', {
-        'ticket': ticket,
-        'messages': messages,
-        'form': form,
-    })
-
-
-@staff_member_required
-def admin_ticket_list(request):
-    tickets = Ticket.objects.all().order_by('-created_at')
-    return render(request, 'tickets/admin_ticket_list.html', {'tickets': tickets})
-
-@staff_member_required
-def admin_ticket_conversation(request, ticket_id):
-    ticket = get_object_or_404(Ticket, id=ticket_id)
-    messages = ticket.messages.all()
-
-    if request.method == 'POST':
-        form = MessageForm(request.POST)
+        print("Form data:", request.POST)
         if form.is_valid():
             message = form.save(commit=False)
             message.ticket = ticket
             message.sender = request.user
             message.save()
-            return redirect('admin_ticket_conversation', ticket_id=ticket_id)
-    else:
-        form = MessageForm()
+            return redirect('ticket_conversation', ticket_id=ticket_id)
 
-    return render(request, 'tickets/admin_ticket_conversation.html', {
+    return render(request, 'tickets/ticket_conversation.html', {
         'ticket': ticket,
         'messages': messages,
-        'form': form
+        'form': MessageForm(),
+        'user': request.user,
     })
+
+@staff_member_required
+def close_ticket(request, ticket_id):
+    ticket = get_object_or_404(Ticket, id=ticket_id)
+    ticket.delete()
+    return redirect('admin:main_ticket_changelist')

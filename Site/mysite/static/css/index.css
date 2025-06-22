@@ -47,4 +47,35 @@
 .hero-button:hover {
     transform: translateY(-2px);
     box-shadow: 0 4px 12px rgba(0,0,0,0.3);
-}  
+}
+
+.vertical-button {
+  writing-mode: vertical-lr;
+  text-orientation: upright;
+  position: fixed;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 2cm;              /* 가로 길이 */
+  height: 16cm;            /* 세로 길이 */
+  background-color: #333;
+  color: white;
+  font-weight: bold;
+  font-size: 1.1em;
+  text-align: center;
+  text-decoration: none;
+  border-radius: 8px 0 0 8px;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  padding: 0;              /* 내부 여백 제거 */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  line-height: 1.1;
+  writing-mode: vertical-lr;
+  text-orientation: upright;
+}
+
+.vertical-button:hover {
+  background-color: #555;
+}
