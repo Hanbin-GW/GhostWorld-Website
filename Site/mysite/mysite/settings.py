@@ -30,6 +30,7 @@ ALLOWED_HOSTS = ['ghostworld-website.onrender.com','www.ghost-world.co.kr','0.0.
 CSRF_TRUSTED_ORIGINS = [
     'https://ghostworld-website.onrender.com',
     "https://www.ghost-world.co.kr",
+    "http://127.0.0.1:8000"
     ]
 
 # Application definition
@@ -82,9 +83,9 @@ MIDDLEWARE = [
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
-    'allauth.account.middleware.AccountMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'allauth.account.middleware.AccountMiddleware'
 ]
 
 ROOT_URLCONF = 'mysite.urls'
