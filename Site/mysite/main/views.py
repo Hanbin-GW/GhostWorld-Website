@@ -6,6 +6,7 @@ from django.http import HttpResponseForbidden
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.http import HttpResponse
+import requests
 
 # from allauth.socialaccount.providers.oauth2.views import (
 #     OAuth2Adapter,
@@ -67,7 +68,17 @@ def create_ticket(request):
         message = request.POST.get('message')  # 티켓 내용
         ticket = Ticket.objects.create(user=request.user, subject=subject, message=message)
         Message.objects.create(ticket=ticket, sender=request.user, text=message)
+
+        webhook_url = 'https://discord.com/api/webhooks/1386681418121478194/boTZEUY2m7lOhz8oIGawPPlJ7i9thj-TQIXn-k22WGmkWBpH8w4xfYm9p_1ZrehXKaZI'
+        data = {
+            'content': f'새 티켓이 생성되었습니다: {ticket.subject}\n (http://www.ghost-world.co.kr/admin/main/ticket/)',
+            'username': 'Ghost World Ticket',
+            'avatar_url': 'https://www.ghost-world.co.kr/static/images/Ghosts_insignia_CoDG.ico'
+        }
+        requests.post(webhook_url, json=data)
+        
         return redirect('ticket_conversation', ticket_id=ticket.id)
+    
     return render(request, 'tickets/create_ticket.html', {
         'form': TicketForm(),
     })
@@ -113,3 +124,8 @@ def get_messages(request, ticket_id):
             messages_json += ", "
 
     return HttpResponse(f'[{messages_json}]', content_type='application/json')
+
+
+# Minecraft 관련 뷰는 아직 구현되지 않았습니다.
+def minecraft(request):
+    return render(request, 'Minecraft/index.html')

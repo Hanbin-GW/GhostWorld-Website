@@ -24,6 +24,8 @@ urlpatterns = [
     path('custom_role/', views.custom_role, name='custom_role'),
     path('plugin/classic/', views.classic, name='classic'),
     path('cdc',views.cdc, name='cdc'),
+    # mincraft path
+    path('minecraft/', view=views.minecraft, name='minecraft'),
 ]
 
 # 👉 이걸 맨 마지막에 추가해줘야 해!!
