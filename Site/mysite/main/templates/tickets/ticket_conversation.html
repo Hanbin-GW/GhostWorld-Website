@@ -6,7 +6,33 @@
     <title>티켓 대화</title>
     {{ ticket.id|json_script:"ticket-id" }}
     <script>
-        
+        function fetchMessages() {
+            fetch(`/get_messages/{{ ticket.id }}/`)
+                .then(response => response.text())
+                .then(data => {
+                    const chatBox = document.getElementById('chat-box');
+                    chatBox.innerHTML = '';
+
+                    const messages = JSON.parse(data);
+                    messages.forEach(message => {
+                        const messageLine = createMessageLine(message);
+                        chatBox.appendChild(messageLine);
+                    });
+
+                    chatBox.scrollTop = chatBox.scrollHeight;
+                })
+                .catch(error => console.error('Error fetching messages:', error));
+        }
+
+        //message_list = [{'sender': msg.sender.username, 'text': msg.text, 'created_at': msg.created_at} for msg in messages]
+        function createMessageLine(message) {
+            const messageLine = document.createElement('div');
+            messageLine.innerHTML = `<strong>${message.sender}</strong>: ${message.text}`;
+            return messageLine;
+        }
+
+        setInterval(fetchMessages, 1000);
+        fetchMessages();
     </script>
 </head>
 <body>

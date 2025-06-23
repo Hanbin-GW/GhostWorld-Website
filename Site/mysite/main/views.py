@@ -100,3 +100,16 @@ def close_ticket(request, ticket_id):
     ticket = get_object_or_404(Ticket, id=ticket_id)
     ticket.delete()
     return redirect('admin:main_ticket_changelist')
+
+@login_required
+def get_messages(request, ticket_id):
+    ticket = get_object_or_404(Ticket, id=ticket_id)
+    messages = ticket.messages.all()
+
+    messages_json = ""
+    for message in messages:
+        messages_json += f'{{"id": {message.id}, "sender": "{message.sender.username}", "text": "{message.text}", "created_at": "{message.created_at}"}}'
+        if message != messages.last():
+            messages_json += ", "
+
+    return HttpResponse(f'[{messages_json}]', content_type='application/json')
