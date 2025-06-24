@@ -5,8 +5,25 @@ from allauth.socialaccount.models import SocialAccount
 from django.http import HttpResponseForbidden
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
+from django.contrib.auth.decorators import user_passes_test
 from django.http import HttpResponse
 import requests
+
+def has_admin(user):
+    return user.is_authenticated and user.groups.filter(name="ADMIN").exists()
+
+def has_user(user):
+    return user.is_authenticated and user.groups.filter(name="User").exists()
+
+# @user_passes_test(has_admin)
+# def ExampleEndpoint(request):
+#     return render(request, 'index.html')
+
+# {% if request.user.is_authenticated and request.user.groups|length %}
+#     {% if request.user.groups.all.0.name == "ADMIN" %}
+#         "내용"
+#     {% endif %}
+# {% endif %}
 
 # from allauth.socialaccount.providers.oauth2.views import (
 #     OAuth2Adapter,
@@ -71,7 +88,7 @@ def create_ticket(request):
 
         webhook_url = 'https://discord.com/api/webhooks/1386681418121478194/boTZEUY2m7lOhz8oIGawPPlJ7i9thj-TQIXn-k22WGmkWBpH8w4xfYm9p_1ZrehXKaZI'
         data = {
-            'content': f'새 티켓이 생성되었습니다: {ticket.subject}\n (http://www.ghost-world.co.kr/admin/main/ticket/)',
+            'content': f'<@&1106395725518082109>\n새 티켓이 생성되었습니다: {ticket.subject}\n (http://www.ghost-world.co.kr/admin/main/ticket/)',
             'username': 'Ghost World Ticket',
             'avatar_url': 'https://www.ghost-world.co.kr/static/images/Ghosts_insignia_CoDG.ico'
         }

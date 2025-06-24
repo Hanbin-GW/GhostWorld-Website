@@ -2,11 +2,13 @@
 <html lang="kr">
     <head>
         {% load static %}
+        {% load socialaccount %}
         <meta charset="UTF-8">
         <link rel="icon" href="{% static 'images/Ghosts_insignia_CoDG.ico' %}" />
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>{% block title %}Ghost World{% endblock %}</title>
-        <link rel="stylesheet" href="{% static 'css/Minecract/style.css' %}">
+        <!-- <title>{% block title %}Ghost World{% endblock %}</title> -->
+        <link rel="stylesheet" href="{% static 'css/Minecraft/style.css' %}?v=20250624">
+
         <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
     </head>
     <body>
@@ -16,9 +18,18 @@
             <a href="/">Home</a>
             <!-- <a href="{% url 'about' %}">About Us</a> -->
             <a href="#">Contact</a>
-            <a href="#">Plugin List</a>
+            <a href="#">Features</a>
             <a href="#">Rules</a>
-            <!-- <a href="#">Rules (English)</a> -->
         </div>
+        {% if user.is_authenticated %}
+            <div class="navbar-user">
+                <!--<button class="ticket-btn" onclick="window.location.href=`{% url 'create_ticket' %}`">티켓 신청</button>-->
+                <span>환영합니다, {{ user.get_full_name|default:user.username }}!</span>
+                <a href="{% url 'account_logout' %}">로그아웃</a>
+            </div>
+        {% else %}
+        <a href="{% provider_login_url 'discord' %}" class="Login">Login with Discord</a>
+        {% endif %}
+        <a href="/admin/login/" class="admin-btn">Admin Login</a>
     </body>
 </html>

@@ -2,16 +2,20 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    {% load static %} 
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>티켓 생성</title>
+    <link rel="stylesheet" href="{% static 'css/ticket.css' %}?v=20250624">
 </head>
 <body>
-    <h1>새 티켓 생성</h1>
-    <form method="POST">
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button type="submit">티켓 생성</button>
-    </form>
+    <div class="container">
+        <h1>새 티켓 생성</h1>
+        <form method="POST">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit">티켓 생성</button>
+        </form>
+    </div>
 </body>
 </html>

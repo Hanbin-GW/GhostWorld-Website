@@ -1,9 +1,11 @@
 <!DOCTYPE html>
 <html lang="ko">
 {% load static %}
-<head
+<head>
+    {% load static %} 
     <meta charset="UTF-8">
     <title>티켓 대화</title>
+    <link rel="stylesheet" href="{% static 'css/chat.css' %}?v=20250624">
     {{ ticket.id|json_script:"ticket-id" }}
     <script>
         function fetchMessages() {
@@ -45,9 +47,16 @@
         </form>
     {% endif %}
 
-    <div id="chat-box" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc;">
-        {% for msg in messages %}
+    <!-- <div id="chat-box" style="height: 300px; overflow-y: scroll; border: 1px solid #ccc;"> -->
+    <div id="chat-box">
+        <!-- {% for msg in messages %}
             <div><strong>{{ msg.sender.username }}</strong>: {{ msg.text }}</div>
+        {% endfor %} -->
+        {% for msg in messages %}
+            <div class="message {% if msg.sender.is_staff %}staff{% else %}user{% endif %}">
+                <strong>{{ msg.sender.username }}</strong><br>
+                {{ msg.text }}
+            </div>
         {% endfor %}
     </div>
 

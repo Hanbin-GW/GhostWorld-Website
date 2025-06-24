@@ -51,7 +51,9 @@
         {% else %}
         <a href="{% provider_login_url 'discord' %}" class="Login">Login with Discord</a>
         {% endif %}
-        <a href="/admin/login/" class="admin-btn">Admin Login</a>
+        {% if request.user.groups.all.0.name == "ADMIN" %}
+            <a href="/admin/login/" class="admin-btn">Admin Webpage</a>
+        {% endif %}
 
     </div>
     {% block content %}

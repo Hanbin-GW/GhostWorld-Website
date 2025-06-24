@@ -1,4 +1,5 @@
 from allauth.account.adapter import DefaultAccountAdapter
+from django.contrib.auth.models import Group
 
 class NoNewUsersAccountAdapter(DefaultAccountAdapter):
     def is_open_for_signup(self, request):
@@ -9,5 +10,7 @@ class NoNewUsersAccountAdapter(DefaultAccountAdapter):
         print("⛔ 직접 가입 차단됨")
         return False
 
-        
-
+    def post_save(self, request, user, created):
+        super().post_save(request, user, created)
+        if created:
+            Group.objects.get(name="User").user_set.add(user)
