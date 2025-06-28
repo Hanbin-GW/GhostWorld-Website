@@ -1,7 +1,8 @@
 from allauth.account.adapter import DefaultAccountAdapter
 from django.contrib.auth.models import Group
-
+'''
 class NoNewUsersAccountAdapter(DefaultAccountAdapter):
+
     def is_open_for_signup(self, request):
         sociallogin = getattr(request, 'sociallogin', None)
         if sociallogin:
@@ -14,3 +15,4 @@ class NoNewUsersAccountAdapter(DefaultAccountAdapter):
         super().post_save(request, user, created)
         if created:
             Group.objects.get(name="User").user_set.add(user)
+'''

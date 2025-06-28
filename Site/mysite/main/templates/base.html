@@ -51,7 +51,7 @@
         {% else %}
         <a href="{% provider_login_url 'discord' %}" class="Login">Login with Discord</a>
         {% endif %}
-        {% if request.user.groups.all.0.name == "ADMIN" %}
+        {% if request.user.groups.all.0.name == "Admin" %}
             <a href="/admin/login/" class="admin-btn">Admin Webpage</a>
         {% endif %}
 
@@ -61,7 +61,7 @@
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-logo">
-                <img src="{% static 'images/Ghosts_insignia_CoDG.ico' %}" alt="logo">
+                <img src="{% static 'images/Ghosts_insignia_CoDG.ico' %}" alt="logo" data-tooltip="테스트">
             </div>
             <div class="footer-middle">
                 <p>
@@ -73,5 +73,60 @@
             </div>
         </div>
     </footer>
+
+    <style>
+        .tooltip {
+            display: none;
+            position: absolute;
+            background-color: #1F2937;
+            color: #ffffff;
+            font-size: 0.75rem;
+            border-radius: 0.25rem;
+            padding: 0.25rem 0.5rem;
+            white-space: nowrap;
+            z-index: 50;
+            pointer-events: none;
+            }
+
+            .tooltip.show {
+            display: block;
+            }
+    </style>
+    <div id="global-tooltip" class="tooltip"></div>
+    <script>
+        function attachTooltipEvents() {
+            const tooltip = document.getElementById('global-tooltip');
+            if (!tooltip) return;
+
+            // 모든 td 중에서 data-tooltip 속성이 있는 요소들
+            const cells = document.querySelectorAll('[data-tooltip]');
+            cells.forEach((cell) => {
+                // 마우스가 셀에 들어갔을 때
+                cell.addEventListener('mouseenter', (e) => {
+                    const tooltipText = cell.getAttribute('data-tooltip') || '';
+                    if (tooltipText) {
+                        tooltip.textContent = tooltipText;
+                        tooltip.classList.add('show');
+                    }
+                });
+
+                // 마우스가 움직일 때: 툴팁 위치를 업데이트
+                cell.addEventListener('mousemove', (e) => {
+                    // e.pageX, e.pageY: 문서 전체 기준 마우스 위치
+                    // 적당히 +10, +10 해서 마우스 오른쪽 아래쪽에 위치시킴
+                    const offset = 10;
+                    tooltip.style.top = (e.pageY + offset) + 'px';
+                    tooltip.style.left = (e.pageX + offset) + 'px';
+                });
+
+                // 마우스가 셀을 벗어났을 때
+                cell.addEventListener('mouseleave', () => {
+                    tooltip.classList.remove('show');
+                });
+            });
+        }
+
+        attachTooltipEvents();
+    </script>
 </body>
 
