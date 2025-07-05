@@ -1,0 +1,8 @@
+{
+  "drilling": { 
+    "subtitle": "subtitles.ghostcraft.drilling",
+    "sounds": [
+      "ghostcraft:effects/drill" 
+    ]
+  }
+}

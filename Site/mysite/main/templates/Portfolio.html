@@ -7,34 +7,31 @@
     }
 </style>
 <head>
-    <link rel="stylesheet" href="{% static 'css/indexstyle.css' %}">
-    <link rel="stylesheet" href="{% static 'css/Nav.css' %}">
-    <link rel="stylesheet" href="{% static 'css/component.css' %}">
+    <!-- <link rel="stylesheet" href="{% static 'css/indexstyle.css' %}"> -->
+    <link rel="stylesheet" href="{% static 'css/CDC.css' %}?v=20250624">
+    <!-- <link rel="stylesheet" href="{% static 'css/component.css' %}"> -->
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.js"></script>
 </head>
-<div class="nav-menu">
-    <div class="nav-card">
-        <a href="">
-            <img src="{% static 'images/plug-in.png' %}" alt="Plugin" class="nav-img">
-            <h3 class="nav-title-text">1. Introduction<br>2. Teacher Observations & Endorsements<br>3. Early Passion and Personal Journey<br>4. Family Inspiration: The Root of Empathy<br>5. Awards, Clubs, Social Contributions, and Volunteer <br></h3>
-        </a>
-    </div>
-    <div class="nav-card">
-         <a href="">
-            <img src="{% static 'images/plug-in.png' %}" alt="Plugin" class="nav-img">
-            <h3 class="nav-title-text">6. Academic Projects and Classroom Applications<br>7.  Independent Projects: Self-Led Innovation
-o   Ghost World
 
-o   MAMBAB
-<br></h3>
-        </a>
+<body>
+    <div class="container">
+        <div class="column">
+            <a href="https://www.ghost-world.co.kr/cdc">
+                <div class="button">"Debugging Myself: From Game Modder to Full-Stack"</div>
+            </a>
+            <div class="button">Family Inspiration: The Root of Empathy</div>
+        </div>
+        <div class="column">
+            <div class="button">Ghost World Project Summary</div>
+            <div class="button">3D Game Modding</div>
+            <div class="button">3D Game Modding</div>
+            <div class="button">직책없이 공헌 웹개발</div>
+        </div>
+        <div class="column">
+            <div class="button">고기능 아스퍼거<br>비전형학습자<br>5. Awards, Clubs</div>
+            <div class="button">전공적합<br>할머니, 웨어러블로봇, 바이오로봇, 맘밥<br>잉여식사공유플랫폼</div>
+        </div>
     </div>
-    <div class="nav-card">
-        <a href="">
-            <img src="{% static 'images/plug-in.png' %}" alt="Plugin" class="nav-img">
-            <h3 class="nav-title-text">8. Conclusion: Why I Am a Major Fit<br>9. Appendix<br></h3>
-        </a>
-    </div>
-</div>
+</body>
 {% endblock %}

@@ -1,0 +1,31 @@
+body {
+    font-family: sans-serif;
+    background-color: #f9f9f9;
+}
+.container {
+    display: flex;
+    justify-content: space-around;
+    gap: 40px;
+    padding: 20px;
+}
+.column{
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.button{
+    padding: 20px;
+    background-color: #ffffff;
+    border: 2px solid #aaa;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 16px;
+    box-shadow: 2px 2px 6px rgba(0, 0, 0, 0.1);
+    text-align: left;
+    width: 300px;
+}
+
+.button:hover {
+    background-color: #f0f0f0;
+}
