@@ -1,0 +1,7 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<iframe src="{ % static 'pdf/debugging_myself.pdf' % }">
+    PDF 미리보기를 지원하지 않는 브라우저입니다.
+</iframe>
+{% endblock %}
