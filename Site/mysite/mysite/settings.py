@@ -70,6 +70,9 @@ SOCIALACCOUNT_AUTO_SIGNUP = True
 SOCIALACCOUNT_LOGIN_ON_GET = True
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
 
+OPENAI_API_KEY = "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"
+
+
 AUTHENTICATION_BACKENDS = (
     'django.contrib.auth.backends.ModelBackend',
     'allauth.account.auth_backends.AuthenticationBackend',
@@ -140,7 +143,7 @@ DATABASES = {
 
 CACHES = {
     'default': {
-        'BACKEND': 'django.core.cache.backends.locmem.LocMemCache',
+        'BACKEND': 'django.core.cache.backends.dummy.DummyCache',
     }
 }
 

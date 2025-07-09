@@ -6,8 +6,18 @@ from django.http import HttpResponseForbidden
 from django.contrib.admin.views.decorators import staff_member_required
 from django.contrib.auth.decorators import login_required
 from django.contrib.auth.decorators import user_passes_test
+from django.views.decorators.csrf import csrf_exempt
+from django.views.decorators.http import require_POST
+from django.http import JsonResponse, HttpResponseBadRequest
 from django.http import HttpResponse
+import json, re, textwrap, os
 import requests
+from openai import OpenAI
+import mysite.settings
+
+client = OpenAI(
+    api_key=mysite.settings.OPENAI_API_KEY,
+)
 
 def has_admin(user):
     return user.is_authenticated and user.groups.filter(name="ADMIN").exists()
@@ -67,6 +77,8 @@ def cdc(request):
     return render(request, 'Portfolio.html')
 def debugging(request):
     return render(request, 'portpolio/Debugging.html')
+def family(request):
+    return render(request, 'portpolio/Family.html')
 def employee_attendance(request):
     form = AttendanceForm(request.POST or None)
     attendance_records = Attendance.objects.all()  # Fetch all attendance records
@@ -79,6 +91,40 @@ def employee_attendance(request):
         'form': form,
         'attendance_records': attendance_records  # Pass the records to the template
     })
+
+def _strip_html(html: str, max_chars: int = 8_000) -> str:
+    text = re.sub(r"<[^>]+>", " ", html)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text[:max_chars]
+
+@csrf_exempt
+@require_POST
+def summarize_page(request):
+    try:
+        body       = json.loads(request.body)
+        raw_html   = body["html"]
+        want_lang  = body.get("lang", "ko")          # 기본: 한국어
+    except (KeyError, json.JSONDecodeError):
+        return HttpResponseBadRequest("json { html } required")
+
+    clean_text = _strip_html(raw_html)
+
+    # OpenAI 호출 (Chat Completions)  :contentReference[oaicite:0]{index=0}
+    rsp = client.chat.completions.create(
+        model="gpt-4o-mini",      # 빠르고 저렴
+        messages=[
+            {"role": "system",
+             "content": f"당신은 친절한 한국어 요약 도우미입니다."
+                        f"사용자가 요청하면 최대 200자 내외로 핵심만 요약하십시오."},
+            {"role": "user",
+             "content": f"다음 페이지를 요약해 줘:\n\n{clean_text}"}
+        ],
+        max_tokens=200,
+        temperature=0.3,
+    )
+
+    summary = rsp.choices[0].message.content.strip()
+    return JsonResponse({"summary": summary})
 
 @login_required
 def create_ticket(request):

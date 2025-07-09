@@ -1,7 +1,124 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block content %}
-<iframe src="{ % static 'pdf/debugging_myself.pdf' % }">
-    PDF 미리보기를 지원하지 않는 브라우저입니다.
-</iframe>
+<style>
+    .content {
+        padding-left: 80px; /* 또는 margin-left */
+    }
+    p{
+        font-size: 110%;
+    }
+    hr {
+        width: 95%;       /* 선의 길이 */
+        margin-left: 0;
+        margin-right: auto;  /* 가운데 정렬 */
+    }
+    .my-button {
+        padding-right: 100;
+        background-color: #4CAF50; /* 초록색 */
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        transition: background-color 0.3s ease;
+    }
+
+    .my-button:hover {
+        background-color: #45a049;
+    }
+</style>
+<div class="content">
+    <h1>Debugging Myself: From Game Modder to Full Stack</h1>
+    <p>– From Self-Discovery to Real-World Development</p>
+    <hr>
+    <h3><b>1.Modding as the Origin of My Problem-Solving Mindset</b></h3>
+    <p>Started reverse-engineering and modding SCP: Secret Laboratory in middle school. Developed a hands- on understanding of class structure and debugging.</p>
+    <br>
+    <p>Modified core game behavior at the bytecode level using HarmonyLib and IL injection (e.g., patching Scp106Attack.cs with a transpiler method).</p>
+    <hr>
+    <h3><b>2.Building and Operating a Real Game Server Platform</b></h3>
+    <p>Built a multiplayer SCP:SL server infrastructure using Docker and Synology NAS; hosted and maintained it independently.</p>
+    <p>Collected live user feedback, pushed regular updates, and grew an active player base exceeding 300.</p>
+    <br>
+    <p>Recruited and collaborated with volunteer admins from Korea, Germany, USA, Russia, and others.</p>
+    <br>
+    <p>Created administrator appointment system, tracked donation logs (over 15 donors), expanded infrastructure (Discord integration, performance tuning).</p>
+    <p>Launched an additional U.S.-based server for global latency optimization in 2025.(2025.06.25)</p>
+    <p>Established a separate modded Minecraft server to test multiplayer command/event interactions and custom server-side logic. (2025.07.03)</p>
+    <hr>
+    <h3><b>3.Evolving into a Full-Stack Developer</b></h3>
+    <strong>Ghost World Website Backend Refactoring (April 19–26, 2025)</strong>
+    <p>Completely refactored the backend from CSV-based data handling to Django ORM and raw SQL for better scalability and efficiency.</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Migrated data storage from fragile CSV to scalable Django ORM + SQLite structure; resolved merge conflicts and schema update issues.</p>
+    <li>Built an automated and integrated deployment environment using Docker Compose to streamline service orchestration and simplify development workflows.</li>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Built a one-command Docker Compose setup for integrated frontend + backend deployment.</p>
+    <li>Designed and implemented custom features such as a real-time music player and laser weapon system</li>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Designed and implemented server-side plugins like a jukebox music system and laser beam weapons. Shared on GitHub and received multilingual adoption requests.</p>
+    <a href="https://github.com/Hanbin-GW/GhostPlugin">github Ghost-Plugin:</a>&nbsp;&nbsp;https://github.com/Hanbin-GW/GhostPlugin<br>
+    <a href="https://www.ghost-world.co.kr/">Ghost World Website:</a>&nbsp;&nbsp;https://www.ghost-world.co.kr/
+    <hr>
+    <h3>4. ‘A growth loop of failure and refactoring</h3>
+    <p>Failure–Refactor–Repeat: My Growth Loop</p>
+    <li><b>Overcame the limitations of the initial system architecture—such as CSV conflicts and Docker path errors—through trial, error, and iteration</b></li>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Learned by debugging real-world errors such as broken Docker sync paths and manual restart issues.</p>
+    <li><b>" Transformed my habit of making quick mistakes—a trait of Asperger’s—into a strength by adopting a slow, deliberate debugging strategy.</b></li>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ After years of rushing and making mistakes (Characteristics of Autism Spectrum Disorder —)what I once saw as a lifelong flaw—I switched to deliberate pacing and strategic debugging. (Strategies for Overcoming Challenges and Using My Strengths)</p>
+    <hr>
+    <h3>5. Self-acceptance and the social transformation of technology</h3>
+    <p>Failure–Refactor–Repeat: My Growth Loop</p>
+    <li><b>After being diagnosed with Asperger’s, I began using my strengths—deep focus, systems thinking, and logical reasoning—to fuel my growth in technology.</b></li>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ After being diagnosed with Asperger’s, I embraced my hyper-focus and pattern-seeking skills to fuel technical growth and community engagement.</p>
+    <h3>Launched an empathy-driven project through technology</h3>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Launched empathy-driven social tech platforms:</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– MAMBAB (Launched an empathy-driven food support platform for elderly individuals with dementia)</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Meal delivery platform for cognitively vulnerable seniors; trademark registered; submitted to government’s Smart Service Program (30:1 acceptance rate, failed once but ready to retry).</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;– Find the Dog (Created a companion dog matching platform for seniors and abandoned pets)</p>
+    <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;→ Web platform to connect isolated seniors with abandoned dogs, inspired by my own grandmother’s Alzheimer’s.</p>
+    <hr>
+    <h3>(Summary Message) :</h3>
+    <p>This journey wasn't just about growing as a developer—it was about accepting who I am, applying my strengths in real-world projects, and giving back to society. Like debugging a program one layer at a time, I've learned to understand, refine, and rebuild myself through each step.</p>
+    <span style="color: red;">This isn't just a story of coding-it's the layered process of debugging myself, one system, one project, one purpose at a time.</span>
+    <h2>Written on July 8, 2025</h2>
+    <br>
+    <hr>
+    <h1>Version1 : Debugging My Timeline 250408</h1>
+    <h4>Date :2025-04-07</h4>
+    <h2>Debugging Myself: Mastering Complexity, One Layer at a Time</h2>
+    <p>For a long time, I believed that being “different” meant being “less.” As someone with Asperger’s Syndrome,</p>
+    <p>I struggled to express my thoughts in noisy classroomsI Group projects were always overwhelming for me, and eventually,</p>
+    <p>I found myself drawn into a world where code, logic, and servers made more sense. Rather than someone who memorizes for the sake of scores, I was becoming a person shaped by hands-on experience and real-world challenges.</p>
+    <p>There’s a thrill I feel when the complex logic inside a machine or a piece of code clicks into place, one step at a time. People often ask, “How did you make this all by yourself?”—but for me, those moments are when I feel the most peaceful and focused.I constantly chased what I was curious about and pursued it in my own way, fully immersed. At age 17, I built and launched my first personal game server called Ghost World. I developed the entire project independently—from designing the website to configuring the back-end infrastructure.</p>
+    <p>The Ghost World website is hosted on my self-managed NAS server and serves as a central hub for a modded version of the game SCP: Secret Laboratory.</p>
+    <p>I deployed the application on a Synology NAS running DSM, using SQLite as the database and HTML/CSS/Vuetify 3 for the user interface. The site features a direct link to our Discord community and provides real-time updates on in-game rules, custom items, and server status. Discord users regularly visit the site to stay informed about the custom features I implemented, making it both a technical achievement and a living part of an active gaming community.</p>
+    <p>What began as a simple experiment—a basic attempt to replicate existing systems—soon evolved into a vibrant community with over 200 active users.</p>
+    <p>I wasn’t just writing code; I was designing a system that considered user experience from the ground up. One of my proudest features was a custom jukebox system built using the Exiled API provided by Northwood Studios.</p>
+    <p>I programmed it to trigger specific music tracks based on in-game events—such as entering a particular room or activating a scenario—bringing a new level of immersion to the gameplay.</p>
+    <p>The response was overwhelmingly positive. Users were impressed and frequently asked how I had created the feature. Some even requested a Korean translation of the English user manual, which I gladly provided for free. Encouraged by this feedback,</p>
+    <p>I delved deeper into development—adding new game modes, custom items, and interactive mechanics that significantly enhanced the SCP: Secret Laboratory experience.</p>
+    <p>After days of trial, error, and sleepless nights, I finally succeeded in implementing a new laser beam feature into the game. The feature impressed many in the community, and I received messages of encouragement—along with donations—from users who appreciated my work. All of these features were developed through an independent modding process of a 3D game. Without the support of a commercial development team,</p>
+    <p>I reverse-engineered game structures, broke down existing systems, and rebuilt them to implement entirely new functionalities—on my own. For the first time, I realized that something</p>
+    <p>I created could have meaning for others, and that my voice, expressed through code, could truly be heard. But in real life, challenges still remained. On Halloween, during a school event, one of my classmates looked at me just before a group photo and said, “You’re not my friend, so could you step out of the picture?</p>
+    <p>I only want real friends in this photo.” In moments like that, I didn’t know whether to get angry or pretend I hadn’t heard. It was a kind of behavior that treated me as if I didn’t matter—as if I were invisible. There were many times when I would walk away to a quiet corner, call my mom, and let out the frustration I couldn’t express anywhere else. In those moments, I found comfort in watching new members join my online community—small signs that my work mattered to someone.</p>
+    <p>I told myself that once I became an adult, maybe I’d better understand how to read people’s feelings, how to navigate friendships. Until then, I decided to keep going—to do what I love, and to do it even better.</p>
+    <p>And somewhere along the way, I began to wonder: what if I could debug the complexities of human relationships the way I debug code?And somewhere along the way, I began to wonder: what if I could debug the complexities of human relationships the way I debug code?</p>
+    <p>I slowly began to realize that the logic and empathy I was learning through coding could also help me navigate relationships with people. Until recently, I still struggled to fully connect with my peers. But in March 2025, upon the recommendation of my school principal,</p>
+    <p>I joined a week-long ski camp in Japan. To my surprise, I completed the trip without major difficulties—and came back with something I hadn’t expected: a quiet confidence that I could do it. Meanwhile, I applied to join the school’s robotics club and barely made it through the selection process, which involved peer evaluations.</p>
+    <p>Although I was given the opportunity to participate, my autism spectrum disorder often led others to see me as quirky or overly unconventional, resulting in unfair disadvantages. At first, I wasn’t fully welcomed.</p>
+    <p>But I chose to face the situation head-on. I took initiative and built the team’s website from scratch. As a programmer on the robotics team, I contributed to our regional competition by writing the control code that powered the robot’s movements.</p>
+    <p>Slowly, I began proving that I wasn’t just different—I was dependable. Our team, Team X, was struggling at first—we were ranked 32nd in the early rounds.</p>
+    <p>But then, something close to a miracle happened. We earned a high score in the autonomous driving challenge, where we used a sensor-based line-tracing algorithm to navigate a maze and incorporated GPS for spatial tracking.</p>
+    <p>Thanks to this breakthrough, we made an incredible comeback and finished as runners-up in the regional qualifiers. With support from my school, I was given the opportunity to take any STEAM- related courses I was passionate about—including advanced ones like AP Computer Science A— and I earned A grades in all of them. Just like the piece I created in my graphic design class.</p>
+    <p>In the fall of 2024, we studied the work of Banksy and how art can deliver powerful messages. During that time, the war between Israel and Hamas was escalating, and I was inspired to create a piece reflecting the need to protect civilians in times of conflict.</p>
+    <p>I visualized the Iron Dome air defense system by replacing it with an umbrella, shielding a young girl from missiles falling like rain. Ms. Reed, my teacher, praised the piece, saying it conveyed the symbolism of the Iron Dome in a uniquely creative and meaningful way. These projects and challenges didn’t just teach me technical skills—they taught me how to communicate and connect with others, and how to believe in and accept myself. I've come to realize that the way I see the world—because of my differences—is a unique and valuable perspective only I can offer. Being “different” no longer means being “less.”</p>
+    <p>It means sometimes seeing the world with more logic, and other times, with more imagination. I am learning to debug society as I learn to accept myself—to continue growing, connecting, and creating. In college, I hope to keep developing my problem-solving skills—not just in code, but in teamwork, communication, and empathy. Someday, I want to build something that gives everyone—especially those who feel invisible—the sense that they truly belong</p>
+    <span style="color: red;">This story is where all of my projects began, and it’s also the root of a journey I’m still on.</span>
+    <h2>Written on July 8, 2025</h2>
+    <hr>
+    <h1>How I Grew into a Full-Stack Developer</h1>
+    <h1><a href="https://www.ghost-world.co.kr/static/pdf/13%20How%20I%20Grew%20into%20a%20FullStack%20Developer%20%EC%99%84%EC%84%B1.pdf"><button class="my-button">Download</button></a></h1>
+
+</div>
 {% endblock %}

@@ -25,8 +25,10 @@ urlpatterns = [
     path('plugin/classic/', views.classic, name='classic'),
     path('cdc',views.cdc, name='cdc'),
     path('cdc/debugging/', views.debugging, name='debugging'),
+    path('cdc/family/', views.family, name='family'),
     # mincraft path
     path('minecraft/', view=views.minecraft, name='minecraft'),
+    path("api/summarize/", view=views.summarize_page, name="summarize_page"),
 ]
 
 # 👉 이걸 맨 마지막에 추가해줘야 해!!

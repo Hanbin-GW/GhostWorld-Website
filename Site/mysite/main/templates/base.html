@@ -44,7 +44,7 @@
         </div>
         {% if user.is_authenticated %}
             <div class="navbar-user">
-                <button class="ticket-btn" onclick="window.location.href=`{% url 'create_ticket' %}`">티켓 신청</button>
+                <!--<button class="ticket-btn" onclick="window.location.href=`{% url 'create_ticket' %}`">티켓 신청</button>-->
                 <span>환영합니다, {{ user.get_full_name|default:user.username }}!</span>
                 <a href="{% url 'account_logout' %}">로그아웃</a>
             </div>
@@ -58,6 +58,54 @@
     </div>
     {% block content %}
     {% endblock %}
+
+    <style>
+        :root{--btn-bg:#222;--panel-bg:#111;--txt-main:#eee;--accent:#08f}
+        #ai-util-btn{all:unset;position:fixed;bottom:18px;right:18px;z-index:9998;
+        width:54px;height:54px;border-radius:50%;background:var(--btn-bg);
+        color:#fff;display:flex;align-items:center;justify-content:center;
+        box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;transition:.25s}
+        #ai-util-btn:hover{transform:scale(1.06)}
+        .ai-panel{position:fixed;bottom:88px;right:18px;width:360px;max-height:60vh;
+        background:var(--panel-bg);color:var(--txt-main);border-radius:12px;
+        box-shadow:0 4px 16px rgba(0,0,0,.45);padding:20px 22px 20px;
+        overflow-y:auto;display:none;z-index:9999;animation:fadeIn .25s}
+        .ai-panel.open{display:block}
+        @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+        #ai-menu-panel h4{margin:0 0 14px;font:600 16px/1.4 system-ui}
+        #ai-menu-panel ul{list-style:none;margin:0;padding:0}
+        #ai-menu-panel li+li{margin-top:8px}
+        .ai-menu-item{all:unset;display:block;width:100%;padding:10px 14px;
+        border-radius:8px;cursor:pointer;transition:.15s;background:#1a1a1a}
+        .ai-menu-item:hover{background:#333;color:var(--accent)}
+        .ai-menu-item.disabled{opacity:.4;pointer-events:none}
+        #ai-sum-panel h4{margin:0 0 12px;font:600 16px/1.4 system-ui}
+        #ai-sum-input{width:100%;height:100px;padding:8px;border-radius:6px;
+        border:1px solid #333;background:#222;color:var(--txt-main);
+        resize:vertical;box-sizing:border-box;font:14px/1.4 system-ui}
+        #ai-sum-action{all:unset;display:inline-block;margin-top:8px;
+        padding:8px 14px;background:var(--accent);color:#111;font-weight:600;
+        border-radius:6px;cursor:pointer;transition:.15s}
+        #ai-sum-action:hover{opacity:0.9}
+        #ai-sum-content{margin-top:12px;white-space:pre-wrap;line-height:1.45}
+    </style>
+
+    <button id="ai-util-btn" title="도구"><span>⚙️</span></button>
+    <div id="ai-menu-panel" class="ai-panel">
+        <h4>도구 모음</h4>
+        <ul>
+        <li><button class="ai-menu-item" id="ai-menu-summary">AI 요약</button></li>
+        {% if user.is_authenticated %}
+            <li><button class="ai-menu-item" onclick="window.location.href=`{% url 'create_ticket' %}`">티캣열기</button></li>
+        {% endif %}
+        </ul>
+    </div>
+    <div id="ai-sum-panel" class="ai-panel">
+        <h4>AI 요약</h4>
+        <div id="ai-sum-content"></div>
+        <textarea id="ai-sum-input" placeholder="요약할 텍스트를 입력하거나 비워 두면 페이지 전체를 요약합니다."></textarea>
+        <button id="ai-sum-action">요약 실행</button>
+    </div>
     <footer class="footer">
         <div class="footer-top">
             <div class="footer-logo">
@@ -127,6 +175,76 @@
         }
 
         attachTooltipEvents();
+    </script>
+    
+
+    <script defer>
+    (() => {
+        const utilBtn    = document.getElementById("ai-util-btn");
+        const menuPanel  = document.getElementById("ai-menu-panel");
+        const sumBtnMenu = document.getElementById("ai-menu-summary");
+        const sumPanel   = document.getElementById("ai-sum-panel");
+        const sumInput   = document.getElementById("ai-sum-input");
+        const sumAction  = document.getElementById("ai-sum-action");
+        const sumContent = document.getElementById("ai-sum-content");
+
+        let isLoading    = false;
+        let summaryLoaded = false;
+
+        const toggle = el => el.classList.toggle("open");
+        const close  = el => el.classList.remove("open");
+        const open   = el => el.classList.add("open");
+
+        async function fetchSummary(text) {
+            isLoading = true;
+            sumAction.textContent = "요약 중…";
+            sumAction.disabled = true;
+            try {
+            const rsp = await fetch("/api/summarize/", {
+                method: "POST",
+                headers: {"Content-Type":"application/json"},
+                body: JSON.stringify({ html: text })
+            });
+            const { summary } = await rsp.json();
+            sumContent.textContent = summary;
+            } catch {
+            sumContent.textContent = "요약 중 오류가 발생했습니다.";
+            } finally {
+            isLoading = false;
+            sumAction.textContent = "요약 실행";
+            sumAction.disabled = false;
+            }
+        }
+
+        utilBtn.addEventListener("click", () => {
+            toggle(menuPanel);
+            close(sumPanel);
+            if (menuPanel.classList.contains("open") && !summaryLoaded) {
+            summaryLoaded = true;
+            fetchSummary(document.documentElement.outerHTML);
+            }
+        });
+
+        sumBtnMenu.addEventListener("click", () => {
+            close(menuPanel);
+            open(sumPanel);
+            sumContent.textContent = "";
+            sumInput.value = "";
+        });
+
+        sumAction.addEventListener("click", () => {
+            if (isLoading) return;
+            const userText = sumInput.value.trim();
+            fetchSummary(userText || document.documentElement.outerHTML);
+        });
+
+        window.addEventListener("keydown", e => {
+            if (e.key === "Escape") {
+            close(menuPanel);
+            close(sumPanel);
+            }
+        });
+    })();
     </script>
 </body>
 
