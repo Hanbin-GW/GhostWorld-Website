@@ -1,6 +1,6 @@
 # 👻 Ghost World Project Overview
 
-**Website:** [www.ghost-world.co.kr](http://www.ghost-world.co.kr)  
+**Website:** [ghost-world.co.kr](http://ghost-world.co.kr)  
 **GitHub:** [Hanbin-GW](https://github.com/Hanbin-GW)
 
 ## 📆 Duration
