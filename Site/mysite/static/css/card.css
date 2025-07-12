@@ -83,7 +83,9 @@
     transition: all 0.3s ease;
     padding: 5px;
 }
-
+.card-item:hover .card-description {
+    white-space: normal; /* ✅ 이 줄이 핵심 */
+}
 .card-description p,
 .card-description ul,
 .card-description h3 {

@@ -79,6 +79,8 @@ def debugging(request):
     return render(request, 'portpolio/Debugging.html')
 def family(request):
     return render(request, 'portpolio/Family.html')
+def csap(request):
+    return render(request, 'portpolio/CSAP.html')
 def employee_attendance(request):
     form = AttendanceForm(request.POST or None)
     attendance_records = Attendance.objects.all()  # Fetch all attendance records

@@ -26,6 +26,7 @@ urlpatterns = [
     path('cdc',views.cdc, name='cdc'),
     path('cdc/debugging/', views.debugging, name='debugging'),
     path('cdc/family/', views.family, name='family'),
+    path('cdc/csap/', views.csap, name='csap'),
     # mincraft path
     path('minecraft/', view=views.minecraft, name='minecraft'),
     path("api/summarize/", view=views.summarize_page, name="summarize_page"),
