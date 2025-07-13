@@ -1,7 +1,14 @@
-# 👻 Ghost World Project Overview
+# Ghost World Project Overview
 
-**Website:** [ghost-world.co.kr](http://ghost-world.co.kr)  
-**GitHub:** [Hanbin-GW](https://github.com/Hanbin-GW)
+①	Duration: January 2023 – Present
+②	Custom game server for SCP: Secret Laboratory, developed and operated independently on a Synology NAS-based server.
+③	(www.ghost-world.co.kr) The Ghost World website I created serves as a hub for my independent server, indie game modding and development, and various community-based web projects.
+Github: Hanbin-GW
+Github: https://github.com/Hanbin-GW/my-first-minecraft-plugin(JULY-2025)
+
+  Website: ghost-world.co.kr
+
+
 
 ## 📆 Duration
 - **Start:** January 2023  
