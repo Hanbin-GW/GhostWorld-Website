@@ -10,7 +10,7 @@ Github: https://github.com/Hanbin-GW/my-first-minecraft-plugin(JULY-2025)
 
 
 
-## 📆 Duration
+## Keyword
 - **Start:** January 2023  
 - **Status:** Active (as of July 2025)
 
