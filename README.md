@@ -16,7 +16,7 @@ Github: https://github.com/Hanbin-GW/my-first-minecraft-plugin(JULY-2025)
 
 ---
 
-## 🎮 Project Description
+## Project Description
 - Custom game server for **SCP: Secret Laboratory**, independently developed and hosted on **Synology NAS**.
 - Ghost World site functions as a hub for:
   - SCP server plugins
@@ -25,16 +25,16 @@ Github: https://github.com/Hanbin-GW/my-first-minecraft-plugin(JULY-2025)
 
 ---
 
-## 🧩 Key Features
+## Key Features
 
-- ✅ Multiplayer server + integrated website
-- ✅ Custom features:
+- Multiplayer server + integrated website
+- Custom features:
   - Jukebox
   - Laser/plasma beams
   - 2D map array
   - Plasma/ammo system
-- ✅ User feedback from **270+ players**
-- ✅ Donation-supported & actively maintained
+- User feedback from **270+ players**
+- Donation-supported & actively maintained
 
 ---
 
@@ -48,34 +48,34 @@ Github: https://github.com/Hanbin-GW/my-first-minecraft-plugin(JULY-2025)
 
 ---
 
-## ⚙️ Tech Stack Summary
+## Tech Stack Summary
 
-### 📌 Frontend
+### Frontend
 - HTML5, CSS3, JavaScript, Vuetify, JAVA  
 - **Material Design** 기반 UI
 
-### 🎨 Styling
+### Styling
 - CSS + Vuetify  
 - 반응형 + 모던 레이아웃
 
-### 🧠 Backend
+### Backend
 - C# (EXILED API), Java (Spigot/Bukkit), SQLite  
 - SCP / Minecraft용 커스텀 플러그인
 
-### 🌐 Web Server
+### Web Server
 - Nginx (Docker + NAS 통합)
 
-### 🐳 Hosting / Deployment
+### Hosting / Deployment
 - Synology NAS + Docker + Docker Compose
 
-### 🌍 Domain
+### Domain
 - Custom domain `ghost-world.co.kr`  
 - Port forwarding + DDNS 지원
 
-### 🔐 SSL
+### SSL
 - Let’s Encrypt SSL (HTTPS 지원)
 
-### 🛠️ Version Control
+### Version Control
 - GitHub:  
   - [GhostPlugin](https://github.com/Hanbin-GW/GhostPlugin)  
   - [ghostcraft](https://github.com/Hanbin-GW/ghostcraft)  
@@ -83,32 +83,32 @@ Github: https://github.com/Hanbin-GW/my-first-minecraft-plugin(JULY-2025)
 
 ---
 
-## 🎮 Game Modding Support
+## Game Modding Support
 
 - EXILED API, SCP-SL SDK, HarmonyLib, IL Injection  
 - Spigot / Bukkit / Paper / Minecraft Forge
 
 ---
 
-## 🧩 Plugin System
+## Plugin System
 - GhostPlugin, LobbyMusic, HumanHardcore, Scp914Plugin, DeathMatch  
 - Minecraft custom plugin modules
 
 ---
 
-## 🎥 Multimedia Integration
+## Multimedia Integration
 - YouTube gameplay, Discord Rich Presence, donation UI
 
 ---
 
-## 💬 User Interaction
+## User Interaction
 - Discord Bot: **Ghosty**
 - HTML Embedded Chat (ver 3), Debug Viewer
 - Dynamic in-game status feedback
 
 ---
 
-## 📌 Evaluation & Strengths
+## Evaluation & Strengths
 
 ### Django Backend (GhostWorld Website)
 - RESTful URL 구조 적용 (e.g., `/ticket/<int:ticket_id>/`)
@@ -118,7 +118,7 @@ Github: https://github.com/Hanbin-GW/my-first-minecraft-plugin(JULY-2025)
 
 ---
 
-## 🚀 Projects
+## Projects
 
 ### 1. GhostPlugin
 - SCP:SL용 C# 기반 커스텀 서버 플러그인
@@ -136,23 +136,23 @@ Github: https://github.com/Hanbin-GW/my-first-minecraft-plugin(JULY-2025)
 
 ## 📈 GitHub Activity Snapshot (고2 기준)
 
-- ✅ **800+ commits**
-- ✅ **30+ Repositories**
-- ✅ 실 배포, 실 사용자 대상 프로젝트 다수
+- **800+ commits**
+- **30+ Repositories**
+- 실 배포, 실 사용자 대상 프로젝트 다수
 
 ---
 
-## 🌱 Social Impact Projects
+## Social Impact Projects
 
-### 🥣 MAMBAB
+### MAMBAB
 - 치매 노인 식사배달 앱 (등록상표 보유, 정부사업 6:1 경쟁률 합격)
 
-### 🐶 Find the Dog
+### Find the Dog
 - 보호자 경험 기반 반려견 입양 플랫폼
 
 ---
 
-## 🔗 Navigation Links
+## Navigation Links
 
 - [GhostPlugin (Core Game Plugin)](https://github.com/Hanbin-GW/GhostPlugin)
 - [GhostWorld Site](http://www.ghost-world.co.kr)
