@@ -3,6 +3,8 @@
 {% load static %}
 {% block content %}
 <head>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.css">
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
   <!-- <link rel="stylesheet" href="{% static 'css/Rule.css' %}"> -->
   <style>
     body {
@@ -42,7 +44,23 @@
     }
   </style>
 </head>
-
+<script type="text/javascript">
+        document.addEventListener('DOMContentLoaded', function () {
+            Swal.fire({
+                title: 'Working In Progress',
+                text: 'This page is still under construction.',
+                icon: 'warning',
+                showCloseButton: true,
+                showCancelButton: true,
+                confirmButtonText: 'Understood',
+                cancelButtonText: 'Close',
+            }).then((result) => {
+                if (result.isDismissed) {
+                    console.log('Popup was closed');
+                }
+            });
+        });
+</script>
 <div class="rulescontainer">
   <h1 style="color: #4400ff; text-shadow: 2px 2px 4px whitesmoke;">고스트 서버 규칙</h1>
 
@@ -52,6 +70,7 @@
   <section>
     <h2>아군 / 중립 관련 규칙</h2>
     <p><strong><span style="color:orange">죄수</span> <span style="color:goldenrod">과학자</span>도 포함됩니다.</strong></p>
+    <p><strong><span style="color:red">규칙위반이 매우 심각한 경우, </span> <span style="color:orangered">관리자의 재량 으로 제재</span>가 바낄수 있습니다.</strong></p>
     <table>
       <thead><tr><th>제재 사항</th><th>처벌</th></tr></thead>
       <tbody>
@@ -191,7 +210,7 @@
     <table>
       <thead><tr><th>제재 사항</th><th>처벌</th></tr></thead>
       <tbody>
-        <tr><td>[1-1] 친목 (반말, 화면 공유 등)</td><td>1y~영구정지</td></tr>
+        <tr><td>[1-1] 친목 (심한반말, 개인적 이야기, 특정 주제, 유저 배척, 친플, 인게임 화면 공유 등)</td><td>1y~영구정지</td></tr>
         <tr><td>[1-2] 비인가 프로그램</td><td>영구정지</td></tr>
         <tr><td>[1-3] 플러그인 악용</td><td>영구정지</td></tr>
         <tr><td>[1-4] 부계정/VPN으로 접속</td><td>본계+부계 영구정지</td></tr>
@@ -202,6 +221,7 @@
         <tr><td>[1-9] 부적절한 닉네임</td><td>제재 소명 or 영구정지</td></tr>
         <tr><td>[1-10] 규칙 허위 유포</td><td>영구정지</td></tr>
         <tr><td>[1-11] 관리자 사칭</td><td>영구정지</td></tr>
+        <tr><td>[1-12] 타서버 언급</td><td>영구정지</td></tr>
       </tbody>
     </table>
     <table class="exception">
@@ -211,4 +231,23 @@
   </section>
 
 </div>
+
+<script type="text/javascript">
+    window.onload = function() {
+        Swal.fire({
+            title: 'Working In Progress',
+            text: 'This page is still under construction.',
+            icon: 'warning',
+            showCloseButton: true,
+            showCancelButton: true,
+            confirmButtonText: 'Understood',
+            cancelButtonText: 'Close', 
+        }).then((result) => {
+            if (result.isDismissed) {
+                //console.log('Popup was closed');
+            }
+        });
+    };
+</script>
+
 {% endblock %}
