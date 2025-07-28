@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% load static %} 
+{% block content %}
+<link rel="stylesheet" href="{% static 'css/profile.css' %}">
+
+<div class="content-wrapper">
+    <h1>My profile</h1>
+    <div class="box">
+        <img src="{{discord_avatar_url}}" alt="Profile" class="profile-image">
+        <div class="profile-info">
+            <p><strong>Username:</strong> {{discord_username}}</p>
+            <p><strong>Email:</strong> {{discord_email}}</p>
+            <p><strong>Locale:</strong> {{discord_locale}}</p>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -31,7 +31,7 @@ CSRF_TRUSTED_ORIGINS = [
     'https://ghostworld-website.onrender.com',
     "https://ghost-world.co.kr",
     "http://ghost-world.co.kr",
-    "https://wwwghost-world.co.kr",
+    "https://www.ghost-world.co.kr",
     "http://127.0.0.1:8000"
     ]
 
@@ -58,19 +58,20 @@ SOCIALACCOUNT_ONLY = True
 
 SITE_ID = 1
 # ACCOUNT_ADAPTER = 'main.adapter.NoNewUsersAccountAdapter'
-# ACCOUNT_AUTHENTICATION_METHOD = 'email'
+ACCOUNT_AUTHENTICATION_METHOD = 'email'
 ACCOUNT_LOGIN_METHODS = {'email'}
-ACCOUNT_USERNAME_REQUIRED = False
+# ACCOUNT_USERNAME_REQUIRED = False
 ACCOUNT_SIGNUP_REDIRECT_URL = '/'
 ACCOUNT_EMAIL_VERIFICATION = 'none'
-ACCOUNT_EMAIL_REQUIRED = False
+ACCOUNT_EMAIL_REQUIRED = True
 ACCOUNT_USERNAME_REQUIRED = False
 SOCIALACCOUNT_QUERY_EMAIL = True
-SOCIALACCOUNT_EMAIL_REQUIRED = False
+SOCIALACCOUNT_EMAIL_REQUIRED = True
 ACCOUNT_SIGNUP_FIELDS = []
 SOCIALACCOUNT_AUTO_SIGNUP = True
 SOCIALACCOUNT_LOGIN_ON_GET = True
 ACCOUNT_DEFAULT_HTTP_PROTOCOL = 'https'
+ACCOUNT_UNIQUE_EMAIL = True
 
 OPENAI_API_KEY = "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"
 

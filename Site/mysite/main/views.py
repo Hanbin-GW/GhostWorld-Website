@@ -81,6 +81,28 @@ def family(request):
     return render(request, 'portpolio/Family.html')
 def csap(request):
     return render(request, 'portpolio/CSAP.html')
+
+def get_discord_avatar_url(user_id, avatar_hash):
+    if not avatar_hash:
+        return "https://cdn.discordapp.com/embed/avatars/0.png"
+    return f"https://cdn.discordapp.com/avatars/{user_id}/{avatar_hash}.png"
+
+def profile(request):
+    try:
+        social_account = SocialAccount.objects.get(user=request.user, provider='discord')
+        extra_data = social_account.extra_data
+    except SocialAccount.DoesNotExist:
+        extra_data = {}
+
+    context = {
+        'discord_username': extra_data.get('username'),
+        'discord_tag': f"{extra_data.get('username')}#{extra_data.get('discriminator')}" if extra_data else None,
+        'discord_email': extra_data.get('email'),
+        'discord_locale': extra_data.get('locale'),
+        'discord_avatar_url': get_discord_avatar_url(extra_data.get('id'), extra_data.get('avatar')),
+    }
+    return render(request, 'accounts/profile.html', context)
+
 def employee_attendance(request):
     form = AttendanceForm(request.POST or None)
     attendance_records = Attendance.objects.all()  # Fetch all attendance records
