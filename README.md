@@ -134,7 +134,7 @@ Github: https://github.com/Hanbin-GW/my-first-minecraft-plugin(JULY-2025)
 
 ---
 
-## 📈 GitHub Activity Snapshot (고2 기준)
+## 📈 GitHub Activity Snapshot 
 
 - **800+ commits**
 - **30+ Repositories**
