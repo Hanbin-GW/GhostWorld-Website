@@ -1,0 +1,187 @@
+{% extends 'base.html' %}
+
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+{% block content %}
+<style>
+    .content {
+        padding-left: 80px; /* 또는 margin-left */
+    }
+    p{
+        font-size: 110%;
+    }
+    hr {
+        width: 95%;       /* 선의 길이 */
+        margin-left: 0;
+        margin-right: auto;  /* 가운데 정렬 */
+    }
+    body {
+    font-family: Arial, sans-serif;
+    background-color: #fdfdfd;
+    margin: 20px;
+    color: #333;
+    }
+
+    h1 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #222;
+    }
+
+    table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 auto;
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    thead {
+    background-color: #f2c94c;
+    }
+
+    th, td {
+    border: 1px solid #ddd;
+    padding: 12px;
+    text-align: left;
+    vertical-align: top;
+    }
+
+    th {
+    text-align: center;
+    font-size: 16px;
+    }
+
+    td a {
+    color: #0066cc;
+    text-decoration: none;
+    }
+
+    td a:hover {
+    text-decoration: underline;
+    }
+
+    .logo {
+    display: block;        /* block 요소로 변경 */
+    margin: 0 auto;        /* 가로 중앙 정렬 */
+    max-width: 180px;      /* 로고 크기 */
+    height: auto;          /* 비율 유지 */
+    }
+
+    tbody tr:nth-child(even) {
+    background-color: #fafafa;
+    }
+
+    tbody tr:hover {
+    background-color: #f1f1f1;
+    }
+
+</style>
+<div class="content">
+    <br>
+    <table>
+    <thead>
+      <tr>
+        <th>Symbol</th>
+        <th>Project/Domain</th>
+        <th>Description</th>
+        <th>Role</th>
+        <th>Registered Email</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>
+            <img src="{% static 'images/gw.png' %}" alt="Ghost World Logo" class="logo">
+        </td>
+        <td>
+          <a href="https://www.ghost-world.co.kr" target="_blank">www.ghost-world.co.kr</a>
+        </td>
+        <td>Custom SCP:SL vs Minecraft  server & community platform</td>
+        <td>Period: Jan 2023 – Present <br>Role: Founder, backend developer, plugin engineer, server administrator
+        <td><a href="mailto:hanbin@ghost-world.co.kr">hanbin@ghost-world.co.kr</a></td>
+      </tr>
+      <tr>
+        <td>
+            <img src="{% static 'images/sjajejuvexorg.png' %}" alt="VEX V5 Logo" class="logo">
+        </td>
+        <td>
+          <a href="https://sjajejuvex.org/" target="_blank">https://sjajejuvex.org/</a>
+        </td>
+        <td>Official website for school robotics team</td>
+        <td>"Period: Sep 2024 – Present <br>Role: Lead web developer, UI/UX designer,VEX team Programer"</td>
+        <td>
+          <a href="mailto:s23261033@sjajeju.kr">s23261033@sjajeju.kr</a><br>
+          <a href="mailto:hanbin@ghost-world.co.kr">hanbin@ghost-world.co.kr</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+            <img src="{% static 'images/drama.png' %}" alt="Drama Team" class="logo">
+        </td>
+        <td>
+          <a href="http://www.sjajejuhsdrama.live/" target="_blank">http://www.sjajejuhsdrama.live/</a>
+        </td>
+        <td>School drama team website (managed with teacher Vivienne)</td>
+        <td>"Period: Nov 2024 – Jan 2025 <br>Role: Co-developer, site maintainer, content uploader"</td>
+        <td>
+          <a href="mailto:vivienne.seo@sjajeju.kr">vivienne.seo@sjajeju.kr</a><br>
+          <a href="mailto:hanbin@ghost-world.co.kr">hanbin@ghost-world.co.kr</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+            <img src="{% static 'images/ftd.png' %}" alt="Find The Dog Logo" class="logo">
+        </td>
+        <td>
+          
+          <a href="https://findthedog.org" target="_blank">findthedog.org</a>
+        </td>
+        <td>Elderly–rescue dog connection project (inspired by my grandmother with Alzheimer’s)</td>
+        <td>"Period: Jan 2023 – Aug 2023 <br>Role: Founder, full-stack developer, designer, project creator"</td>
+        <td>
+          <a href="mailto:dubbie@findthedog.org">dubbie@findthedog.org</a><br>
+          <a href="mailto:bada@findthedog.org">bada@findthedog.org</a><br>
+          <a href="mailto:jsim@findthedog.org">jsim@findthedog.org</a><br>
+          <a href="mailto:hanbin@findthedog.org">hanbin@findthedog.org</a>
+        </td>
+      </tr>
+      <tr>
+        <td>
+          <img src="{% static 'images/mambab.jpg' %}" alt="Mambab Logo" class="logo">
+        </td>
+        <td>
+          <a href="https://mambab.co.kr" target="_blank">mambab.co.kr</a><br>
+        </td>
+        <td>
+          AI-powered meal care platform for seniors<br>
+        </td>
+        <td>
+          "Period: Agu 2024 – Present <br>Role: Founder, service planner, UX designer,Project planner for a government grant competition"<br>
+        </td>
+        <td><a href="mailto:hanbin@ghost-world.co.kr">hanbin@ghost-world.co.kr</a></td>
+      </tr>
+      <tr>
+        <td>
+            <img src="{% static 'images/mambab.jpg' %}" alt="Mambab Logo" class="logo">
+        </td>
+        <td>
+            <a href="https://MamaByMySide.org" target="_blank">MamaByMySide.org</a>
+        </td>
+        <td>
+            Public service platform providing free meal delivery for vulnerable local communities
+        </td>
+        <td>
+            "Period: Feb 2025 – Present <br>Role: System architect, AI integration planner, domain administrator"
+        </td>
+        <td><a href="mailto:hanbin@ghost-world.co.kr">hanbin@ghost-world.co.kr</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
+
+
+{% endblock %}

@@ -37,7 +37,7 @@
         <div class="navbar-menu">
             <a href="/">Home</a>
             <!-- <a href="{% url 'about' %}">About Us</a> -->
-            <a href="#">Contact</a>
+            <a href="{% url 'contact' %}">Contact</a>
             <a href="{% url 'plugin' %}">Plugins</a>
             <a href="{% url 'rule' %}">Rules</a>
             <a href="{% url 'ruleEn' %}">Rules (English)</a>
@@ -60,11 +60,11 @@
     {% endblock %}
 
     <style>
-        :root{--btn-bg:#222;--panel-bg:#111;--txt-main:#eee;--accent:#08f}
+        :root{--btn-bg:#006e23;--panel-bg:#111;--txt-main:#eee;--accent:#08f}
         #ai-util-btn{all:unset;position:fixed;bottom:18px;right:18px;z-index:9998;
         width:54px;height:54px;border-radius:50%;background:var(--btn-bg);
         color:#fff;display:flex;align-items:center;justify-content:center;
-        box-shadow:0 2px 8px rgba(0,0,0,.35);cursor:pointer;transition:.25s}
+        box-shadow:0 2px 8px rgba(0, 0, 0, 0.35);cursor:pointer;transition:.25s}
         #ai-util-btn:hover{transform:scale(1.06)}
         .ai-panel{position:fixed;bottom:88px;right:18px;width:360px;max-height:60vh;
         background:var(--panel-bg);color:var(--txt-main);border-radius:12px;
@@ -97,6 +97,7 @@
         <li><button class="ai-menu-item" id="ai-menu-summary">AI 요약</button></li>
         {% if user.is_authenticated %}
             <li><button class="ai-menu-item" onclick="window.location.href=`{% url 'create_ticket' %}`">티캣열기</button></li>
+            <li><button class="ai-menu-item" onclick="window.location.href=`{% url 'profile' %}`">내 계정</button></li>
         {% endif %}
         </ul>
     </div>

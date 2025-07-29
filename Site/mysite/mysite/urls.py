@@ -22,6 +22,7 @@ urlpatterns = [
     path('get_messages/<int:ticket_id>/', views.get_messages, name='get_messages'),
     path('custom_item/', views.custom_item, name='custom_item'),
     path('custom_role/', views.custom_role, name='custom_role'),
+    path('contact/', views.contact, name='contact'),
     path('plugin/classic/', views.classic, name='classic'),
     path('cdc',views.cdc, name='cdc'),
     path('cdc/debugging/', views.debugging, name='debugging'),

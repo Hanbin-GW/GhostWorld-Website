@@ -81,6 +81,8 @@ def family(request):
     return render(request, 'portpolio/Family.html')
 def csap(request):
     return render(request, 'portpolio/CSAP.html')
+def contact(request):
+    return render(request, 'contact.html')
 
 def get_discord_avatar_url(user_id, avatar_hash):
     if not avatar_hash:
