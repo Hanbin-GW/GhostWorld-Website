@@ -28,6 +28,7 @@ urlpatterns = [
     path('cdc/debugging/', views.debugging, name='debugging'),
     path('cdc/family/', views.family, name='family'),
     path('cdc/csap/', views.csap, name='csap'),
+    path('cdc/Game/', views.game, name='game'),
     path('accounts/profile/', views.profile, name='profile'),
     # mincraft path
     path('minecraft/', view=views.minecraft, name='minecraft'),
