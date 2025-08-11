@@ -83,8 +83,8 @@ def csap(request):
     return render(request, 'portpolio/CSAP.html')
 def contact(request):
     return render(request, 'contact.html')
-def game(request):
-    return render(request, 'portpolio/Game.html')
+def world(request):
+    return render(request, 'portpolio/World.html')
 
 def get_discord_avatar_url(user_id, avatar_hash):
     if not avatar_hash:

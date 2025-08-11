@@ -1,0 +1,1048 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<style>
+    .content {
+        padding-left: 80px; /* 또는 margin-left */
+    }
+    p{
+        font-size: 110%;
+    }
+    hr {
+        width: 95%;       /* 선의 길이 */
+        margin-left: 0;
+        margin-right: auto;  /* 가운데 정렬 */
+    }
+    .my-button {
+        padding-right: 100;
+        background-color: #4CAF50; /* 초록색 */
+        color: white;
+        padding: 12px 24px;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        box-shadow: 2px 2px 8px rgba(0,0,0,0.2);
+        transition: background-color 0.3s ease;
+    }
+    .my-button:hover {
+        background-color: #45a049;
+    }
+    .box {
+        border: 1px solid #ccc;
+        border-radius: 10px;
+        background-color: #fafafa;
+        padding: 20px;
+        margin: 20px 0;
+        max-width: 700px;
+        width: 90%;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .rounded-box {
+        padding: 24px;                 /* 상자 안쪽 여백 */
+        border: 10px solid #9ac97a;    /* 테두리 두께/색 */
+        border-radius: 28px;           /* 모서리 둥글게 */
+        margin: 20px 0;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    }
+    .box p {
+        margin: 0;
+    }
+    /* 시각적 보조용 — 필요 없으면 삭제해도 됩니다 */
+    :root { 
+        color-scheme: dark; 
+    }
+    body { 
+        background:#1a1a1a; 
+        color:#eee; 
+        font:16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, sans-serif; 
+    }
+    .top-list { 
+        list-style: disc; 
+        margin: 0; 
+        padding-left: 1.25rem; 
+    }
+    .top-list > li { 
+        margin: 1.25rem 0; 
+    }
+    h3 { 
+        margin: .25rem 0 .5rem; 
+        font-size: 1.1rem; 
+        font-weight: 700; 
+    }
+    h3 small { 
+        font-weight: 600; 
+        opacity: .8; 
+    }
+    ul ul { 
+        list-style: circle; 
+        margin: .25rem 0 0; 
+        padding-left: 1.25rem; 
+    }
+    ul li { 
+        text-shadow: 0 0 6px rgba(255,255,255,.15); 
+    } 
+    /* 살짝 글로우 */
+    .sr-only { 
+        position:absolute; 
+        width:1px; 
+        height:1px; 
+        padding:0; 
+        margin:-1px; 
+        overflow:hidden; 
+        clip:rect(0,0,0,0); 
+        border:0; 
+    }
+    .project-table {
+        border-collapse: collapse;
+        width: 100%;
+        text-align: center;
+    }
+
+    .project-table th,
+    .project-table td {
+        border: 1px solid #fff; /* 흰색 테두리 */
+        padding: 12px;
+    }
+
+    .project-table thead th {
+        background-color: #3b3a00; /* 어두운 올리브색 */
+        color: #ff4d4d;            /* 제목 빨간색 */
+        font-size: 1.5rem;
+    }
+
+    .project-table thead tr:nth-child(2) th {
+        background-color: #3b3a00;
+        color: #add8e6;            /* 연한 파란색 글씨 */
+        font-size: 1rem;
+    }
+
+    .project-table tbody td {
+        background-color: #1e1e1e; /* 본문 배경 */
+        color: white;
+    }
+    .donation-table {
+        width: 100%;
+        border-collapse: collapse;
+        table-layout: fixed;
+        background: #161616;
+        border: 1px solid rgba(255,255,255,.4);
+    }
+
+    .donation-table th,
+    .donation-table td {
+        border: 1px solid rgba(255,255,255,.35);
+        padding: 10px 12px;
+        word-break: keep-all;
+    }
+
+    .donation-table thead .title {
+        background:#3b3a00;   /* 올리브 톤 */
+        color:#ff6b6b;         /* 제목 빨간색 */
+        font-weight: 800;
+        font-size: 1.4rem;
+        text-align: center;
+    }
+
+    .donation-table thead tr:nth-child(2) th {
+        background:#3b3a00;
+        color:#cfe7ff;         /* 연파랑 헤더 글씨 */
+        font-weight: 700;
+    }
+
+    .donation-table tbody tr:nth-child(even) { background:#1e1e1e; }
+    .donation-table tbody tr:hover { background:#242424; }
+
+    .donation-table th { text-align:center; }
+    .donation-table td:nth-child(1),
+    .donation-table td:nth-child(3),
+    .donation-table td:nth-child(5),
+    .donation-table td:nth-child(6) { text-align:center; }
+
+    .donation-table td:nth-child(2) { white-space: nowrap; } /* 날짜 한 줄 유지 */
+    .donation-table .amount {
+        text-align: right;
+        font-variant-numeric: tabular-nums;
+    }
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+
+    .tech-table {
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background: #121212;
+    border: 1px solid rgba(255,255,255,.35);
+    }
+
+    .tech-table th,
+    .tech-table td {
+    border: 1px solid rgba(255,255,255,.35);
+    padding: 12px 14px;
+    vertical-align: middle;
+    }
+
+    .tech-table thead .banner th {
+    background:#3b3a00;        /* 올리브 톤 */
+    text-align:center;
+    font-weight: 800;
+    color:#cfe7ff;              /* 연파랑 */
+    }
+    .tech-table thead .banner:first-child th { color:#ff6b6b; } /* 첫 줄 포인트 색 */
+
+    .tech-table thead .cols th {
+    background:#3b3a00;
+    color:#cfe7ff;
+    font-weight:700;
+    text-align:center;
+    }
+
+    .tech-table tbody th[scope="row"] {
+    text-align:center;
+    color:#cfe7ff;
+    font-weight:700;
+    }
+
+    .tech-table tbody tr:nth-child(even) { background:#1e1e1e; }
+    .tech-table tbody tr:hover { background:#232323; }
+
+    .tech-table a { color:#a6c8ff; }
+
+    .plus { display:block; margin-top:4px; color:#8be28b; font-weight:600; }
+    .note { display:block; margin-top:4px; color:#f1a6a6; }
+    .sr-only { position:absolute; width:1px; height:1px; margin:-1px; padding:0; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+    .summary-table{
+    width: 100%;
+    border-collapse: collapse;
+    table-layout: fixed;
+    background:#121212;
+    border:1px solid rgba(255,255,255,.35);
+    color:#eee;
+    }
+    .summary-table th,
+    .summary-table td{
+    border:1px solid rgba(255,255,255,.35);
+    padding:10px 14px;
+    }
+    .summary-table .title{
+    background:#3b3a00;      /* 올리브 */
+    color:#ff6b6b;           /* 제목 포인트 */
+    font-weight:800;
+    text-align:center;
+    }
+    .summary-table thead tr:nth-child(2) th{
+    background:#3b3a00;
+    color:#cfe7ff;           /* 연파랑 */
+    font-weight:700;
+    text-align:center;
+    }
+    .summary-table tbody tr:nth-child(even){ background:#1b1b1b; }
+    .summary-table tbody tr:hover{ background:#232323; }
+    .timeline-table{
+    width:100%;
+    border-collapse:collapse;
+    table-layout:fixed;
+    background:#121212;
+    color:#eee;
+    border:1px solid rgba(255,255,255,.35);
+    }
+    .timeline-table caption.title{
+    caption-side:top;
+    padding:12px 14px;
+    background:#3b3a00;     /* 올리브 */
+    color:#ff6b6b;          /* 제목 포인트 */
+    font-weight:800;
+    border:1px solid rgba(255,255,255,.35);
+    border-bottom:0;
+    }
+    .timeline-table th, .timeline-table td{
+    border:1px solid rgba(255,255,255,.35);
+    padding:10px 12px;
+    vertical-align:top;
+    }
+    .timeline-table thead th{
+    background:#3b3a00;
+    color:#cfe7ff;
+    font-weight:700;
+    text-align:center;
+    }
+    .timeline-table td:first-child{
+    width:8rem;             /* 날짜 열 고정폭 */
+    white-space:nowrap;
+    text-align:center;
+    font-weight:700;
+    }
+    .timeline-table tbody tr:nth-child(even){ background:#1b1b1b; }
+    .timeline-table tbody tr:hover{ background:#232323; }
+    </style>
+<div class="content">
+    <h1>Ghost World Project Summary</h1>
+    <h2>1.	Hanbin Kim : Neurodivergent Creator</h2>
+    <b><p style="color: orangered; font-size: 20px;">"Demonstrates full-stack development skills at a professional level, including server architecture design, production deployment, and cohesive code integration."</p></b>
+    <p style="font-size: 20px;"><strong>"A current high school student who has never received a donation cannot understand it."</strong></p>
+    <b><p style="color: orangered; font-size: 18px;">Many high school students today don’t really know these things. Because they haven’t experienced what I have—building my own server, creating my own user base, modifying games, improving features in ways users want, and even receiving donations from users for the work I’ve done—they don’t truly understand.</p></b>
+    <b><p style="font-size: 20px;">I’ve done all of these not just as practice, but as real experiences. Through those experiences, I’ve learned far more than I could by simply reading books or watching tutorials.</p></b>
+    <b><p style="color: orangered;">Going forward, I want to keep thinking about what kinds of tools, features, or projects I can share with the open-source world. That’s the way I learn best, and that’s how I want to continue growing.</p></b>
+    <b><p style="color: orangered;">Additional Context </p></b>
+    <b><p style="color: orangered;">I am an immersive learner who thinks differently and has the ability to deeply focus on specific areas of interest. I can demonstrate clear talent in fields that I explore through self-directed learning. </p></b>
+    <h2>2.	Ghost World  Value : “Invisible Connections, A World We Create</h2>
+    <img src="{% static 'images/footer.png' %}">
+    <h2>① Ghost World INC” Value : “Invisible Connections, A World We Create”</h2>
+    &nbsp;&nbsp;&nbsp;♦ “GHOST” represents the powerful, invisible technology infrastructure and connectivity,<br>
+	&nbsp;&nbsp;&nbsp;♦ “WORLD” symbolizes the various areas of life that our technology expands into.
+    <p>Throughout my journey, I have faced numerous challenges, but each time, I was able to overcome them with unexpected help. Experts from various communities, teachers, and fellow developers quietly appeared and extended a helping hand. These experiences taught me how powerful the cycle of collaboration and mutual support can be. In that sense, "Ghost World" symbolizes an invisible guide—like a ghost—that silently helps navigate difficult mistakes or organizational barriers. Through these experiences, we continue to learn the value of giving and receiving support.</p>
+    <br>
+    <p>The website <a href="https://www.ghost-world.co.kr" target="_blank">www.ghost-world.co.kr</a> was initially launched in 2023, </p>
+    <b style="background-color: cadetblue; color: white;">and the backend renewal to provide enhanced user-friendly features was completed in 2025</b>
+    <div class="rounded-box">
+        Ghost World is not a clone project or a basic GUI app. I reverse-engineered EXILED API internals, implemented modular event logic in C#, and deployed the system using Docker on a self-hosted NAS—achieving real-world production-level automation and scalability 
+        <br><br>
+        Compared to typical Python/JS practice web or apps, My work demonstrates system-level thinking, real-world infrastructure engineering, and user-oriented design—all developed and maintained independently.
+    </div>
+    <h2>② Key Technical Skills and Growth </h2>
+    <p>Through building and managing the Ghost World project, I’ve grown far beyond basic coding.</p>
+    <ol>
+        <li>I’ve learned to go deeper than simple API calls by overriding event behavior and interpreting API structures on my own.</li>
+        <li>I understand how servers operate, including port forwarding, backend connections, and container-based environments.</li>
+        <li>I developed full-stack skills by independently handling the backend logic, UI design, and deployment pipeline for websites and game tools.</li>
+        <li>As the lead of a live community, I’ve run a technical feedback loop: listening to user input, improving features, and releasing updates based on real-world needs.</li>
+        <li>I’ve also experienced the entire software lifecycle — from development and deployment, to support, translation, and user communication.</li>
+    </ol>
+    <b style="color: orangered;">These hands-on experiences helped me not only become a better developer, but also someone who understands how to build systems that people actually use and enjoy</b>
+    <h3>🔹 A Unique Applicant Beyond GPA and SAT</h3>
+    <p>While many students have a GPA of 3.9 and SAT scores above 1500, I believe real-world experience makes me a different kind of candidate.</p>
+    <h3>🔸 Self-Directed Learning Beyond the Classroom</h3>
+    <p>Instead of relying only on school classes, I have taught myself many advanced skills. I created a real development environment using servers and databases, and I learned how to manage them by myself. This experience required me to read English documents, study online resources, and practice every day. I was not afraid to learn something difficult. This shows my strong motivation and self-discipline.</p>
+    <h3>🔸 Problem Solving in Real-Time</h3>
+    <p>One time, my server crashed due to unexpected traffic and system bugs. I didn’t panic—I analyzed the logs, fixed the code, and brought the system back online. It felt like what DevOps engineers do in real jobs. I learned how to solve problems quickly and clearly. I also improved the system design so it would not crash again. This made me more confident in solving complex problems. (2025.04~05)</p>
+    <h3>🔸 Thinking Differently: A Non-Traditional Learner</h3>
+    <p>I don't always learn the same way as others. I prefer doing projects, building real things, and solving problems that help people. For example, I planed an app to help elderly people get daily meals and applied for a government support program in Korea. (2025-05-22)</p>
+    <p>It was not just a school project—it was a service for real people. This kind of work helped me grow as a developer and as a person.</p>
+    <h1>Ghost World Project</h1>
+    <hr>
+    <h2>1. Project Overview</h2>
+    <p>Ghost World is a multiplayer game platform that I built from scratch as a full-stack developer. Originally starting with a simple CSV-based server, it has evolved into a Docker-based infrastructure with Django ORM and a SQL database, serving over 270 users across several countries. The platform supports custom SCP-SL and Minecraft modding, real-time user features, and a connected Discord community.</p>
+    <h2>2. Technical Highlights</h2>
+    <section aria-labelledby="projects">
+    <h2 id="projects" class="sr-only">Projects & Experience</h2>
+    <ul class="top-list">
+        <li>
+        <h3>SCP: Secret Laboratory <small>(C#)</small></h3>
+        <ul>
+            <li>Implemented custom logic using <em>HarmonyLib</em> and IL code injection</li>
+            <li>Added features like in-game jukebox, laser weapons, and admin vote system</li>
+            <li>Created a custom Team Deathmatch mode adapted from <em>Call of Duty</em>, using modified server event hooks</li>
+        </ul>
+        </li>
+
+        <li>
+        <h3>Minecraft Modding <small>(Java)</small></h3>
+        <ul>
+            <li>Developed and deployed custom blocks and commands</li>
+            <li>Built resource-pack automation and PvP game modes within a private server</li>
+        </ul>
+        </li>
+
+        <li>
+        <h3>Backend Engineering</h3>
+        <ul>
+            <li>Refactored from CSV to Django ORM + SQLite for data integrity and scalability</li>
+            <li>Built an integrated Docker Compose environment for one-command deployment</li>
+            <li>Implemented Git version control, backup system, and multi-admin management</li>
+        </ul>
+        </li>
+    </ul>
+    </section>
+    <hr>
+    <h2>3. Community Engagement</h2>
+    <section aria-labelledby="projects">
+        <ul class="top-list">
+            <li>Operated a global server with 300+ users (South Korea, U.S., Germany, Russia)</li>
+            <small style="color: green;">Expanding our global network and influence, such as nationwide reach of services and international community leadership, is the next step in my vision. To achieve this, I am currently preparing to launch our overseas service. (2025.05.01)</small>
+            <br><br>
+            <small style="color: green;">2025-07-10</small><br>
+            <a href="https://discord.gg/xDWZYdcRmQ">https://discord.gg/xDWZYdcRmQ</a><br>
+            <a href="https://www.notion.so/215626d7af6a80ebb322c341e402dd0f?v=22e626d7af6a80aba8a3000c4862a7c4">Ghost Server Eng Wiki</a>
+            <li>Built a website with real-time server status and integrated Discord notifications</li>
+            <li>Received over 500,000 KRW in user donations to expand server infrastructure</li>
+        </ul>
+    </section>
+    <hr>
+    <h2>4. Growth & Personal Reflection</h2>
+    <p>With high-functioning Asperger’s, <span style="color: orangered;">faced attention and sensory challenges,</span> but tech has always been my language. I’ve learned to overcome learning difficulties by designing systems that are stable and scalable. From debugging crashes to designing architecture, I’ve grown from a modder into a systems developer who can build, break, and rebuild.</p>
+    <p>“I created Ghost World not to escape reality, but to debug it—starting from myself.”</p>
+    <hr>
+    <h2> 5. Media & Code Links</h2>
+    <ul>
+        <li><a href="https://github.com/Hanbin-GW/GhostWorld-Website"> GitHub (Backend Renewal)</a> </li>
+        <li><a href="https://www.youtube.com/watch?v=7Vfrz2OWUX8">YouTube Demo</a></li>
+        <li><a href="https://github.com/Hanbin-GW/my-first-minecraft-plugin">GitHub Repository (Minecraft) </a></li>
+    </ul>
+    <hr>
+    <h4> Key Skills Demonstrated</h4>
+    <ul>
+        <li>Full-stack web development with Django, Docker, and Git</li>
+        <li>Game modding and server programming (C#, Java)</li>
+        <li>SQL design, transaction management, performance optimization</li>
+        <li>Community-led product iteration & live deployment</li>
+    </ul>
+    <hr>
+    <h2>6. Learning Through Real-World Experience</h2>
+    <p>I received donations from over 15 users, which I used to upgrade the server for higher traffic capacity. These were not just technical achievements—They were hands-on learning experiences that school could never replicate.</p>
+    <table class="project-table">
+    <thead>
+        <tr>
+        <th colspan="2">Ghost World Project Summary</th>
+        </tr>
+        <tr>
+        <th>Category</th>
+        <th>Description</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+        <td>Activity Name</td>
+        <td>
+            Ghost World – Custom SCP-SL Game Server Development and Operation(2023~)<br>
+            Custom Mindcraft Game Server (2025~)<br>
+            Development and Operation (2025~)
+        </td>
+        </tr>
+        <tr>
+        <td>Duration</td>
+        <td>March 2023 – Present</td>
+        </tr>
+        <tr>
+            <td style="color: orangered;">Role/Position</td>
+            <td style="color: orangered; font-family: 'Times New Roman', Times, serif;">Planner, Developer, Community Operator (User Feedback Management)</td>
+        </tr>
+        <tr>
+            <td>Planner, Developer, Community Operator (User Feedback Management)</td>
+            <td>Development and management of the custom game server Ghost World based on the SCP:SL game.</td>
+        </tr>
+        <tr>
+            <td>Technology Stack</td>
+            <td>NAS-based server infrastructure, HTTPS, SQLite, HTML/CSS, Vuetify, SCP API (EXILED, LabAPI, etc.)<br>Bukkit API. Spigot API. Paper API</td>
+        </tr>
+    </tbody>
+    </table>
+    <section aria-labelledby="donations">
+    <h2 id="donations" class="sr-only">Ghost-world Donation Records</h2>
+
+        <table class="donation-table">
+        <thead>
+        <tr>
+            <th colspan="6" class="title">Ghost-world Donation Records</th>
+        </tr>
+        <tr>
+            <th>No</th>
+            <th>Date &amp; Time</th>
+            <th>Name</th>
+            <th>Amount</th>
+            <th>Method</th>
+            <th>Bank / Note</th>
+        </tr>
+        </thead>
+        <tbody>
+        <!-- 예시 몇 줄만 채웠어요. 나머지는 같은 패턴으로 추가하면 됩니다. -->
+        <tr>
+            <td>1</td>
+            <td>2023.12.31 21:50:29</td>
+            <td>김**</td>
+            <td class="amount">100,000</td>
+            <td>전자금융</td>
+            <td>중복</td>
+        </tr>
+        <tr>
+            <td>2</td>
+            <td>2024.04.10 13:23:21</td>
+            <td>주**</td>
+            <td class="amount">5,000</td>
+            <td>전자금융</td>
+            <td>하나은행</td>
+        </tr>
+        <tr>
+            <td>3</td>
+            <td>2024.04.10 12:53:45</td>
+            <td>주**</td>
+            <td class="amount">15,000</td>
+            <td>전자금융</td>
+            <td>하나은행</td>
+        </tr>
+        <tr>
+            <td>4</td>
+            <td>2024.08.16 17:09:36</td>
+            <td>주**</td>
+            <td class="amount">5000</td>
+            <td>전자금융</td>
+            <td>하나은행</td>
+        </tr>
+        <tr>
+            <td>5</td>
+            <td>2024.08.11 15:24:23</td>
+            <td>주**</td>
+            <td class="amount">10000</td>
+            <td>전자금융</td>
+            <td>하나은행</td>
+        </tr>
+        <tr>
+            <td>6</td>
+            <td>2024.09.11 22:29:20</td>
+            <td>러**</td>
+            <td class="amount">19000</td>
+            <td>리브입금</td>
+            <td>스타뱅크</td>
+        </tr>
+        <tr>
+            <td>7</td>
+            <td>2024.10.06 10:17:50</td>
+            <td>타르**</td>
+            <td class="amount">15000</td>
+            <td>전자금융</td>
+            <td>하나은행</td>
+        </tr>
+        <tr>
+            <td>8</td>
+            <td>2025.01.12 00:15:24</td>
+            <td>김**</td>
+            <td class="amount">3000</td>
+            <td>전자금융</td>
+            <td>하나은행</td>
+        </tr>
+        <tr>
+            <td>9</td>
+            <td>2025.01.10 21:13:25</td>
+            <td>123</td>
+            <td class="amount">50000</td>
+            <td>FBS입금</td>
+            <td>임베디</td>
+        </tr>
+        <tr>
+            <td>10</td>
+            <td>2025.01.10 21:13:25</td>
+            <td>123</td>
+            <td class="amount">5000</td>
+            <td>FBS입금</td>
+            <td>임베디</td>
+        </tr>
+        <tr>
+            <td>11</td>
+            <td>2025.04.13 15:11:52</td>
+            <td>쉬즈**</td>
+            <td class="amount">50000</td>
+            <td>스마트입금</td>
+            <td>중부</td>
+        </tr>
+            <tr>
+                <td>12</td>
+                <td>2025.05.09 11:11:05</td>
+                <td>후원</td>
+                <td class="amount">6000</td>
+                <td>전자금융</td>
+                <td>하나은행</td>
+            </tr>
+            <tr>
+                <td>13</td>
+                <td>2025.05.29 08:15:50</td>
+                <td>후원</td>
+                <td class="amount">30000</td>
+                <td>전자금융</td>
+                <td>하나은행</td>
+            </tr>
+            <tr>
+                <td>14</td>
+                <td>2025.06.16 16:15:00	</td>
+                <td>강**</td>
+                <td class="amount">2000 </td>
+                <td>전자금융</td>
+                <td>하나은행</td>
+            </tr>
+            <tr>
+                <td>15</td>
+                <td>2025.07.20 12:56:38</td>
+                <td>강**</td>
+                <td class="amount">25000 </td>
+                <td>전자금융</td>
+                <td>하나은행</td>
+            </tr>
+            <tr>
+                <td>16</td>
+                <td>2025.07.22 13:46:55</td>
+                <td>강**</td>
+                <td class="amount">25000 </td>
+                <td>전자금융</td>
+                <td>하나은행</td>
+            </tr>
+            <tr>
+                <td>17</td>
+                <td>2025.07.22 14:56:09</td>
+                <td>강**</td>
+                <td class="amount">10000 </td>
+                <td>전자금융</td>
+                <td>하나은행</td>
+            </tr>
+            <tr>
+                <td>18</td>
+                <td>2025.07.22 16:26:30</td>
+                <td>강**</td>
+                <td class="amount">20000 </td>
+                <td>전자금융</td>
+                <td>하나은행</td>
+            </tr>
+            <tr>
+                <td>19</td>
+                <td>2025.07.28 12:34:45</td>
+                <td>강**</td>
+                <td class="amount">10000 </td>
+                <td>전자금융</td>
+                <td>하나은행</td>
+            </tr>
+            <!-- ... 필요 행 계속 추가 -->
+            </tbody>
+        </table>
+    </section>
+    <h2>8. Q&A</h2>
+    <p style="font-family: 'Times New Roman', Times, serif;">Q :  Are there any particular circumstances or challenges that have affected your academic performance or participation in my class that would be helpful for me to know? </p>
+    <p style="font-family: 'Times New Roman', Times, serif;">A:  Personally, I have a few difficulties, but fortunately, they have become advantages in their own way.
+    I’ve found that it’s hard for me to stay focused for a long time on subjects I don’t enjoy. Even when I study hard and put in a lot of effort, I can only get average test scores in those subjects.
+    However, when it comes to subjects I love, I tend to become deeply immersed and achieve a lot.
+    Sometimes I’ve felt frustrated about the points I missed in subjects that are hard to focus on. But on the other hand, I’ve found comfort in making up for those lost points through the subjects I’m passionate about.
+    Going forward, I want to view the world in a way that compensates for my weaknesses. I want to gain more experience through more projects to better understand others and to develop a more thoughtful personality.
+    I sometimes struggle to explain complex concepts verbally, and this can lead to small misunderstandings in relationships with others. Because of this, I aim to continuously improve my social interaction and communication skills to build better relationships with others.
+    </p>
+    <h2>9.Tech Stack (NAS + Docker + C# Game Plugin-Based)</h2>
+    <section aria-labelledby="tech-stack">
+        <h2 id="tech-stack" class="sr-only">Tech Stack</h2>
+
+        <table class="tech-table">
+            <thead>
+            <tr class="banner"><th colspan="3">
+                <a href="https://www.ghost-world.co.kr">www.ghost-world.co.kr – Tech Stack (NAS + Docker + C# Game Plugin-Based)</a>
+            </th></tr>
+            <tr class="banner"><th colspan="3">
+                <a href="https://github.com/Hanbin-GW/my-first-minecraft-plugin">https://github.com/Hanbin-GW/my-first-minecraft-plugin</a>
+            </th></tr>
+            <tr class="banner"><th colspan="3">
+                <a href="https://github.com/Hanbin-GW/GhostPlugin">Hanbin-GW/GhostPlugin</a>
+            </th></tr>
+
+            <tr class="cols">
+                <th scope="col">Category</th>
+                <th scope="col">Tools / Technologies Used</th>
+                <th scope="col">Description</th>
+            </tr>
+            </thead>
+
+            <tbody>
+            <tr>
+                <th scope="row">Frontend</th>
+                <td>HTML5, CSS3, JavaScript, Vuetify, Java</td>
+                <td>User interface with Material Design components</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Styling</th>
+                <td>CSS + Vuetify</td>
+                <td>Responsive UI with clean, modern layout</td>
+            </tr>
+
+            <tr>
+                <th scope="row">Backend</th>
+                <td>
+                C# (EXILED API), SQLite
+                <span class="plus">+ Java (Spigot/Bukkit API) — July 2025</span>
+                </td>
+                <td>
+                Custom SCP game plugins and server control logic
+                <span class="note">+ Minecraft 커스텀 플러그인용 Java 기반 API 추가</span>
+                </td>
+            </tr>
+
+            <tr>
+                <th scope="row">Web Server</th>
+                <td>Nginx (Docker-based, integrated with NAS)</td>
+                <td>Static file delivery, reverse proxy, HTTPS handling</td>
+            </tr>
+
+            <tr>
+                <th scope="row" rowspan="2">Hosting / Deployment</th>
+                <td>Synology NAS + Docker</td>
+                <td>Self-hosted backend &amp; game server on private NAS</td>
+            </tr>
+            <tr>
+                <td>Docker Compose</td>
+                <td>Multi-service orchestration for game &amp; web</td>
+            </tr>
+
+            <tr>
+                <th scope="row" rowspan="2">Domain Mapping</th>
+                <td>Custom Domain (ghost-world.co.kr)</td>
+                <td>Mapped to NAS static IP or DDNS</td>
+            </tr>
+            <tr>
+                <td>Port forwarding + DDNS</td>
+                <td>External access via router configuration</td>
+            </tr>
+
+            <tr>
+                <th scope="row">SSL Certificate</th>
+                <td>Let’s Encrypt SSL</td>
+                <td>Free HTTPS, managed by Nginx</td>
+            </tr>
+            <tr>
+                <th scope="row">Version Control</th>
+                <td><a href="https://github.com/Hanbin-GW">GitHub (Hanbin-GW)</a></td>
+                <td>Version tracking for custom SCP plugins, site updates</td>
+            </tr>
+            <tr>
+                <th scope="row">Design Tools</th>
+                <td>Vuetify, HTML/CSS</td>
+                <td>Web layout, plugin interaction visuals</td>
+            </tr>
+            <tr>
+                <th scope="row">Game Modding</th>
+                <td>EXILED API, SCP-SL SDK, Harmony Lib, IL Injection</td>
+                <td>Backend-level plugin integration, server-side scripting</td>
+            </tr>
+            <tr>
+                <th scope="row">Plugin System</th>
+                <td>
+                    GhostPlugin, LobbyMusic, HumanHardcore, Scp914Plugin <br><a href="https://github.com/Hanbin-GW/Team-Deathmatch">Team-Deathmatch</a><br><a href="https://github.com/Hanbin-GW/my-first-minecraft-plugin">my-first-minecraft-plugin(archived)</a>
+                </td>
+                <td>
+                    Modular custom-built systems for music, damage rules, map behavior
+                </td>
+            </tr>
+            <tr>
+                <th scope="row">Multimedia Integration</th>
+                <td>YouTube (game footage), Discord Rich Presence, donation UI</td>
+                <td>Media embedding, community chat, external support features</td>
+            </tr>
+            <tr>
+                <th scope="row">User Interaction</th>
+                <td>Discord Bot (Ghosty), Dynamic status feedback via in-game messages</td>
+                <td>Automated responses, user event feedback, status tracking</td>
+            </tr>
+            </tbody>
+        </table>
+    </section>
+    <h3 style="color: orangered;">Simple Explanation </h3>
+    <ul style="color: orangered;">
+        <li>Spigot, Bukkit, and Paper are special tools used to make custom features in Minecraft servers. I used them to build things like new blocks, commands, and game rules.</li>
+        <li>Java is the main language used for Minecraft server plugins. Since I also work with C# for SCP, my backend skills now include both Java and C#.</li>
+        <li>I added a chat system to my website that connects with the Minecraft game. It shows real-time messages and helps with debugging.</li>
+        <li>I also started a new GitHub project just for Minecraft. This shows how I keep track of my work and share it with others.</li>
+    </ul>
+    <hr>
+    <h2>10. Ghost World Website and Backend Renewal Project</h2>
+    <h3>①	Ghost World Website and Backend Renewal Project (JULY-2025)</h3>
+    <ol>
+        <li>Docker-based server integration and automation structure improvement</li>
+        <li>Period: April 19–26, 2025 </li>
+        <li>Role: System administrator, backend architect, Docker setup</li>
+    </ol>
+    <hr>
+    <ol type="a">
+        <li>Initial Prototype → Initial Development   JAN-2023</li>
+        <li>Post-Renewal (First Major Update)  APRIL -2025</li>
+        <li>Third-Stage Renewal , Version 3 (Final Overhaul)   JULY-2025</li>
+    </ol>
+    <h4>Project Overview</h4>
+    <p>The original Ghost World website was structured with a separated frontend and backend, which made maintenance difficult. In April 2025, the backend API server began failing unexpectedly. After analysis, I identified that the cause was due to conflicting file paths and inconsistent synchronization rules, especially when launching via Docker.</p>
+    <p>To build a more reliable and maintainable structure, I led a complete renewal of the backend using Docker-based integration, allowing the frontend and backend to run together in one environment.</p>
+    <p>When Ghost World’s API server began failing in the spring of my 11 year, I faced a challenge that seemed insurmountable at first. Through careful analysis, I discovered the root cause—conflicting file paths and unstable synchronization, particularly during Docker deployment.</p>
+    <p>I didn’t just fix the immediate bug; I rebuilt the entire backend, integrating the frontend and backend into a single, Docker-powered environment. This experience taught me the importance of systems thinking, persistence, and the satisfaction of transforming breakdowns into breakthroughs.</p>
+    <p>The process not only solidified my technical skills, but also deepened my commitment to building reliable systems that people can trust.</p>
+    <h2>Global Network Expansion </h2>
+    <p>Global network expansion and overseas community leadership – currently migrating the community server to an overseas location.  (2025-06)</p>
+    <p><a href="https://discord.gg/xDWZYdcRmQ">Global Server Discord</a> <br>
+    66.45.241.170
+    </p>
+    <h2>Problem Summary</h2>
+    <p>①	Existing setup used a local sync folder that conflicted with Docker file paths.</p>
+    <p>②	The frontend and backend were managed independently, making updates unstable.</p>
+    <p>③	The server required manual intervention to restart when errors occurred.</p>
+    <h2>Improvements Made</h2>
+    <h3>Previous Structure</h3>
+    <ul style="list-style:none;">
+        <li>&#9312; Frontend and backend operated separately.</li>
+        <li>&#9313; Used autosync folders, which caused path conflicts when running Docker.</li>
+        <li>&#9314; Required complex commands and manual operations to run the server.</li>
+    </ul>
+    <h3>Improved Structure</h3>
+    <ul style="list-style:none;">
+        <li>①	Combined Docker-based structure: frontend and backend launch together</li>
+        <li>②	Replaced auto-sync with manual folder creation to prevent path errors</li>
+        <li>③	Enabled multi-user management by assigning shared access to system folders</li>
+        <li>④	Introduced Docker Compose for one-command server startup</li>
+    </ul>
+    <h3>Limitations & Solutions</h3>
+     <ul style="list-style:none;">
+        <li>①	Auto-sync was removed → Manual folder setup is needed</li>
+        <li>②	 Solution: Adopted Githut based version control and shared deployment guidelines for team-based workflows</li>
+    </ul>
+    <hr>
+    <h3>Lessons Learned</h3>
+    This project taught me how to:
+    <ul style="list-style:none;">
+        <li>①	Respond to real-world server errors with calm and logic</li>
+        <li>②	Analyze root causes and redesign backend architecture for stability</li>
+        <li>③	Use Docker in a practical deployment context, beyond just local testing</li>
+        <li>④	Work like a real DevOps engineer, covering problem detection → design → implementation all by myself</li>
+    </ul>
+    <h3>Key Skills Used</h3>
+    <ul style="list-style:none;">
+        <li>①	Docker & Docker Compose</li>
+        <li>②	System architecture redesign</li>
+        <li>③	Backend infrastructure debugging</li>
+        <li>④	Version control with Git</li>
+        <li>⑤	Self-driven problem solving in production-level environments</li>
+    </ul>
+    <h3 style="color: orangered;">Ghost World Website Evolution</h3>
+    <ul class="outline">
+    <li><strong>Ghost World Website Evolution</strong>
+        <ul>
+        <li><strong>Initial Version</strong>
+            <ul>
+            <li>Repository:
+                <a href="https://github.com/Hanbin-GW/GhostWorld-Website-Old">
+                GhostWorld-Website-Old (January 2023)
+                </a>
+            </li>
+            <!-- 여긴 점 없이, 같은 들여쓰기 유지 -->
+            <li class="no-dot desc">
+                This version represents the original launch of the Ghost World website. It was a basic implementation, focused on introducing the game server and providing essential information to the community.   
+                <br>
+                <img src="{% static 'images/그림1.png' %}">         
+            </li>
+            </ul>
+        </li>
+        <li><strong> Renewed Version:</strong>
+            <ul>
+                <li><a href="https://github.com/Hanbin-GW/GhostWorld-Website">Rework Website Repository</a></li>
+                <li>This updated version is a complete redesign, offering a modernized UI, improved performance, and deeper integration with backend systems. It includes real-time status updates, user feedback features, and a responsive layout tailored for cross-device access
+                <br>
+                <img src="{% static 'images/그림2.png' %}">
+                <br>
+                <img src="{% static 'images/그림3.png' %}">
+                </li>
+            </ul>
+            <ul style="list-style:none;">
+                <li>①	backend Renewal: The entire backend system was rebuilt for better stability and scalability.</li>
+                <li>②	Migration of Dev Items: All development items previously managed across Discord channels were migrated to the website for centralized access.</li>
+                <li>③	Team Collaboration: Four administrators were invited to collaborate, each with equal management authority.</li>
+                <li>④	Login Integration: Website login was integrated with Discord authentication to streamline access and permissions.</li>
+                <li>⑤	Equal Admin Rights: All administrators now have equal-level access to manage and update platform content.</li>
+                <li>⑥	Chat System Development (April 30, 2025)</li>
+            </ul>
+        </li>
+        </ul>
+    </li>
+    </ul>
+    <h2>GitHub Portfolio Summary – Hanbin Kim(12th July 2025)</h2>
+    <h3>GitHub: github.com/Hanbin-GW</h3>
+    <h3>Main Website: www.ghost-world.co.kr</h3>
+    <h3> Overview</h3>
+    <p>I am a high school senior with a passion for real-world development through game modding, backend programming, and community-based tech services. I’ve built full-stack systems, custom game servers, and empathy-driven applications using C#, Docker, and web frameworks. I also operate a registered tech startup, Ghost World INC.</p>
+    <hr>
+    <h3> Core Projects</h3>
+    <section class="core-projects">
+    <h2>Core Projects</h2>
+
+    <ol class="projects">
+        <li id="ghostplugin">
+        <h3>
+            <a href="https://github.com/Hanbin-GW/GhostPlugin">GhostPlugin</a>
+            <small>(Custom server-side plugin for SCP: Secret Laboratory)</small>
+        </h3>
+
+        <dl class="facts">
+            <dt>Language</dt><dd>C#</dd>
+            <dt>Tech</dt><dd>EXILED API, HarmonyLib, IL Injection</dd>
+            <dt>Description</dt>
+            <dd>
+            Custom server-side plugin for SCP: Secret Laboratory, used by 300+ players.
+            Built a modular command system (<code>ScoreCommand</code>, <code>StartTdmCommand</code>)
+            and modified game behaviors via runtime patching.
+            </dd>
+            <dt>Key Links</dt>
+            <dd>
+            <ul class="links">
+                <li><a href="https://github.com/Hanbin-GW/GhostPlugin">GitHub Repo</a></li>
+                <li><a href="https://github.com/Hanbin-GW/Team-Deathmatch">Showcase: Team Deathmatch</a></li>
+            </ul>
+            </dd>
+        </dl>
+        </li>
+
+        <li id="gw-site">
+        <h3>GhostWorld Website</h3>
+        <dl class="facts">
+            <dt>•	Frontend: HTML5, CSS3, Vuetify</dt>
+            <dt>This project goes beyond a simple front-end exercise and demonstrates a level of interaction design and UI implementation that is suitable for a real, user-facing SaaS application.<br>A production-ready structure with features immediately applicable to real-world projects, including user-configurable settings UI and data filtering capabilities</dt>
+            <dt>Excellent understanding and application skills in Vue.js, Vuetify, JavaScript, and HTML/CSS for full-stack UI architecture.</dt>
+            <dt>•	Backend: SQLite, Docker, NAS, </dt>
+            <dt>•	GhostWorld-Website/Site/mysite/static/GW_Resource_Pack/ghostcraft12.zip</dt>
+            <dt>Evaluation – Django URL Dispatcher and View Mapping Structur This urls.py configuration demonstrates a practical and well-structured understanding of Django’s backend routing system, especially impressive for a high school developer.</dt>
+            <dt>A strong example of self-directed backend development and deployment capabilities:</dt>
+            <dt>Custom endpoints like /minecraft/, /cdc/debugging/, and /cdc/family/ reflect that the student is not just experimenting with code but actively hosting and operating a live web platform centered around personal projects and portfolio themes.</dt>
+            <dt>The inclusion of RESTful patterns, such as /ticket/<int:ticket_id>/, /close_ticket/<int:ticket_id>/, and /get_messages/<int:ticket_id>/, demonstrates a clear understanding of RESTful API design principles through the use of dynamic, ID-based routing for user interactions and data management</dt>
+        </dl>
+        </li>
+    </ol>
+    </section>
+    <h2>Technical Evaluation : Backend</h2>
+    <li>Modular use of include() for the allauth authentication system reflects good separation of concerns.</li>
+    <li>Centralized routing through the main app supports maintainability.</li>
+    <h3>RESTful Awareness</h3>
+    <li>use of <int:ticket_id> in routes like get_messages, ticket_conversation, and close_ticket shows a clear understanding of RESTful API routing practices.</li>
+    <li>Properly uses settings.DEBUG to conditionally append media-serving logic during local development. This is a frequently overlooked detail and shows real-world deployment consideration.</li>
+    <h3>Custom Expansion</h3>
+    <li>Paths such as /minecraft/, /cdc/debugging/, and /cdc/family/ are customized to reflect personal project themes, indicating that the site is being used as a real portfolio platform, not just a test environment.</li>
+
+    <table class="summary-table">
+    <thead>
+        <tr>
+        <th colspan="2" class="title">Summary</th>
+        </tr>
+        <tr>
+        <th scope="col">Area</th>
+        <th scope="col">Evaluation</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+        <td>Backend Architecture</td>
+        <td>Excellent</td>
+        </tr>
+        <tr>
+        <td>API Design Principles</td>
+        <td>Excellent</td>
+        </tr>
+        <tr>
+        <td>Development Practicality</td>
+        <td>Outstanding</td>
+        </tr>
+        <tr>
+        <td>Project Relevance</td>
+        <td>High – integrated with real user-facing features</td>
+        </tr>
+    </tbody>
+    </table>
+    <li>Deployment: Self-hosted via Synology NAS + Docker Compose</li>
+    <li>Description:<br>Deployed a live website to document and manage GhostPlugin, with integrated Discord bot, dynamic status, and media feeds.
+    </li>
+    <li>Link: www.ghost-world.co.kr</li>
+    <p>3. My First Minecraft Plugin</p>
+    <ul>
+        <li>Language: Java</li>
+        <li>Description:<br>
+        Created a working custom plugin for Minecraft. Developed scoreboard logic, team systems, and player stats display. Demonstrated ability to apply server-side logic beyond tutorials.
+        </li>
+        <li>Link: GitHub Repo</li>
+    </ul>
+    <hr>
+    <h2>Development Experience Timeline</h2>
+    <table class="timeline-table">
+    <caption class="title">Development Experience Timeline</caption>
+    <thead>
+        <tr>
+        <th scope="col">Date</th>
+        <th scope="col">Milestone</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+        <td>2024.01</td>
+        <td>Built first SCP game plugin using EXILED</td>
+        </tr>
+        <tr>
+        <td>2024.03</td>
+        <td>Deployed custom jukebox mod via Discord server</td>
+        </tr>
+        <tr>
+        <td>2024.05</td>
+        <td>Introduced Docker-based orchestration (NAS-hosted)</td>
+        </tr>
+        <tr>
+        <td>2024.11</td>
+        <td>Created <em>FindTheDog</em> — dog adoption platform using HTML/CSS/JS</td>
+        </tr>
+        <tr>
+        <td>2025.04</td>
+        <td>Submitted <strong>MAMBAB</strong> to Korea’s Smart Service Government Program</td>
+        </tr>
+        <tr>
+        <td>2025.07</td>
+        <td>Released Minecraft plugin &amp; third <strong>GhostWorld</strong> refactor</td>
+        </tr>
+    </tbody>
+    </table>
+    <hr>
+    <h2>Technical Skills</h2>
+    <ul>
+        <li>Programming: C#, Java, Python, JavaScript, HTML, CSS</li>
+        <li>Frameworks: HarmonyLib, EXILED, Vuetify</li>
+        <li>DevOps: Docker, NAS, GitHub Actions</li>
+        <li>Game Modding: SCP:SL SDK, Minecraft Bukkit</li>
+        <li>Database: SQLite, JSON-based logging</li>
+        <li>System Tools: IL Injection, Virtualization (QEMU/UTM), Windows-on-Mac</li>
+    </ul>
+    <hr>
+    <h2>GitHub Activity Snapshot (2025)</h2>
+    <p> 800+ commits across 30+ repositories<br>
+    Custom plugins, real deployments, multilingual user base
+    Fully maintained solo repositories with version control and logs</p>
+    <hr>
+    <h2>Social Impact Projects</h2>
+    <section aria-labelledby="impact">
+    <h3 id="impact">Social Impact Projects</h3>
+
+    <ul class="impact-list">
+        <li>
+        <h4>MAMBAB</h4>
+        <p class="desc">Meal delivery app for elderly dementia patients</p>
+        <ul class="subpoints">
+            <li>Registered Trademark</li>
+            <li>Submitted to Korean Gov. (6:1 acceptance rate)</li>
+        </ul>
+        </li>
+
+        <li>
+        <h4>Find the Dog</h4>
+        <p class="desc">Companion adoption platform inspired by personal caregiving experience</p>
+        </li>
+    </ul>
+    </section>
+
+    <section aria-labelledby="navwork">
+    <h3 id="navwork">How to Navigate My Work</h3>
+    <ul class="link-list">
+        <li><a href="https://github.com/Hanbin-GW/GhostPlugin">GhostPlugin (Core Game Plugin)</a></li>
+        <li><a href="https://www.ghost-world.co.kr">GhostWorld Site</a></li>
+        <li><a href="https://github.com/Hanbin-GW/my-first-minecraft-plugin">Mindcraft Plugin Repo (Practice Version + archived)</a></li>
+        <li><a href="https://github.com/Hanbin-GW/ghostcraft">Ghost Craft (Current Project)</a></li>
+        <li><a href="https://www.ghost-world.co.kr/cdc/debugging">Portfolio Essay</a></li>
+    </ul>
+    </section>
+    <hr>
+    <h2>Learning & growth :</h2>
+    <p>①	Led the entire project from concept to deployment</p>
+    <p>②	Communicated directly with users for feedback</p>
+    <p style="color: orangered;">Acquired strong, hands-on development skills through self-directed practical learning, demonstrating advanced proficiency in technical application, community management, and the ability to integrate real user feedback into deployed systems.</p>
+    <h2>2025-07-05	 Developed and Operation (2025~)  Custom Mindcraft Game Server </h2>
+    <p style="font-family: 'Times New Roman', Times, serif; color: orangered;">Ghost World Platform Expansion Plan: From SCPSL to Minecraft</p>
+    <p style="font-family: 'Times New Roman', Times, serif; color: orangered;">
+    Due to frequent conflicts among SCPSL server users, I decided to switch to operating a global server. At the same time, I realized that Minecraft modding has a large user base and is more familiar and accessible to my school friends. I thought it would be more interesting and easier for them to join. So, I decided to expand the Ghost World website into a platform where people can access different custom games in one place. As a result, starting from July 2025, not only SCPSL but also a Minecraft server has been added to Ghost World. ("In many large servers, hierarchical power and group bullying suppress individual voices, leading to exclusion, unfair moderation, and a toxic community culture.")
+    </p> 
+    <p>https://discord.gg/xDWZYdcRmQ<br>ghostSL.scpsl.com<br><a href="https://www.notion.so/215626d7af6a80ebb322c341e402dd0f?v=22e626d7af6a80aba8a3000c4862a7c4">Ghost Server Wiki</a></p>
+    <img src="{% static 'images/그림4.png' %}">
+    <h2>https://github.com/Hanbin-GW/my-first-minecraft-plugin  (2025-07-07)</h2>
+    <b style="font-style: italic;">Minecraft Block System Project – First-Person Version</b>
+    <b style="font-style: italic;">My Minecraft project wasn’t just about inserting a new custom block—it was about learning how games work beneath the surface. I built a system that reflects my understanding of event-driven programming and server-side architecture within the Minecraft modding ecosystem.</b><br>
+    <b style="font-style: italic;">When the console displays repeated messages like “Changed the block at X,Y,Z,” it’s because I implemented a custom command processor or block event hook to track player interactions in real-time. This means my system responds dynamically to user actions, providing live feedback through the server. It’s a way for the game to talk back.</b><br>
+    <b style="font-style: italic;">This goes far beyond aesthetic modding. It shows that I understand how event loops, logic execution, and player-server communication work together. In many ways, modding the game became a way of deconstructing it, and by doing so, understanding not just the system—but also myself.</b><br>
+    <b style="font-style: italic;">When I shared the working prototype on Instagram with the caption “New one – Made by Hanbin-GW,” I wasn’t just posting a picture. I was launching a test version, welcoming feedback, and inviting others into the system I had built. It gave me a sense of confidence—not just in my code, but in my ability to create something others could enjoy and improve with me.</b><br>
+    <img src="{% static 'images/footer2.png' %}">
+    <h2>Written on 1th May  2025 / Written on 10th JULY 2025 </h2>
+</div>
+{% endblock %}
