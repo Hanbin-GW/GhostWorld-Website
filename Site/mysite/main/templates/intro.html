@@ -1,7 +1,20 @@
 {% extends 'base.html' %}
-
 {% block content %}
-<p style="color: black;">
+{% load static %} 
+<link rel="stylesheet" href="{% static 'css/content.css' %}">
+<!-- <p style="color: black;">
 Throughout my journey, I have faced numerous challenges, but each time, I was able to overcome them with unexpected help. Experts from various communities, teachers, and fellow developers quietly appeared and extended a helping hand. These experiences taught me how powerful the cycle of collaboration and mutual support can be. In that sense, "Ghost World" symbolizes an invisible guide—like a ghost—that silently helps navigate difficult mistakes or organizational barriers. Through these experiences, we continue to learn the value of giving and receiving support.
-</p>
+</p> -->
+<div class="content">
+    <br>
+    <img src="{% static 'images/intro.jpeg' %}">
+    <p style="font-size: 50px;"><b>Fairness is fun</b></p>
+    <p>Ghost World는 대형 서버에서 흔히 볼 수 있는 위압적이고 불공정한 운영 방식에서 벗어나, 이용자와 관리자의 건강한 소통을 기반으로 투명하고 공정한 커뮤니티를 만들어가고 있습니다.</p>
+    <p>강제적 통제나 일방적 결정이 아닌, 자율성과 존중을 바탕으로 사용자들과 함께 더 나은 서버 환경을 공동으로 만들어가는 플랫폼입니다.</p>
+    <p>Ghost World는 <b>“유저는 객체가 아니다”</b>라는 신념 아래, 모든 구성원이 존중받고 목소리를 낼 수 있는 건강한 디지털 공간을 지향합니다.</p>
+    <hr>
+    <p>Ghost World moves away from the oppressive and unfair management practices often seen on large servers, instead building a transparent and fair community based on healthy communication between users and administrators.</p>
+    <p>Rather than enforcing strict control or making unilateral decisions, it is a platform that creates a better server environment together with its users, grounded in autonomy and mutual respect.</p>
+    <p>Under the belief that “Users are not objects,” Ghost World aspires to be a healthy digital space where every member is respected and has a voice.</p>
+</div>
 {% endblock %}

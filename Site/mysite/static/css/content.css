@@ -1,0 +1,11 @@
+.content {
+    padding-left: 80px; /* 또는 margin-left */
+}
+p{
+    font-size: 110%;
+}
+hr {
+    width: 95%;       /* 선의 길이 */
+    margin-left: 0;
+    margin-right: auto;  /* 가운데 정렬 */
+}

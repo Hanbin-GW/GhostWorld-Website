@@ -1,7 +1,7 @@
 # myapp/middleware.py
 from django.http import HttpResponseForbidden
 
-BLOCKED_IPS = ["121.166.155.25"]
+BLOCKED_IPS = []
 
 class BlockIPMiddleware:
     def __init__(self, get_response):

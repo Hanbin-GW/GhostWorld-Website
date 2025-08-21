@@ -1,0 +1,10 @@
+{
+  "parent": "item/generated",
+  "textures": { "layer0": "ghostcraft:armor/texture" },
+  "overrides": [
+    {
+      "predicate": { "custom_model_data": 1001 },
+      "model": "ghostcraft:armor/TestBattleArmor"
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 {
     "pack": {
       "pack_format": 55,
-      "description": "마인크래프트 1.21.7용 나만의 리소스팩",
+      "description": "고스트 서버 전용 리소스팩",
       "supported_formats": {
          "min_inclusive": 55,
          "max_inclusive": 99
