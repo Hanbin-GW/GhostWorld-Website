@@ -32,11 +32,19 @@
             <a href="{% url 'csap' %}">
                 <div class="button">Competitive Edge Among Top Asian CS Applicants</div>
             </a>
-            <div class="button">3D Game Modding</div>
-            <div class="button">직책없이 공헌 웹개발</div>
+            <div class="button">
+                <a href="{% url '3d' %}">
+                    3D Game Modding
+                </a>
+            </div>
+            <div class="button">
+                <a href="{% url 'web' %}">Web Development Contributions<br> (Without Official Title)</a>
+            </div>
         </div>
         <div class="column">
-            <div class="button">고기능 아스퍼거<br>비전형학습자<br>5. Awards, Clubs</div>
+            <div class="button">
+                <a href="{% url 'nontraditionallearner' %}" >Neurodiversity into Strength: My Journey as a Nontraditional Learner</a>
+            </div>
             <div class="button">전공적합<br>할머니, 웨어러블로봇, 바이오로봇, 맘밥<br>잉여식사공유플랫폼</div>
         </div>
     </div>

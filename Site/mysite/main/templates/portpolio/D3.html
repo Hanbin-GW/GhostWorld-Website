@@ -1,0 +1,127 @@
+<section id="portfolio-ghost-plugin" style="padding:40px; background:#0d0d0d; color:#f5f5f5; font-family:'Segoe UI', Arial, sans-serif; line-height:1.6;">
+  <style>
+    #portfolio-ghost-plugin h1, #portfolio-ghost-plugin h2 {
+      color:#00ffe5;
+    }
+    /* Tab button styles */
+    .tab-buttons {
+      display:flex;
+      gap:10px;
+      margin-bottom:20px;
+      flex-wrap:wrap;
+    }
+    .tab-buttons button {
+      background:#222;
+      color:#f5f5f5;
+      border:none;
+      padding:10px 20px;
+      cursor:pointer;
+      border-radius:5px;
+      font-weight:bold;
+      transition:0.3s;
+    }
+    .tab-buttons button.active {
+      background:#00ffe5;
+      color:#000;
+    }
+    .tab-content {
+      display:none;
+      background:#1a1a1a;
+      padding:20px;
+      border-radius:8px;
+      margin-top:10px;
+    }
+    .tab-content.active {
+      display:block;
+    }
+    /* Responsive */
+    @media (max-width:768px) {
+      .tab-buttons {
+        flex-direction:column;
+      }
+      .tab-buttons button {
+        width:100%;
+      }
+    }
+  </style>
+
+  <h1>Ghost World / SCP:SL 3D Game Development & Update Log</h1>
+
+  <h2>Project Overview</h2>
+  <ul>
+    <li><b>Engine/Environment:</b> Unity · C# · Exiled API</li>
+    <li><b>Plugin:</b> Ghost Plugin (custom server plugin)</li>
+    <li><b>Main Features:</b> Custom roles/items/maps, real-time audio system, event-based BGM automation, Deathmatch / Hardcore modes</li>
+    <li><b>Deployment:</b> Live server operation with GitHub release management</li>
+  </ul>
+
+  <h2>Update History</h2>
+  <div class="tab-buttons">
+    <button class="active" onclick="openTab(event,'tab2023')">2023–2024</button>
+    <button onclick="openTab(event,'tab2024')">2024–2025</button>
+    <button onclick="openTab(event,'tab2025')">Sept 2025 Latest</button>
+  </div>
+
+  <div id="tab2023" class="tab-content active">
+    <ul>
+      <li>New factions/roles added (Elite Guards, Chaos Mercenaries, Special Zombies, etc.)</li>
+      <li>Custom weapon system introduced (Sniper Rifle, Minigun, Laser weapons, etc.)</li>
+      <li>Class REWORK (balance adjustments, new abilities)</li>
+      <li>Hardcore mode created → Adjusted combat power, HP, and added instant-kill events</li>
+    </ul>
+  </div>
+
+  <div id="tab2024" class="tab-content">
+    <ul>
+      <li><b>New Maps & Modes:</b> Surface map remake, Secret Room, Team Deathmatch (6v6, score-based)</li>
+      <li><b>Expanded Custom Weapons:</b> Plasma Rifle, Acid Shooter, Shockwave Gun, etc.</li>
+      <li><b>Perks System:</b> Overkill, Engineer, Kamikaze, and other coin-based special abilities</li>
+      <li><b>Music/Audio System:</b> YouTube music download & real-time playback, event-based automatic BGM</li>
+    </ul>
+  </div>
+
+  <div id="tab2025" class="tab-content">
+    <ul>
+      <li>Ghost Plugin 7.0.2 – <code>.mli</code> command to check server music list</li>
+      <li><code>.MaSp spawn &lt;filename&gt;</code> command to play music instantly</li>
+      <li><b>Upcoming:</b> Direct YouTube link playback (<code>ytplay &lt;YouTube url&gt;</code>) → jukebox integration</li>
+    </ul>
+  </div>
+
+  <h2>GitHub Source (Embed Completed Code)</h2>
+  <p>
+    <a href="https://github.com/Hanbin-GW/GhostPlugin" target="_blank">
+      GitHub – Hanbin-GW/GhostPlugin
+    </a>
+  </p>
+  <ul>
+    <li><code>YouTubeAudioService.cs</code> → Handles YouTube audio download & conversion</li>
+    <li><code>MusicManager.cs</code> → Manages playback and event-based triggers</li>
+    <li><code>AudioCommands.cs</code> → Command controls (ytplay, StopMusic, LivePlayMusic)</li>
+  </ul>
+
+  <h2>Technical Highlights</h2>
+  <ul>
+    <li>Asynchronous processing: async/await real-time download & playback</li>
+    <li>API/tool integration: yt-dlp + ffmpeg + Exiled API</li>
+    <li>User experience: Simple commands enable seamless music streaming</li>
+    <li>Production-level deployment: Continuous updates via user feedback</li>
+    <li>Scalability: Expanded from game modding to public service (MAMBAB platform)</li>
+  </ul>
+
+  <script>
+    function openTab(evt, tabId) {
+      var i, tabcontent, tabbuttons;
+      tabcontent = document.getElementsByClassName("tab-content");
+      for (i = 0; i < tabcontent.length; i++) {
+        tabcontent[i].classList.remove("active");
+      }
+      tabbuttons = document.querySelectorAll(".tab-buttons button");
+      for (i = 0; i < tabbuttons.length; i++) {
+        tabbuttons[i].classList.remove("active");
+      }
+      document.getElementById(tabId).classList.add("active");
+      evt.currentTarget.classList.add("active");
+    }
+  </script>
+</section>

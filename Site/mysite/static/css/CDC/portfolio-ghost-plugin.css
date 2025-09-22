@@ -1,0 +1,138 @@
+/* Section 기본 스타일 */
+#portfolio-ghost-plugin {
+  padding: 40px;
+  background: #0d0d0d;
+  color: #f5f5f5;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  line-height: 1.6;
+}
+
+/* Heading styles */
+#portfolio-ghost-plugin h1,
+#portfolio-ghost-plugin h2 {
+  color: #00ffe5;
+}
+
+/* Tab button styles */
+.tab-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
+.tab-buttons button {
+  background: #222;
+  color: #f5f5f5;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+.tab-buttons button.active {
+  background: #00ffe5;
+  color: #000;
+}
+
+/* Tab content */
+.tab-content {
+  display: none;
+  background: #1a1a1a;
+  padding: 20px;
+  border-radius: 8px;
+  margin-top: 10px;
+}
+.tab-content.active { display: block; }
+
+/* 이미지 그리드 */
+.image-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 12px;
+}
+.image-grid figure {
+  margin: 0;
+  background: #121212;
+  border: 1px solid #2b2b2b;
+  border-radius: 8px;
+  padding: 10px;
+}
+.image-grid img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  border: 2px solid #00ffe5;
+}
+.image-grid figcaption {
+  margin-top: 8px;
+  font-size: 14px;
+  color: #cfd8dc;
+}
+
+/* 테이블 스타일 */
+.feature-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+.feature-table th,
+.feature-table td {
+  border: 1px solid #333;
+  padding: 12px 15px;
+  text-align: left;
+}
+.feature-table th {
+  background-color: #00ffe5;
+  color: #000;
+}
+.feature-table tr:nth-child(even) { background-color: #2a2a2a; }
+.feature-table tr:hover { background-color: #333; }
+.table-note {
+  margin-top: 10px;
+  font-size: 13px;
+  color: #b0bec5;
+}
+/* 박스 기본 스타일 */
+.info-box {
+  background-color: #fceabb;   /* 노란 톤 */
+  border-left: 5px solid #c96; /* 왼쪽에 강조선 */
+  padding: 15px 20px;
+  margin: 20px 0;
+  border-radius: 4px;
+  font-family: "Segoe UI", Arial, sans-serif;
+  line-height: 1.6;
+  color: #222; /* 본문 글씨 */
+}
+
+/* 제목/링크 스타일 */
+.info-box .info-title {
+  display: block;
+  font-weight: bold;
+  color: #8b008b;   /* 보라색 */
+  margin-bottom: 8px;
+  text-decoration: none;
+}
+.info-box .info-title:hover {
+  text-decoration: underline;
+}
+
+/* 본문 문단 */
+.info-box p {
+  margin: 0;
+  font-size: 15px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .tab-buttons { flex-direction: column; }
+  .tab-buttons button { width: 100%; }
+
+  .image-grid { grid-template-columns: 1fr; }
+  .feature-table th, .feature-table td {
+    font-size: 14px;
+    padding: 10px;
+  }
+}

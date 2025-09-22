@@ -1,0 +1,119 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section id="portfolio-ghost-plugin">
+    <link rel="stylesheet" href="{% static 'css/CDC/portfolio-ghost-plugin.css' %}">
+    <h1>Web Development Contributions (Without Official Title)</h1>
+    <h2>1. Robotics Team Website – Live U.S. Championship Streaming</h2>
+    <li>
+        Challenge: During the U.S. Championship, I wanted to enable teammates and families in Korea to watch matches in real time. However, repeated port conflicts and streaming errors occurred the night before the event.
+    </li>
+    <img src="{% static 'images/CDC/WebDevelopment/Announcement.png' %}">
+    <img src="{% static 'images/CDC/WebDevelopment/Match.png' %}">
+    <li>Action: I stayed up all night debugging server configurations, adjusting firewall and port settings, and reconfiguring the HLS.js + .m3u8 streaming system.</li>
+    <li>Result: By competition time, the site successfully delivered live U.S. matches to Korea without delay. This project not only showcased my technical troubleshooting skills, but also allowed our community to share the excitement of the competition across continents.</li>
+
+    <div class="info-box">
+        <a href="https://www.sjajejuvex.org" class="info-title" target="_blank">
+            www.sjajejuvex.org – Tech Stack (Nginx + Docker + NAS-based)
+        </a>
+        <p>
+            Real-time video streaming was implemented using an .m3u8 format video file and the
+            open-source library <strong>hls.js</strong>. The streaming traffic method was added to an
+            existing HTML-based website, and hls.js was used to support seamless playback directly
+            in the browser.
+        </p>
+    </div>
+    <table class="feature-table">
+        <thead>
+        <tr>
+            <th>Category</th>
+            <th>Tools / Technologies Used</th>
+            <th>Description</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr>
+            <td>Frontend</td>
+            <td>HTML5, CSS3, JavaScript</td>
+            <td>User interface structure and behavior</td>
+        </tr>
+        <tr>
+            <td>Styling</td>
+            <td>CSS</td>
+            <td>Responsive web UI design</td>
+        </tr>
+        <tr>
+            <td>Backend</td>
+            <td>Node.js + Express</td>
+            <td>Simple API server or static site</td>
+        </tr>
+        <tr>
+            <td>Web Server (Synology NAS)</td>
+            <td>Nginx (Docker)</td>
+            <td>Reverse proxy, static file delivery, HTTPS handling</td>
+        </tr>
+        <tr>
+            <td>Hosting / Deployment</td>
+            <td>
+            Synology NAS, Docker,  
+            Nginx + Let’s Encrypt
+            </td>
+            <td>Self-hosted deployment, reverse proxy & SSL encryption</td>
+        </tr>
+        <tr>
+            <td>Domain Mapping</td>
+            <td>Custom Domain (sjajejuvex.org), Port Forwarding, DDNS</td>
+            <td>Domain linked to NAS public IP / DDNS</td>
+        </tr>
+        <tr>
+            <td>SSL Certificate</td>
+            <td>Let’s Encrypt SSL</td>
+            <td>Free HTTPS encryption</td>
+        </tr>
+        <tr>
+            <td>Version Control</td>
+            <td>Git (GitHub / NAS Git server)</td>
+            <td>Version tracking and collaboration</td>
+        </tr>
+        <tr>
+            <td>Design Tools</td>
+            <td>CSS (basic)</td>
+            <td>Layout and visual elements</td>
+        </tr>
+        <tr>
+            <td>Live Video Integration</td>
+            <td>.m3u8 + hls.js</td>
+            <td>Real-time video playback with HLS.js</td>
+        </tr>
+        <tr>
+            <td>Multimedia Integration</td>
+            <td>Embedded HLS stream</td>
+            <td>Added seamless streaming to HTML site</td>
+        </tr>
+        </tbody>
+    </table>
+    <h2>2. Drama Club Website – On-Time Completion Under Pressure	</h2>
+    <p>I also volunteered to create the school’s Drama Club website, which was designed to present cast members, performance schedules, and promotional materials.</p>
+    <ul>
+        <li>Challenge: With the production deadline approaching, actor photos were not provided on time, leaving the website incomplete.</li>
+        <li>Action: I coordinated closely with the drama team, created placeholder designs, and continuously updated the site as soon as images became available. I optimized workflows to integrate content rapidly under pressure.</li>
+        <li>Result: The website was delivered on time, ensuring the production was promoted successfully. This experience demonstrated my adaptability and commitment to completing community projects despite last-minute obstacles.</li>
+    </ul>
+</section>
+
+<script>
+  document.addEventListener('click', (e) => {
+    if (!e.target.matches('.tab-buttons button')) return;
+    const buttons = e.target.parentElement.querySelectorAll('button');
+    const wrapper = document.getElementById('portfolio-ghost-plugin');
+    const contents = wrapper.querySelectorAll('.tab-content');
+    const index = Array.from(buttons).indexOf(e.target);
+    buttons.forEach(b => b.classList.remove('active'));
+    contents.forEach(c => c.classList.remove('active'));
+    e.target.classList.add('active');
+    contents[index].classList.add('active');
+  });
+</script>
+
+{% endblock %}

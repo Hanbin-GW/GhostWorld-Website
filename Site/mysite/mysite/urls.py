@@ -29,7 +29,10 @@ urlpatterns = [
     path('cdc/family/', views.family, name='family'),
     path('cdc/csap/', views.csap, name='csap'),
     path('cdc/World/', views.world, name='world'),
+    path('cdc/3D/', views.D3Models, name='3d'),
+    path('cdc/Web/', views.WebDevelopment, name='web'),
     path('accounts/profile/', views.profile, name='profile'),
+    path('cdc/NontraditionalLearner/', views.NontraditionalLearner, name='nontraditionallearner'),
     # mincraft path
     path('minecraft/', view=views.minecraft, name='minecraft'),
     path("api/summarize/", view=views.summarize_page, name="summarize_page"),

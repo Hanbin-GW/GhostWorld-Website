@@ -85,6 +85,12 @@ def contact(request):
     return render(request, 'contact.html')
 def world(request):
     return render(request, 'portpolio/World.html')
+def D3Models(request):
+    return render(request, 'portpolio/D3.html')
+def WebDevelopment(request):
+    return render(request, 'portpolio/WebDevelopment.html')
+def NontraditionalLearner(request):
+    return render(request, 'portpolio/NontraditionalLearner.html')
 
 def get_discord_avatar_url(user_id, avatar_hash):
     if not avatar_hash:
