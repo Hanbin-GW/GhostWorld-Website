@@ -94,10 +94,10 @@
     <div id="ai-menu-panel" class="ai-panel">
         <h4>도구 모음</h4>
         <ul>
-        <li><button class="ai-menu-item" id="ai-menu-summary">AI 요약</button></li>
+        <li><button class="ai-menu-item" id="ai-menu-summary">AI analyze</button></li>
         {% if user.is_authenticated %}
-            <li><button class="ai-menu-item" onclick="window.location.href=`{% url 'create_ticket' %}`">티캣열기</button></li>
-            <li><button class="ai-menu-item" onclick="window.location.href=`{% url 'profile' %}`">내 계정</button></li>
+            <li><button class="ai-menu-item" onclick="window.location.href=`{% url 'create_ticket' %}`">Create a ticket(티캣열기)</button></li>
+            <li><button class="ai-menu-item" onclick="window.location.href=`{% url 'profile' %}`">My Account (내 계정)</button></li>
         {% endif %}
         </ul>
     </div>

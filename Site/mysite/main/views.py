@@ -148,10 +148,11 @@ def summarize_page(request):
         model="gpt-4o-mini",      # 빠르고 저렴
         messages=[
             {"role": "system",
-             "content": f"당신은 친절한 한국어 요약 도우미입니다."
-                        f"사용자가 요청하면 최대 200자 내외로 핵심만 요약하십시오."},
+             "content": f"You are a helpful English summarization assistant."
+                        f"When the user requests, summarize the text concisely in English,"
+                        f"within about 200 characters focusing only on the key points."},
             {"role": "user",
-             "content": f"다음 페이지를 요약해 줘:\n\n{clean_text}"}
+             "content": f"Please summarize the following page:\n\n{clean_text}"}
         ],
         max_tokens=200,
         temperature=0.3,
