@@ -31,6 +31,7 @@ urlpatterns = [
     path('cdc/World/', views.world, name='world'),
     path('cdc/3D/', views.D3Models, name='3d'),
     path('cdc/Web/', views.WebDevelopment, name='web'),
+    path('cdc/Major/', views.major, name='major'),
     path('accounts/profile/', views.profile, name='profile'),
     path('cdc/NontraditionalLearner/', views.NontraditionalLearner, name='nontraditionallearner'),
     # mincraft path

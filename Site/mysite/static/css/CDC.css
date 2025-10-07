@@ -29,3 +29,24 @@ body {
 .button:hover {
     background-color: #f0f0f0;
 }
+.video-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 50px auto;
+}
+
+.video-container iframe {
+    width: 900px;
+    height: 500px;
+    border-radius: 12px;   /* 모서리 부드럽게 */
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); /* 그림자 효과 */
+}
+
+/* 반응형 (모바일 대응) */
+@media (max-width: 1000px) {
+    .video-container iframe {
+        width: 90%;
+        height: 50vw;  /* 화면 비율에 맞춰 높이 자동 조절 */
+    }
+}

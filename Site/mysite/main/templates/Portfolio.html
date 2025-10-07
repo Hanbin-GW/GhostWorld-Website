@@ -20,6 +20,11 @@
             <a href="{% url 'world' %}">
                 <div class="button">Ghost World Project Summary</div>
             </a>
+            <div class="button">
+                <a href="{% url '3d' %}">
+                    3D Game Modding<br>
+                </a>
+            </div>
             <a href="{% url 'family' %}">
                 <div class="button">Family Inspiration: The Root of Empathy</div>
             </a>
@@ -29,23 +34,37 @@
             
         </div>
         <div class="column">
-            <a href="{% url 'csap' %}">
-                <div class="button">Competitive Edge Among Top Asian CS Applicants</div>
-            </a>
             <div class="button">
-                <a href="{% url '3d' %}">
-                    3D Game Modding
-                </a>
+                <a href="#">RESUME</a>
             </div>
+            <div class="button">
+                <a href="#">TECHINCAL REPORT</a>
+            </div>
+            
             <div class="button">
                 <a href="{% url 'web' %}">Web Development Contributions<br> (Without Official Title)</a>
             </div>
+
+            <div class="video-container">
+                <iframe width="340" height="200" src="https://www.youtube.com/embed/Smh8qcBFSiI?si=Q8Oo-NcbxMVn4l18" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div>
+            
+            <!-- <div class="video-container">
+                <iframe width="560" height="315" src="https://www.youtube.com/embed/Smh8qcBFSiI?si=mZqSyMHU2waCundI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+            </div> -->
         </div>
         <div class="column">
             <div class="button">
                 <a href="{% url 'nontraditionallearner' %}" >Neurodiversity into Strength: My Journey as a Nontraditional Learner</a>
             </div>
-            <div class="button">전공적합<br>할머니, 웨어러블로봇, 바이오로봇, 맘밥<br>잉여식사공유플랫폼</div>
+            <div class="button">
+                <a href="{% url 'major' %}">Fit: Robotics, AI, and Human-Centered Systems</a>
+
+                </div>
+            <a href="{% url 'csap' %}">
+                <div class="button">Competitive Edge Among Top Asian CS Applicants</div>
+            </a>
+            <div class="button">Evidence of Technical Innovation and Social Impact</div>
         </div>
     </div>
 </body>
