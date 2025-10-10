@@ -1,0 +1,292 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<head>
+    <!-- <link rel="stylesheet" href="{% static 'css/indexstyle.css' %}"> -->
+    <link rel="stylesheet" href="{% static 'css/CDC/portfolio-ghost-plugin.css' %}">
+    <!-- <link rel="stylesheet" href="{% static 'css/component.css' %}"> -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.js"></script>
+</head>
+<section id="portfolio-ghost-plugin">
+  <h2>Developer Report : Expert opinion (KAIST M.S., former Senior Developer at Ericsson) – July 2025 (updated 2 Oct)</h2>
+  <p><strong>Date of Review:</strong> 2025-07-19 ~ 2025-07-23</p>
+  <p><strong>Affiliation:</strong> Former Senior Developer at Ericsson (Silicon Valley); M.S. in AI at KAIST</p>
+
+  <!-- 1) Summary of Project Functionality -->
+  <h3>Summary of Project Functionality</h3>
+  <div class="feature-table-wrapper">
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Module</th>
+          <th>Description</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Ghost Plugin</td>
+          <td>C# 기반 통합 게임 서버 플러그인: 다수의 커스텀 역할/아이템, 여러 게임 모드, 음악 재생, 다양한 서버 이벤트 구현</td>
+          <td>플랫폼급 범용 기능 집약</td>
+        </tr>
+        <tr>
+          <td>DeathMatch</td>
+          <td>팀 밸런싱, 아이템 관리, 구역별 랜덤 스폰, 점수 기반 승/패 규칙 포함한 C# 팀 데스매치 모드</td>
+          <td>완전 개발된 게임 모드</td>
+        </tr>
+        <tr>
+          <td>Lobby</td>
+          <td>외부 오디오를 활용한 로비 음악 재생 플러그인</td>
+          <td>몰입감 강화</td>
+        </tr>
+        <tr>
+          <td>API Integration</td>
+          <td>SCPSL Audio API를 적재적소에 적용</td>
+          <td>기능 확장성 확보</td>
+        </tr>
+        <tr>
+          <td>Ghost-World Website</td>
+          <td>Python Django + Django-allauth 기반 웹사이트, 실서비스 배포 구조 지향</td>
+          <td>실배포 대비 구조</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 2) Scope and Complexity -->
+  <h3>Scope &amp; Complexity</h3>
+  <div class="feature-table-wrapper">
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Aspect</th>
+          <th>Assessment</th>
+          <th>Details</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Scale / Difficulty</td>
+          <td>High</td>
+          <td>다중 기술 스택, 커스텀 능력/상호작용 구현 시도</td>
+        </tr>
+        <tr>
+          <td>Production Readiness</td>
+          <td>Promising</td>
+          <td>로그인/실시간 기능 포함, 최적화/보안은 개선 여지</td>
+        </tr>
+        <tr>
+          <td>Infra &amp; DevOps</td>
+          <td>Solid</td>
+          <td>Docker, Nginx, NAS 사용 이해 (README 참고)</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 3) Originality and Innovation -->
+  <h3>Originality &amp; Innovation</h3>
+  <div class="feature-table-wrapper">
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Evidence</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Custom Features</td>
+          <td>Custom 폴더에 다수 기능 구현, 독창적 UI/UX 시도</td>
+        </tr>
+        <tr>
+          <td>Library Adoption</td>
+          <td>Harmony Patch 등 라이브러리 적극 도입/적용</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 4) Technical Depth -->
+  <h3>Technical Depth</h3>
+  <div class="feature-table-wrapper">
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th>Observation</th>
+          <th>Remark</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Libraries/APIs</td>
+          <td>이벤트 핸들링, 커스텀 역할/아이템, 서버/플레이어 객체 조작 능숙</td>
+          <td>국내 대중 프레임워크는 아니나 목적 맞춰 적절 선택</td>
+        </tr>
+        <tr>
+          <td>AI/ML</td>
+          <td>GPT 계열 요약은 범용/초기 품질 우수</td>
+          <td>도메인 특화 콘텐츠는 파인튜닝/사용자 피드백 통합 권장</td>
+        </tr>
+        <tr>
+          <td>Error Handling</td>
+          <td>파일 누락 시 로깅/중단으로 안정성 확보</td>
+          <td>일부 역할/아이템에서 null 체크/try-catch 보강 필요</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 5) Coding Style & Best Practices -->
+  <h3>Coding Style &amp; Best Practices</h3>
+  <div class="feature-table-wrapper">
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Area</th>
+          <th>Findings</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Readability &amp; Comments</td>
+          <td>주석 일부 부족, 소수 오타(AromoPlateKit.cs, GernadeLunchers, ParalyzeRifes)</td>
+          <td>주석 보강 및 네이밍/오타 정리</td>
+        </tr>
+        <tr>
+          <td>Efficiency</td>
+          <td><code>ShowScoreHints</code>가 매초 전체 UI 업데이트 → 과부하 우려</td>
+          <td>빈도/대상 최적화, <code>LobbyMusic</code> 캐싱 도입</td>
+        </tr>
+        <tr>
+          <td>Testing</td>
+          <td>자동화 테스트 코드 부재, 수동 테스트 중심</td>
+          <td>Django 테스트 모듈 도입, 단위/통합 테스트 구축</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 6) Development Workflow -->
+  <h3>Development Workflow &amp; Process</h3>
+  <div class="feature-table-wrapper">
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Topic</th>
+          <th>Status</th>
+          <th>Notes</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Version Control</td>
+          <td>Git 사용</td>
+          <td>모든 프로젝트 Git으로 관리</td>
+        </tr>
+        <tr>
+          <td>Docs</td>
+          <td>Good</td>
+          <td><code>README.md</code> 전문적이지만 더 보강 여지</td>
+        </tr>
+        <tr>
+          <td>Debugging Process</td>
+          <td>Not Documented</td>
+          <td>체계적 디버깅/프로파일링 기록 필요</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 7) Comparison to Industry Standards -->
+  <h3>Comparison to Industry Standards</h3>
+  <div class="feature-table-wrapper">
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Comparison</th>
+          <th>Evaluation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Entry-Level Developer</td>
+          <td>고등학생 수준에서 매우 우수, 일부 영역은 주니어 수준 도달. 다만 개선점 명확</td>
+        </tr>
+        <tr>
+          <td>AI Researcher / Competitive Programmer</td>
+          <td>실리콘밸리 관점 인턴십 시 기본적인 function 단위 업무 수행 가능</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 8) Evaluator’s Comments & Recommendation -->
+  <h3>Evaluator’s Comments &amp; Recommendation</h3>
+  <div class="feature-table-wrapper">
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Section</th>
+          <th>Content</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Strengths</td>
+          <td>
+            C#과 Python 등 복수 언어/프레임워크 활용이 인상적. 객체지향 철학을 이해하고 잘 적용.  
+            학생 수준에서 드문 실배포 경험(있다면)도 강점.
+          </td>
+        </tr>
+        <tr>
+          <td>Areas for Improvement</td>
+          <td>
+            자동화 테스트 부재 → 안정성 위해 테스트 코드 필수.  
+            Django 테스트 모듈 활용 및 모델 최적화 역량 보강.
+          </td>
+        </tr>
+        <tr>
+          <td>Suggested Next Steps</td>
+          <td>
+            NAS 외 주요 클라우드(AWS/Azure 등) 배포 경험 확대.  
+            Kubernetes 등 데이터/서비스 오케스트레이션 학습.
+          </td>
+        </tr>
+        <tr>
+          <td>Overall Evaluation</td>
+          <td>
+            고등학생 레벨에서 충분히 경쟁력 있고 우수.  
+            백엔드 효율/현업 적합성 측면에서 Java/Go 추가 학습 권장.
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 9) Consultant & Developer Overall Remarks -->
+  <h3>Consultant &amp; Developer Overall Remarks</h3>
+  <div class="feature-table-wrapper">
+    <table class="feature-table">
+      <thead>
+        <tr>
+          <th>Remark</th>
+          <th>Recommendation</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>고등학생임을 감안하면 경쟁력있고 뛰어남. </td>
+          <td>GitHub에 동기/목표/약점/배운점 상세화, 플레이 영상·개발 과정 업로드로 매력도 강화</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <p class="table-note">Source: Developer Report – July 2025 :contentReference[oaicite:1]{index=1}</p>
+</section>
+
+{% endblock %}

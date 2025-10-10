@@ -94,6 +94,12 @@ def NontraditionalLearner(request):
 def major(request):
     return render(request, 'portpolio/Major.html')
 
+def ericsson(request):
+    return render(request, 'portpolio/ERICSSON.html')
+
+def evidence(request):
+    return render(request, 'portpolio/Evidence.html')
+
 def get_discord_avatar_url(user_id, avatar_hash):
     if not avatar_hash:
         return "https://cdn.discordapp.com/embed/avatars/0.png"

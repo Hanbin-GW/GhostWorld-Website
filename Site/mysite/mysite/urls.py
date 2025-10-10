@@ -33,7 +33,9 @@ urlpatterns = [
     path('cdc/Web/', views.WebDevelopment, name='web'),
     path('cdc/Major/', views.major, name='major'),
     path('accounts/profile/', views.profile, name='profile'),
+    path('cdc/Expert/', views.ericsson, name='ericsson'),
     path('cdc/NontraditionalLearner/', views.NontraditionalLearner, name='nontraditionallearner'),
+    path('cdc/EV/', views.evidence, name='evidence'),
     # mincraft path
     path('minecraft/', view=views.minecraft, name='minecraft'),
     path("api/summarize/", view=views.summarize_page, name="summarize_page"),
