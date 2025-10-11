@@ -100,6 +100,9 @@ def ericsson(request):
 def evidence(request):
     return render(request, 'portpolio/Evidence.html')
 
+def contextual(request):
+    return render(request, 'portpolio/ContextualReview.html')
+
 def get_discord_avatar_url(user_id, avatar_hash):
     if not avatar_hash:
         return "https://cdn.discordapp.com/embed/avatars/0.png"

@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<section id="portfolio-ghost-plugin">
+    <link rel="stylesheet" href="{% static 'css/CDC/portfolio-ghost-plugin.css' %}">
+    <link rel="stylesheet" href="{% static 'css/CDC/pdf.css' %}">
+    <script src="{% static 'js/pdfModal.js' %}?v=20251011"></script>
+    div id="pdfModal" class="pdf-modal" aria-hidden="true" aria-labelledby="pdfTitle" role="dialog">
+    <div class="pdf-backdrop" data-close="true"></div>
+    <div class="pdf-dialog">
+      <div class="pdf-header">
+        <div id="pdfTitle" class="pdf-title">PDF Viewer</div>
+        <div class="pdf-actions">
+          <a id="pdfDownload" class="pdf-link" href="#" download>Download</a>
+          <button type="button" class="pdf-close" data-close="true" aria-label="Close">Close</button>
+        </div>
+      </div>
+      <div class="pdf-body">
+        <iframe id="pdfFrame" title="PDF inline viewer" src="" loading="lazy"></iframe>
+      </div>
+    </div>
+  </div>
+</section>
+
+{% endblock %}
