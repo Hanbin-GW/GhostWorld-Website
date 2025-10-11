@@ -43,6 +43,19 @@ body {
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3); /* 그림자 효과 */
 }
 
+/* 비디오 행: 1~4열 전체 span */
+.video-row { grid-column: 1 / -1; display:flex; justify-content:center; }
+.video-row iframe { width: 900px; height: 500px; } /* 기존 크기 유지 */
+
+@media (max-width: 1000px) {
+  .video-row iframe { width: 90vw; height: calc(90vw * 9 / 16); } /* 선택: 모바일 대응 */
+}
+
+/* 영상은 별도 섹션(행)으로 중앙 정렬 */
+.video-section { margin: 50px auto; display:flex; justify-content:center; }
+/* .video-container iframe { width: 900px; height: 500px; } /* 기존 크기 유지 */
+
+
 /* 반응형 (모바일 대응) */
 @media (max-width: 1000px) {
     .video-container iframe {

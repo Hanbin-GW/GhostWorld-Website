@@ -5,6 +5,12 @@
     body{
         background-color: aliceblue;
     }
+    .video-container.video--small iframe {
+        width: 340px;       /* 원하는 크기 */
+        height: auto;
+        aspect-ratio: 16 / 9;
+        max-width: 100%;
+    }
 </style>
 <head>
     <!-- <link rel="stylesheet" href="{% static 'css/indexstyle.css' %}"> -->
@@ -35,7 +41,7 @@
         </div>
         <div class="column">
             <div class="button">
-                FULL RESUME & PROJECT PORTFOLIO (9 Pages)<br>For Holistic / Contextual Review
+                TECH & EVALUATION
             </div>
             <div class="button">
                 <a href="{% url 'ericsson' %}"> INDEPENDENT TECHNICAL EVALUATION (ERICSSON SENIOR DEVELOPER, KAIST AI M.S) </a>
@@ -45,13 +51,18 @@
                 <a href="{% url 'web' %}">Web Development Contributions<br> (Without Official Title)</a>
             </div>
 
-            <div class="video-container">
+            <!-- <div class="video-container">
                 <iframe width="340" height="200" src="https://www.youtube.com/embed/Smh8qcBFSiI?si=Q8Oo-NcbxMVn4l18" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div>
-            
+             -->
             <!-- <div class="video-container">
                 <iframe width="560" height="315" src="https://www.youtube.com/embed/Smh8qcBFSiI?si=mZqSyMHU2waCundI" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
             </div> -->
+        </div>
+        <div class="column">
+            <div class="button">
+                <a href= "#" >For contextual reviw</a>
+            </div>
         </div>
         <div class="column">
             <div class="button">
@@ -67,6 +78,19 @@
             <div class="button">
                 <a href="{% url 'evidence' %}">Evidence of techincal ennovation and social impact</a>
             </div>        
+        </div>
+    </div>
+    <div class="video-section">
+        <div class="video-container">
+            <iframe
+                width="900" height="500"
+                src="https://www.youtube.com/embed/Smh8qcBFSiI?si=Q8Oo-NcbxMVn4l18"
+                title="YouTube video player" frameborder="0"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                referrerpolicy="strict-origin-when-cross-origin"
+                allowfullscreen
+                loading="lazy">
+            </iframe>
         </div>
     </div>
 </body>
