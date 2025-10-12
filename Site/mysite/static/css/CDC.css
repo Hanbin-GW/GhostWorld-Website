@@ -46,7 +46,13 @@ body {
 /* 비디오 행: 1~4열 전체 span */
 .video-row { grid-column: 1 / -1; display:flex; justify-content:center; }
 .video-row iframe { width: 900px; height: 500px; } /* 기존 크기 유지 */
-
+.pdf-grid {
+  --cols: 2; /* 기본 2열 */
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  gap: var(--gap-3);
+  margin-top: var(--gap-3);
+}
 @media (max-width: 1000px) {
   .video-row iframe { width: 90vw; height: calc(90vw * 9 / 16); } /* 선택: 모바일 대응 */
 }
