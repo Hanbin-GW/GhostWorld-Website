@@ -1,4 +1,14 @@
-.DS_Store
-/env
+# Ignore Python virtual environment
+env/
+venv/
+.venv/
+
+# Ignore Python cache files
 __pycache__/
-*.pyc
+*.py[cod]
+*$py.class
+
+# Ignore OS/IDE files
+.DS_Store
+.vscode/
+.idea/
