@@ -23,6 +23,8 @@ admin.site.register(CustomRole)
 
 admin.site.register(Attendance)
 
+admin.site.register(Perks)
+
 admin.site.register(Ticket, TicketAdmin)
 
 admin.site.register(Message)

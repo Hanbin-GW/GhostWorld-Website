@@ -37,10 +37,13 @@
         <div class="navbar-menu">
             <a href="/">Home</a>
             <!-- <a href="{% url 'about' %}">About Us</a> -->
-            <a href="{% url 'contact' %}">Contact</a>
+            {% comment %} <a href="{% url 'contact' %}">Contact</a> {% endcomment %}
             <a href="{% url 'plugin' %}">Plugins</a>
             <a href="{% url 'rule' %}">Rules</a>
             <a href="{% url 'ruleEn' %}">Rules (English)</a>
+            <a href="{% url 'world' %}">Project summary</a>
+            <a href="{% url '3d' %}">3d game</a>
+            <a href="{% url 'major' %}">Fit</a>
         </div>
         {% if user.is_authenticated %}
             <div class="navbar-user">

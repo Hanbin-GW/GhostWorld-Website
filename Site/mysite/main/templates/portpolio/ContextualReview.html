@@ -5,7 +5,7 @@
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
 <link rel="stylesheet" href="{% static 'css/CDC/pdf.css' %}?v={{ now|date:'YmdHis' }}">
   <!-- <script src="{% static 'js/pdfModal.js' %}"></script> -->
-  <script src="{% static 'js/pdfModal.js' %}?v=20251013"></script>
+  <script src="{% static 'js/pdfModal.js' %}?v=20251017"></script>
 </head>
 <section id="pdf-hub">
   <h2>HOLISTIC / CONTEXTUAL REVIEW PACKET (7 PDFs)</h2>
@@ -85,7 +85,7 @@
       <div class="pdf-header">
         <div id="pdfTitle" class="pdf-title">PDF Viewer</div>
         <div class="pdf-actions">
-          <a id="pdfDownload" class="pdf-link" href="" download>Download</a>
+          {% comment %} <a id="pdfDownload" class="pdf-link" href="" download>Download</a> {% endcomment %}
           <button type="button" class="pdf-close" data-close="true">Close</button>
         </div>
       </div>

@@ -21,6 +21,21 @@ class CustomItem(models.Model):
                 os.remove(self.image.path) 
         super().delete(*args, **kwargs)
     
+class Perks(models.Model):
+    title = models.CharField(max_length=100)
+    image = models.ImageField(upload_to='perks/')
+    description = models.TextField()
+    created_at = models.DateTimeField(auto_now_add=True)
+
+    def __str__(self):
+        return self.title
+    
+    def delete(self, *args, **kwargs):
+        if self.image: 
+            if os.path.isfile(self.image.path):
+                os.remove(self.image.path) 
+        super().delete(*args, **kwargs)
+
 @receiver(post_delete, sender=CustomItem)
 def delete_customitem_image(sender, instance, **kwargs):
     if instance.image and os.path.isfile(instance.image.path):

@@ -103,6 +103,9 @@ def evidence(request):
 def contextual(request):
     return render(request, 'portpolio/ContextualReview.html')
 
+def portfolio(request):
+    return render(request, 'pf.html')
+
 def get_discord_avatar_url(user_id, avatar_hash):
     if not avatar_hash:
         return "https://cdn.discordapp.com/embed/avatars/0.png"

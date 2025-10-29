@@ -2,12 +2,12 @@ document.addEventListener('DOMContentLoaded', () => {
   const modal = document.getElementById('pdfModal');
   const frame = document.getElementById('pdfFrame');
   const titleEl = document.getElementById('pdfTitle');
-  const downloadLink = document.getElementById('pdfDownload');
+  // const downloadLink = document.getElementById('pdfDownload');
 
   function openModal(src, titleText) {
     frame.src = src;
     titleEl.textContent = titleText || 'PDF Viewer';
-    downloadLink.href = src;
+    // downloadLink.href = src;
     modal.classList.add('show');
     modal.setAttribute('aria-hidden', 'false');
     document.body.classList.add('modal-open');

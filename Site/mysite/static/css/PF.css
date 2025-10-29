@@ -1,0 +1,233 @@
+/* =========================
+   공통(기본 유지 + 톤만 보정)
+========================= */
+:root {
+  --gap: 24px;
+  --gap-lg: 60px;
+  --maxw: 1200px;
+
+  --green-bg: #dff0bf;    /* 상단 연두색 박스 */
+  --green-text: #223400;  /* 상단 텍스트 */
+  --ink: #111;
+  --paper: #fff;
+  --panel-dark: #2c2c2c;  /* 좌측 어두운 패널 */
+  --panel-border: #000;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+  background: #f4f4f4;   /* 사진처럼 약간 더 밝은 회색 */
+  color: var(--ink);
+  margin: 0;
+}
+
+/* 페이지 컨테이너 */
+.page {
+  max-width: var(--maxw);
+  margin: 40px auto 80px;
+  padding: 0 20px;
+}
+
+/* =========================
+   상단 네비(검정 바 느낌)
+========================= */
+.site-topbar {
+  background:#0f0f0f;
+  color:#eaeaea;
+  height: 58px;
+  display:flex;
+  align-items:center;
+  padding: 0 18px;
+  gap: 26px;
+  font-weight:600;
+  letter-spacing:.2px;
+  position: sticky;
+  top:0;
+  z-index: 20;
+}
+.site-topbar a { color:#eaeaea; text-decoration:none; opacity:.95; }
+.site-topbar a:hover { opacity:1; }
+
+/* =========================
+   상단 액션(연두색 박스들)
+========================= */
+.top-row {
+  display: grid;
+  grid-template-columns: 1fr 420px 1fr; /* 좌: 큰 박스 / 중: 세로 스택 / 우: 링크 */
+  gap: var(--gap);
+  margin-bottom: var(--gap-lg);
+  align-items: start;
+}
+
+/* 공통 박스 */
+/* 버튼(연두색 배경 + 어두운 초록 텍스트) */
+.action {
+  background: #dff0bf;        /* 밝은 연두색 */
+  color: #223400;             /* 어두운 초록 텍스트 */
+  border: 2px solid rgba(0,0,0,.2);
+  border-radius: 8px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: .4px;
+  cursor: pointer;
+  padding: 18px 16px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.6), 0 1px 4px rgba(0,0,0,.08);
+  transition: transform .06s ease, box-shadow .15s ease, filter .15s ease;
+}
+
+.action:hover {
+  filter: brightness(1.03);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.7), 0 2px 10px rgba(0,0,0,.12);
+}
+
+.action:active {
+  transform: translateY(1px);
+}
+
+
+/* 좌측: 가로로 긴 큰 박스 */
+.action--wide {
+  height: 86px;
+  display:flex; align-items:center;
+  justify-content:center;
+  font-size: 18px;
+}
+
+/* 가운데: 세로 스택(세 개) */
+.actions-stack {
+  display: grid;
+  gap: 10px;
+}
+.actions-stack .action { height: 72px; display:flex; align-items:center; }
+
+/* 우측: LIVE LINKS 박스(제목 + 목록) */
+.action--links {
+  padding: 14px 16px;
+}
+.action--links h4 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  letter-spacing: .6px;
+  opacity:.8;
+}
+.action--links ul {
+  margin: 0; padding-left: 16px; line-height: 1.5;
+  font-weight: 600; font-size: 13px;
+}
+.action--links a { color: var(--green-text); text-decoration: none; border-bottom: 1px dotted rgba(0,0,0,.25); }
+.action--links a:hover { border-bottom-color: transparent; }
+
+/* =========================
+   메인 2열(좌: 어두운/우: 영상)
+========================= */
+.content-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-lg);
+}
+
+/* 공통 패널 테두리 느낌(두꺼운 블랙) */
+.panel {
+  min-height: 520px;
+  background: var(--paper);
+  border: 6px solid var(--panel-border);
+  border-radius: 2px; /* 이미지처럼 각진 모서리 */
+  box-shadow: 0 4px 20px rgba(0,0,0,.06);
+  overflow: hidden;
+}
+
+/* 좌측 어두운 패널(사진 왼쪽처럼) */
+.panel--dark {
+  background: var(--panel-dark);
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+}
+.panel--dark .panel-title {
+  color: #fff;
+  font-weight: 900;
+  font-size: 20px;
+  letter-spacing: .4px;
+  margin: 0 0 18px;
+  text-transform: uppercase;
+}
+.panel--dark .panel-body {
+  flex: 1;
+  background: #1f1f1f;
+  border: 2px solid #3b3b3b;
+  border-radius: 6px;
+  display: grid;
+  place-items: center;
+  color: #cfcfcf;
+  font-weight: 700;
+}
+
+/* 우측 영상 패널(흰 배경 + 비디오 프레임) */
+.panel--video {
+  background: #fff;
+  display:flex; align-items:center; justify-content:center;
+}
+.panel--video .video-frame {
+  width: 92%;
+  aspect-ratio: 16/9;
+  background: #f6f6f6;
+  border: 2px solid #d1d1d1;
+  border-radius: 2px;
+  overflow: hidden;
+}
+.panel--video .video-frame video,
+.panel--video .video-frame iframe {
+  width: 100%; height: 100%; display:block; border: 0;
+}
+
+/* 비디오 캡션(사진 오른쪽의 하단 오버레이 느낌) */
+.video-caption {
+  position: absolute;
+  left: 50%;
+  bottom: 12%;
+  transform: translateX(-50%);
+  padding: 10px 14px;
+  background: rgba(0,0,0,.55);
+  color:#fff;
+  font-weight: 800;
+  border-radius: 999px;
+  font-size: 15px;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+/* =========================
+   푸터(어두운 바)
+========================= */
+.site-footer {
+  background: #2f2f2f;
+  color: #eaeaea;
+  padding: 22px 24px;
+}
+.site-footer__inner {
+  max-width: var(--maxw);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.site-footer__left { display: flex; align-items: center; gap: 14px; }
+.site-footer__logo { width: 44px; height: 44px; flex: 0 0 44px; display: inline-block; background: #111; border-radius: 6px; }
+
+/* =========================
+   반응형
+========================= */
+@media (max-width: 1100px) {
+  .top-row {
+    grid-template-columns: 1fr;
+  }
+  .content-row { grid-template-columns: 1fr; }
+  .panel { min-height: 420px; }
+}
+@media (max-width: 900px) {
+  .action--wide { height: 76px; }
+  .actions-stack .action { height: 64px; }
+}

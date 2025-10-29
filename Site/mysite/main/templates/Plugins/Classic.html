@@ -1,36 +1,35 @@
 {% extends 'base.html' %}
 {% load static %}
 {% block title %}Ghost World - Plugins{% endblock %}
-
-
 {% block content %}
 
 <head>
-    <!-- <link rel="stylesheet" href="{% static 'css/indexstyle.css' %}"> -->
-    <!-- <link rel="stylesheet" href="{% static 'css/Nav.css' %}"> -->
-    <!-- <link rel="stylesheet" href="{% static 'css/style.css' %}"> -->
-    <link rel="stylesheet" href="{% static 'css/classicComponent.css' %}">
+    <style> 
+    .gradient-title {
+        font-size: 40px;
+        font-weight: bold;
+        background: linear-gradient(90deg, red, rgba(255, 188, 112, 1));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    </style>
+    {% comment %} <link rel="stylesheet" href="{% static 'css/classicComponent.css' %}"> {% endcomment %}
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <link rel="stylesheet" href="{% static 'css/component.css' %}">
+    <link rel="stylesheet" href="{% static 'css/card.css' %}">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.js"></script>
 </head>
 
-<h1 style="text-align: center; padding: 20px">Classic Plugins</h1>
-<h2 style>Default subtitle plugin</h2>
 
-<div class="plugin-image-container">
-    <img src="{% static 'images/dead096.png' %}" alt="096 is dead" class="plugin-image">
-    <p class="plugin-textarea">특정 상황이 발생할때마자 화면 위쪽에 자막이 뜹니다!<br>
-    (예시: SCP 격리, 저위험군 폐쇠 알림, 리스폰 알림)</p>
-</div>
-
-<h2 style="text-align: left;color: green;padding: 20px">Music Plugins</h1>
+<h1 class="gradient-title">Perks - CustomAbility</h1>
 
 
 <script type="text/javascript">
     window.onload = function() {
         Swal.fire({
             title: 'Working In Progress',
-            text: 'This page is still under construction.',
+            text: 'This page is Reworking...',
             icon: 'warning',
             showCloseButton: true,
             showCancelButton: true,

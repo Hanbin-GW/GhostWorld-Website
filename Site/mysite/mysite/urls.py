@@ -37,6 +37,7 @@ urlpatterns = [
     path('cdc/NontraditionalLearner/', views.NontraditionalLearner, name='nontraditionallearner'),
     path('cdc/EV/', views.evidence, name='evidence'),
     path('cdc/ContextualReview/', views.contextual, name='contextual'),
+    path("pf/", views.portfolio, name="portfolio"),
     # mincraft path
     path('minecraft/', view=views.minecraft, name='minecraft'),
     path("api/summarize/", view=views.summarize_page, name="summarize_page"),
