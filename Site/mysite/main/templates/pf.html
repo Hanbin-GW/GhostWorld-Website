@@ -2,33 +2,34 @@
 {% load static %}
 {% block content %}
 
-<!-- 페이지 전용 스타일(필요 시 유지/수정) -->
-<style>
-  body{ background-color: aliceblue; }
-  /* 작은 임베드가 필요할 때만 사용 */
-  .video-container.video--small iframe{
-    width:340px; height:auto; aspect-ratio:16/9; max-width:100%;
-  }
-</style>
-
 <head>
-  <link rel="stylesheet" href="{% static 'css/PF.css' %}?v=20251029">
+  <!-- 필요시 외부 CSS 유지 -->
+  <link rel="stylesheet" href="{% static 'css/PF.css' %}?v=20251029-2">
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.css">
   <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.js"></script>
 </head>
 
 <!-- 상단 연두색 카드 레이아웃 -->
 <div class="top-row">
-  <!-- 좌측: 가로로 긴 큰 박스 -->
-  <a class="action action--wide" href="{% url 'world' %}">
-    RESUME | VERIFICATION APPENDIX
-  </a>
+  <!-- ⭐ 좌측: 세로로 2개 쌓이는 스택 -->
+  <div class="top-left-stack">
+    <a class="action action--wide"
+       href="{% static 'pdf/Review/HANBINKIM_Contextual_Resume_Appendix_GW.pdf' %}">
+      RESUME | VERIFICATION APPENDIX
+    </a>
+    <br>
+    <!-- ✅ 새로 추가되는 박스 (텍스트/링크 마음대로 바꾸면 됨) -->
+    <a class="action action--wide"
+       href="{% url 'progressive' %}">
+       Ongoing contracts & projects
+    </a>
+  </div>
 
   <!-- 가운데: 세로 스택 3개 -->
   <div class="actions-stack">
-    <a class="action" href="#">TECH REPORT</a>
-    <a class="action" href="#">INDEPENDENT EVALUATION</a>
-    <a class="action" href="{% url '3d' %}">MAKERS PORTFOLIO</a>
+    <a class="action" href="{% static 'pdf/Review/Hanbin Technical Report (251030) 제출용 完 한빈이 최종.pdf' %}">TECH REPORT</a>
+    <a class="action" href="{% static 'pdf/Review/Hanbin KIM Independent Evaluation July2025_compressed.pdf' %}">INDEPENDENT EVALUATION</a>
+    <a class="action" href="{% url 'demo' %}">LIVE DEMO 3D</a>
   </div>
 
   <!-- 우측: 링크 목록 카드 -->
@@ -36,37 +37,42 @@
     <h4>LIVE LINKS :</h4>
     <ul>
       <li><a href="https://github.com/Hanbin-GW" target="_blank" rel="noopener">https://github.com/Hanbin-GW</a></li>
-      <li><a href="https://manabymyside.org/jp" target="_blank" rel="noopener">https://manabymyside.org/jp</a></li>
-      <li><a href="https://sjaejubhsdrama.live/" target="_blank" rel="noopener">https://sjaejubhsdrama.live/</a></li>
-      <li><a href="https://www.sjaejubvex.org/" target="_blank" rel="noopener">https://www.sjaejubvex.org/</a></li>
+      <li><a href="https://mamabymyside.org/" target="_blank" rel="noopener">https://mamabymyside.org/</a></li>
+      <li><a href="https://sjajejuhsdrama.live/" target="_blank" rel="noopener">https://sjajejuhsdrama.live/</a></li>
+      <li><a href="https://www.sjajejuvex.org/" target="_blank" rel="noopener">https://www.sjajejuvex.org/</a></li>
+      <li><a href="https://findthedog.org/ko/aboutus/" target="_blank" rel="noopener">https://findthedog.org/ko/aboutus/</a></li>
     </ul>
   </div>
 </div>
 
+
 <!-- 메인 2열 -->
 <div class="content-row">
-  <!-- 좌측: 어두운 패널 -->
+  <!-- 좌측: 어두운 패널 (YouTube) -->
   <section class="panel panel--dark">
-    <h3 class="panel-title">MAKER PORTFOLIO 들어갈 자리</h3>
+    {% comment %} <h3 class="panel-title">MAKER PORTFOLIO 들어갈 자리</h3> {% endcomment %}
     <div class="panel-body">
-      <!-- 필요하면 작은 임베드/에러 표기 영역 -->
-      <div class="video-container video--small">
+      <div class="embed size-m">
         <iframe
-          src="https://www.youtube.com/embed/0_S27seLN5Q?si=tiKfJUzeDIprFHlO"
-          title="YouTube video" allowfullscreen>
+          src="https://www.youtube.com/embed/ce1kiv9INtw?si=0nEfSIlE69OuZWje"
+          title="YouTube video"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allowfullscreen>
         </iframe>
       </div>
     </div>
   </section>
 
-  <!-- 우측: 영상 패널(프레임 + 캡션) -->
+  <!-- 우측: 영상 패널 (MP4) -->
   <section class="panel panel--video">
-    <div class="video-frame" style="position:relative">
-      <video width="100%" height="100%" controls>
-        <source src="{% static 'video/PlasmaHybridPistol.mp4' %}" type="video/mp4">
+    <div class="embed size-m" style="position:relative">
+      <video controls>
+        {% comment %} <source src="{% static 'video/PlasmaHybridPistol.mp4' %}" type="video/mp4"> {% endcomment %}
+        <source src="{% static 'video/Demo.mp4' %}" type="video/mp4">
         Your browser does not support the video tag.
       </video>
-      <div class="video-caption">너의 게임 영상중 어려운 게 들어갈 자리</div>
+      {% comment %} <div class="video-caption">너의 게임 영상중 어려운 게 들어갈 자리</div> {% endcomment %}
     </div>
   </section>
 </div>

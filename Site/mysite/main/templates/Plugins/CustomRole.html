@@ -5,20 +5,31 @@
 <head>
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'css/component.css' %}">
-    <link rel="stylesheet" href="{% static 'css/card.css' %}">
+    {% comment %} <link rel="stylesheet" href="{% static 'css/card.css' %}"> {% endcomment %}
+    <link rel="stylesheet" href="{% static 'css/card/CustomRoles.css' %}">
+    <style> 
+    .gradient-title {
+        text-align: center;
+        font-size: 40px;
+        font-weight: bold;
+        background: linear-gradient(90deg, lime, rgba(113, 255, 57, 1));
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+    }
+    </style>
 </head>
 
-<div class="alert">
+{% comment %} <div class="alert">
     <div class="alert-title">
         <span class="alert-icon">👻</span>
-        <span>We are the "Gost World"</span>
+        <span>We are the "Ghost World"</span>
     </div>
     <div class="alert-message">
         , and we do not flush alone.<br>
     </div>
-</div> 
+</div>  {% endcomment %}
 
-<h1 style="text-align: center; color: #333;">Custom Roles</h1>
+<h1 class="gradient-title">Custom Roles</h1>
 
 <div class="card-container">
     {% for role in roles %}

@@ -66,7 +66,8 @@ def custom_role(request):
     return render(request, 'Plugins/CustomRole.html', {'roles': roles})
 
 def classic(request):
-    return render(request, 'Plugins/Classic.html')
+    perks = Perks.objects.all()
+    return render(request, 'Plugins/Classic.html', {'perks': perks})
 
 def intro(request):
     return render(request, 'intro.html')
@@ -105,6 +106,12 @@ def contextual(request):
 
 def portfolio(request):
     return render(request, 'pf.html')
+
+def demo(request):
+    return render(request, 'demo.html')
+
+def progressive(request):
+    return render(request, 'PROGRESSIVE.html')
 
 def get_discord_avatar_url(user_id, avatar_hash):
     if not avatar_hash:

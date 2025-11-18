@@ -23,32 +23,39 @@
 <body>
     <div class="container">
         <div class="column">
-            <a href="{% url 'world' %}">
+            {% comment %} <a href="{% url 'world' %}"> {% endcomment %}
+            <a href="#">
                 <div class="button">Ghost World Project Summary</div>
             </a>
             <div class="button">
-                <a href="{% url '3d' %}">
+                {% comment %} <a href="{% url '3d' %}"> {% endcomment %}
+                <a href="#">
                     3D Game Modding<br>
                 </a>
             </div>
-            <a href="{% url 'family' %}">
+            {% comment %} <a href="{% url 'family' %}"> {% endcomment %}
+            <a href="#">
                 <div class="button">Family Inspiration: The Root of Empathy</div>
             </a>
             <a href="{% url 'debugging' %}">
+            <a href="#">
                 <div class="button">"Debugging Myself: From Game Modder to Full-Stack"</div>
             </a>
             
         </div>
         <div class="column">
             <div class="button">
-                <a href="{% static 'pdf/Review/Technical Report Technical Difficulty Analysis Report7.pdf' %}" target="_blank">TECH & EVALUATION</a> 
+                {% comment %} <a href="{% static 'pdf/Review/Technical Report Technical Difficulty Analysis Report7.pdf' %}" target="_blank">TECH & EVALUATION</a>  {% endcomment %}
+                <a href="#" target="_blank">TECH & EVALUATION</a> 
             </div>
             <div class="button">
-                <a href="{% url 'ericsson' %}"> INDEPENDENT TECHNICAL EVALUATION (ERICSSON SENIOR DEVELOPER, KAIST AI M.S) </a>
+                {% comment %} <a href="{% url 'ericsson' %}"> INDEPENDENT TECHNICAL EVALUATION (ERICSSON SENIOR DEVELOPER, KAIST AI M.S) </a> {% endcomment %}
+                <a href="#"> INDEPENDENT TECHNICAL EVALUATION (ERICSSON SENIOR DEVELOPER, KAIST AI M.S) </a>
             </div>
             
             <div class="button">
-                <a href="{% url 'web' %}">Web Development Contributions<br> (Without Official Title)</a>
+                {% comment %} <a href="{% url 'web' %}">Web Development Contributions<br> (Without Official Title)</a> {% endcomment %}
+                <a href="#">Web Development Contributions<br> (Without Official Title)</a>
             </div>
 
             <!-- <div class="video-container">
@@ -61,22 +68,27 @@
         </div>
         <div class="column">
             <div class="button">
-                <a href= "{% url 'contextual' %}" >HOLISTIC / CONTEXTUAL REVIEW</a>
+                {% comment %} <a href= "{% url 'contextual' %}" >HOLISTIC / CONTEXTUAL REVIEW</a> {% endcomment %}
+                <a href= "#" >HOLISTIC / CONTEXTUAL REVIEW</a>
             </div>
         </div>
         <div class="column">
             <div class="button">
-                <a href="{% url 'nontraditionallearner' %}" >Neurodiversity into Strength: My Journey as a Nontraditional Learner</a>
+                {% comment %} <a href="{% url 'nontraditionallearner' %}" >Neurodiversity into Strength: My Journey as a Nontraditional Learner</a> {% endcomment %}
+                <a href="#" >Neurodiversity into Strength: My Journey as a Nontraditional Learner</a>
             </div>
             <div class="button">
-                <a href="{% url 'major' %}">Fit: Robotics, AI, and Human-Centered Systems</a>
+                {% comment %} <a href="{% url 'major' %}">Fit: Robotics, AI, and Human-Centered Systems</a> {% endcomment %}
+                <a href="#">Fit: Robotics, AI, and Human-Centered Systems</a>
 
                 </div>
-            <a href="{% url 'csap' %}">
+            {% comment %} <a href="{% url 'csap' %}"> {% endcomment %}
+            <a href="#">
                 <div class="button">Competitive Edge Among Top Asian CS Applicants</div>
             </a>
             <div class="button">
-                <a href="{% url 'evidence' %}">Evidence of techincal ennovation and social impact</a>
+                {% comment %} <a href="{% url 'evidence' %}">Evidence of techincal ennovation and social impact</a> {% endcomment %}
+                <a href="#">Evidence of techincal ennovation and social impact</a>
             </div>        
         </div>
     </div>

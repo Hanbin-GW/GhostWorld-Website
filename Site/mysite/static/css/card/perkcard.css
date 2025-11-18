@@ -1,0 +1,194 @@
+/* 🔵 왼쪽 파란 글리치 Glow */
+
+body{
+    background-color: black;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 40vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 1;
+  mix-blend-mode: screen;
+
+  background-image:
+    /* 두꺼운 기둥 */
+    repeating-linear-gradient(
+      to right,
+      rgba(0, 190, 255, 1) 0px,
+      rgba(0, 190, 255, 1) 9px,
+      transparent 9px,
+      transparent 42px
+    ),
+    /* 얇은 기둥 */
+    repeating-linear-gradient(
+      to right,
+      rgba(0, 180, 255, 0.7) 0px,
+      rgba(0, 180, 255, 0.7) 3px,
+      transparent 3px,
+      transparent 18px
+    ),
+    /* 길이 랜덤 */
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0.5) 100px,
+      rgba(0, 0, 0, 0) 200px
+    );
+
+  background-size:
+    110px 240%,
+    70px 260%,
+    100% 280px;
+
+  animation: blueStream 7s linear infinite, blueGlow 3s ease-in-out infinite alternate;
+
+  filter: blur(1.5px) brightness(1.5);
+}
+
+/* 🟠 오른쪽 주황 글리치 Glow */
+body::after {
+  content: "";
+  position: fixed;
+  right: 0;
+  top: 0;
+  width: 40vw;
+  height: 100vh;
+  pointer-events: none;
+  z-index: -1;
+  opacity: 1;
+  mix-blend-mode: screen;
+
+  background-image:
+    /* 두꺼운 기둥 */
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 150, 0, 1) 0px,
+      rgba(255, 150, 0, 1) 9px,
+      transparent 9px,
+      transparent 42px
+    ),
+    /* 얇은 기둥 */
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 130, 0, 0.7) 0px,
+      rgba(255, 130, 0, 0.7) 3px,
+      transparent 3px,
+      transparent 18px
+    ),
+    /* 길이 랜덤 */
+    repeating-linear-gradient(
+      to bottom,
+      rgba(0, 0, 0, 0) 0px,
+      rgba(0, 0, 0, 0.5) 100px,
+      rgba(0, 0, 0, 0) 200px
+    );
+
+  background-size:
+    120px 240%,
+    75px 260%,
+    100% 300px;
+
+  animation: orangeStream 8s linear infinite, orangeGlow 3.5s ease-in-out infinite alternate;
+
+  filter: blur(1.5px) brightness(1.4);
+}
+
+@keyframes blueGlow {
+  0% { filter: blur(1.5px) brightness(1.4); }
+  100% { filter: blur(2.6px) brightness(1.9); }
+}
+
+@keyframes orangeGlow {
+  0% { filter: blur(1.5px) brightness(1.3); }
+  100% { filter: blur(2.8px) brightness(1.8); }
+}
+
+
+/* Cyberpunk Card Container */
+.card-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 25px;
+    padding: 30px;
+}
+
+/* Cyberpunk Card Item */
+.card-item {
+    position: relative;
+    background: rgba(10, 10, 20, 0.8);
+    border: 1px solid rgba(0, 150, 255, 0.6);
+    border-radius: 15px;
+    padding: 20px;
+    overflow: hidden;
+    box-shadow: 0 0 22px rgba(0, 150, 255, 0.5);
+    transition: 0.4s ease;
+}
+
+/* Hover 효과 */
+.card-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 
+        0 0 30px rgba(0, 150, 255, 0.8),
+        0 0 45px rgba(255, 180, 60, 0.9);
+    border-color: rgba(255, 180, 60, 0.9);
+}
+
+/* Cyberpunk Neon Border 효과 */
+.card-item::before,
+.card-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 15px;
+    pointer-events: none;
+}
+
+.card-item::before {
+    border: 2px solid rgba(0, 150, 255, 0.4);
+    filter: blur(3px);
+}
+
+.card-item::after {
+    border: 2px solid rgba(255, 200, 100, 0.7);  /* 🔥 더 밝은 주황 네온 */
+    mix-blend-mode: screen;
+    animation: cyber-glow 3s infinite ease-in-out;
+}
+
+@keyframes cyber-glow {
+    0% { opacity: 0.4; }
+    50% { opacity: 1; }
+    100% { opacity: 0.4; }
+}
+
+/* 이미지 */
+.card-item img {
+    width: 100%;
+    border-radius: 10px;
+    margin-bottom: 15px;
+    border: 2px solid rgba(0, 150, 255, 0.6);
+    box-shadow: 0 0 18px rgba(0,150,255,0.6);
+}
+
+/* 제목: 블루→밝은 네온 오렌지 그라데이션 */
+.card-item h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    font-weight: bold;
+    background: linear-gradient(90deg, #00aaff, #ffc36b); /* 🔥 훨씬 밝은 오렌지 */
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: 0 0 10px rgba(255,200,100,0.8);
+}
+
+/* 설명 텍스트 */
+.card-description {
+    color: rgba(230, 240, 255, 0.95);
+    font-size: 15px;
+    line-height: 1.6;
+}

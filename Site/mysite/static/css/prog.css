@@ -1,0 +1,66 @@
+/* 전체 페이지 세로 flex (푸터 아래로 보내기용) */
+html, body {
+  height: 100%;
+  margin: 0;
+}
+
+/* 가운데 폭 + 정렬 */
+.body-row {
+  max-width: 1100px;
+  margin: 0 auto;   /* 가운데 정렬 */
+  padding: 20px;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;  /* 3열 */
+  gap: 24px;
+}
+.prog-title {
+  max-width: 1100px;
+  margin: 40px auto 10px;
+  padding: 0 20px;
+}
+/* 왼쪽: 영상 */
+.body-left video {
+  width: 100%;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+}
+
+/* 가운데: PDF iframe */
+.body-center iframe {
+  width: 100%;
+  height: 700px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+}
+
+.body-right iframe {
+  width: 100%;
+  height: 700px;
+  border: 2px solid #ccc;
+  border-radius: 8px;
+}
+
+/* 오른쪽: 이미지 2개 세로 배치 */
+.body-right {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.body-right img {
+  width: 100%;
+  border-radius: 8px;
+  border: 2px solid #ccc;
+  object-fit: cover;
+}
+
+/* 반응형 */
+@media (max-width: 900px) {
+  .body-row {
+    grid-template-columns: 1fr; /* 모바일에서는 1열 */
+  }
+
+  .body-center iframe {
+    height: 500px;
+  }
+}

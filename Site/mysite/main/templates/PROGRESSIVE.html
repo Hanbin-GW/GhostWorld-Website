@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block content %}
+<head>
+      <link rel="stylesheet" href="{% static 'css/prog.css' %}?v=20251116-3">
+</head>
+<h1 class="prog-title">Ongoing contracts & projects</h1>
+
+<div class="body-row">
+
+      <div class="body-left">
+            <video controls width="50%" height="auto" autoplay muted loop>
+                  <source src="{% static 'video/asassus.mov' %}" type="video/mp4">
+            </video>
+            <img src="{% static 'images/pic1.jpeg' %}" alt="" width="50%" height="auto"><img src="{% static 'images/pic2.jpeg' %}" alt="" width="50%" height="auto">
+      </div>
+
+      <div class="body-center">
+            <iframe 
+                  src="{% static 'pdf/DOA.pdf' %}" 
+                  title="PDF Viewer">
+            </iframe>
+      </div>
+
+      <div class="body-right">
+            <iframe
+                  src="{% static 'pdf/MBF.pdf' %}"
+                  title="MomBab Form">
+            </iframe>
+      </div>
+</div>
+{% endblock %}

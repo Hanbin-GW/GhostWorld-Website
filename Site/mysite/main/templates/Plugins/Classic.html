@@ -1,14 +1,16 @@
 {% extends 'base.html' %}
 {% load static %}
+{% load markdownify %}
 {% block title %}Ghost World - Plugins{% endblock %}
 {% block content %}
 
 <head>
     <style> 
     .gradient-title {
+        text-align: center;
         font-size: 40px;
         font-weight: bold;
-        background: linear-gradient(90deg, red, rgba(255, 188, 112, 1));
+        background: linear-gradient(90deg, orange, rgba(84, 244, 255, 1));
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
     }
@@ -16,7 +18,7 @@
     {% comment %} <link rel="stylesheet" href="{% static 'css/classicComponent.css' %}"> {% endcomment %}
     <link rel="stylesheet" href="{% static 'css/style.css' %}">
     <link rel="stylesheet" href="{% static 'css/component.css' %}">
-    <link rel="stylesheet" href="{% static 'css/card.css' %}">
+    <link rel="stylesheet" href="{% static 'css/card/perkcard.css' %}?v=20251117-6">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.css">
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11.18.0/dist/sweetalert2.min.js"></script>
 </head>
@@ -24,6 +26,23 @@
 
 <h1 class="gradient-title">Perks - CustomAbility</h1>
 
+
+<div class="card-container">
+    {% for perk in perks %}
+    <div class="card-item">
+        {% if perk.image %}
+            <img src="{{ perk.image.url }}" alt="{{ perk.title }}">
+        {% endif %}
+        <h3>{{ perk.title }}</h3>
+        <div class="card-description">
+            {{ perk.description|markdownify|safe }}
+        </div>
+        <!-- <p>{{ perk.description|linebreaksbr|truncatewords:15 }}</p> -->
+    </div>
+    {% empty %}
+        <p>No items available.</p>
+    {% endfor %}
+</div>
 
 <script type="text/javascript">
     window.onload = function() {
