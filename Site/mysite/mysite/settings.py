@@ -32,7 +32,8 @@ CSRF_TRUSTED_ORIGINS = [
     "https://ghost-world.co.kr",
     "http://ghost-world.co.kr",
     "https://www.ghost-world.co.kr",
-    "http://127.0.0.1:8000"
+    "http://127.0.0.1:8000",
+    "https://116.41.77.113:8000"
     ]
 
 # Application definition
