@@ -25,7 +25,7 @@ SECRET_KEY = 'django-insecure-3)7tx7x5ubk6m%774za(s!1kr3qar!*sw0&ls56u0@whxi+*vb
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = ['ghostworld-website.onrender.com','ghost-world.co.kr','www.ghost-world.co.kr','0.0.0.0','127.0.0.1','localhost']
+ALLOWED_HOSTS = ['ghostworld-website.onrender.com','ghost-world.co.kr','www.ghost-world.co.kr','0.0.0.0','127.0.0.1','localhost', '116.41.77.133']
 
 CSRF_TRUSTED_ORIGINS = [
     'https://ghostworld-website.onrender.com',
@@ -33,7 +33,7 @@ CSRF_TRUSTED_ORIGINS = [
     "http://ghost-world.co.kr",
     "https://www.ghost-world.co.kr",
     "http://127.0.0.1:8000",
-    "https://116.41.77.113"
+    "https://116.41.77.113:8000"
     ]
 
 # Application definition
